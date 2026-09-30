@@ -1,2 +1,52 @@
-# ParMosha.github.io
-Parham Moshashaei — academic portfolio, projects, coursework, and CV.
+# Parham Moshashaei — personal website
+
+A simple academic portfolio with a photo and contact sidebar, a homepage, separate pages for six projects, and a favorite-coursework page linking to six empty coursework pages. The original photo and latest supplied CV, `CV_Parham_Moshashaei(7).pdf`, are stored alongside the HTML files and linked from every page. There are no dependencies, third-party scripts, or build commands.
+
+## Open the complete website
+
+Download the repository as a ZIP, extract it, and open `index.html` in a browser. Every project title on the homepage opens its own page. The navy sidebar uses white text, sits on the left on desktop, and appears above the content on smaller screens. Email addresses stay on one line; the university address uses a shorter `[at]` format.
+
+## Publish on GitHub Pages
+
+1. Use this public GitHub repository, `ParMosha.github.io`.
+2. Keep all HTML files, `portrait.jpg`, `Parham-Moshashaei-CV.pdf`, and `.nojekyll` in the repository root.
+3. In **Settings → Pages**, select **Deploy from a branch**, then `main` and `/ (root)`.
+4. GitHub will publish the website at `https://parmosha.github.io/`.
+
+## Edit a project
+
+The project pages are ordinary HTML files:
+
+| Project | File |
+| --- | --- |
+| RIS localization | `project-ris-localization.html` |
+| Decentralized minimax optimization | `project-decentralized-minimax.html` |
+| Multi-agent bandits | `project-multi-agent-bandits.html` |
+| Channel-aware coding | `project-channel-aware-coding.html` |
+| DEX order routing | `project-dex-order-routing.html` |
+| Adaptive object tracking | `project-adaptive-object-tracking.html` |
+
+Each page has a description and fuller details from the CV. The three course-project descriptions match `CV_Parham_Moshashaei(7).pdf`: the coding project reproduces theoretical results, the DEX project describes its formulation without a performance claim, and the tracking project retains its 15–25 FPS result. Add sections, figures, or reports directly to the page as the project develops.
+
+To add resource links, find the `Project resources` comment in the relevant page, remove the surrounding HTML comment markers, replace the example URLs with real URLs, and keep only the links that exist. No resource buttons are displayed until real links are supplied.
+
+To point a homepage entry directly to GitHub or another website instead, replace that project's heading-link `href` in `index.html` with the desired URL.
+
+
+## Favorite coursework
+
+`favorite-coursework.html` lists four formal courses, one reading group, and one independent-study topic. Every entry opens its own `course-*.html` page. Federated Learning and Reinforcement Learning have been removed from the coursework list.
+
+The six coursework pages contain only a course title, its type, and navigation. Add your writing below the header at the `Add your coursework reflections here` comment. The Theory of Deep Learning page also links to the [reading group website](https://hanjidani.github.io/todl-course/) from the CV. Add or remove list entries as your selection changes.
+
+## Teaching and affiliation
+
+Background appears before Teaching on the homepage and in the sidebar navigation. Teaching is a dedicated homepage section, accessible through the sidebar. Each TA course lists its responsibilities and the years or semesters recorded in the CV. Electronics I and II retain the shared 2025 date because the CV does not assign their individual semesters. Participation in the Theory of Deep Learning Reading Group appears at the end of the Projects section and links to its website from the CV.
+
+## Update the profile
+
+The sidebar contains both email addresses, the GitHub profile link, and the CV download. The Gmail address uses `[dot]` and `[at]` in the visible text; the university address uses ordinary dots and `[at]` to fit neatly on one line. A small inline click handler reconstructs each `mailto:` link when clicked, keeping the link usable without putting the full address in its initial HTML attribute. The initial project statuses and results come from the supplied CV. Individual repositories have not been assigned to projects without confirmed matching links.
+
+To update the downloadable CV, replace `Parham-Moshashaei-CV.pdf`. Every page already links to that file.
+
+The photo is the original uploaded JPEG, displayed as a circle through CSS. It has not been retouched.
