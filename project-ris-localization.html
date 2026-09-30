@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Robust Joint TDoA/RSS Localization with Multiple RISs — a project by Parham Moshashaei.">
+  <meta name="description" content="Robust 3D localization with multiple RISs, combining TDoA and RSS measurements under stochastic gain uncertainty. Research by Parham Moshashaei.">
   <meta name="color-scheme" content="light">
-  <title>Robust Joint TDoA/RSS Localization with Multiple RISs · Parham Moshashaei</title>
+  <title>Robust Joint TDoA/RSS Localization With Multiple RISs Under Stochastic Gain Uncertainty · Parham Moshashaei</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23213f73'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='22' fill='white'%3EP%3C/text%3E%3C/svg%3E">
   <style>
     :root { color-scheme: light; --ink: #24272c; --muted: #626872; --accent: #234d8a; --rule: #e1e4e8; }
@@ -59,6 +59,10 @@
     .project-detail p { margin: 0 0 1rem; }
     .project-detail ul { margin: 0; padding-left: 1.3rem; }
     .project-detail li { padding-left: .15rem; margin-bottom: 1rem; }
+    .results { width: 100%; border-collapse: collapse; margin: 1.25rem 0; font-size: .875rem; }
+    .results th, .results td { padding: .75rem .65rem; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+    .results th { font-weight: 600; }
+    .results th:first-child, .results td:first-child { width: 42%; padding-left: 0; }
     .resource-links { display: flex; flex-wrap: wrap; gap: 1.25rem; margin-top: 1.1rem; }
     footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: .875rem; }
     @media (max-height: 760px) { .profile { position: static; } }
@@ -133,16 +137,17 @@
       </nav>
       <nav class="section-links" aria-label="Main navigation">
         <a href="index.html#about">About</a>
-        <a href="index.html#projects">Projects</a>
+        <a href="index.html#projects">Research Projects</a>
         <a href="index.html#background">Background</a>
         <a href="index.html#teaching">Teaching</a>
         <a href="favorite-coursework.html">My Favorite Coursework</a>
+        <a href="course-projects.html">Course Projects</a>
       </nav>
     </aside>
     <main id="main">
-      <a class="back" href="index.html#projects">All projects</a>
+      <a class="back" href="index.html#projects">Research Projects</a>
       <header class="project-header">
-        <h1 class="project-title">Robust Joint TDoA/RSS Localization with Multiple RISs</h1>
+        <h1 class="project-title">Robust Joint TDoA/RSS Localization With Multiple RISs Under Stochastic Gain Uncertainty</h1>
         <p class="meta">Research · Manuscript draft</p>
         <p class="meta">Supervisors: Prof. MM Mojahedian and Prof. R Amiri, Sharif University of Technology</p>
         <!-- Project resources: add confirmed links here when available.
@@ -155,14 +160,37 @@
       </header>
       <section class="project-detail" aria-labelledby="overview-title">
         <h2 id="overview-title">Overview</h2>
-        <p>A 3D localization framework that combines time-difference-of-arrival and received-signal-strength measurements from multiple reconfigurable intelligent surfaces. The estimator accounts for channel noise and uncertainty in RIS gains.</p>
+        <p>This project studies 3D localization of an asynchronous, single-antenna user from a single-antenna base station aided by multiple reconfigurable intelligent surfaces (RISs). A wideband OFDM link provides one direct path and one dominant reflected path through each RIS. The base-station and RIS positions are known.</p>
+        <p>Time-difference-of-arrival (TDoA) measurements remove the common clock offset, while received-signal-strength (RSS) ratios remove the unknown transmit-power scale. The challenge is to combine these measurements when the effective RIS gains are uncertain: treating nominal gains as exact can make RSS measurements misleadingly confident.</p>
       </section>
-      <section class="project-detail" aria-labelledby="work-title">
-        <h2 id="work-title">Work</h2>
-        <ul><li>Developed a 3D localization framework for asynchronous wideband SISO links aided by multiple reconfigurable intelligent surfaces (RISs). It combines time-difference-of-arrival (TDoA) and received-signal-strength (RSS) ratios to eliminate clock offset and unknown transmit-power scale.</li>
-<li>Derived a hybrid Cramér–Rao bound that retains cross-path correlations, along with a covariance-aware weighted least-squares estimator using semidefinite relaxation and plug-in reweighting. The framework separately accounts for channel-estimation noise and stochastic RIS-gain uncertainty.</li>
-<li>Evaluated robust fusion over 5,000 Monte Carlo trials per sweep point. At 30 dB SNR, 100 MHz bandwidth, and 5% relative gain uncertainty, the estimator achieved a position RMSE of 0.313 m, compared with 1.54 m for hardware-unaware weighting.</li></ul>
-        <!-- Add figures, methodology, reports, and further sections below as the project develops. -->
+      <section class="project-detail" aria-labelledby="method-title">
+        <h2 id="method-title">Method</h2>
+        <ul>
+          <li><strong>Hybrid information bound.</strong> Treat the position, synchronization, power, and phase parameters as deterministic unknowns, and the RIS gains as random nuisance parameters with known statistics. The exact hybrid Cramér–Rao bound (HCRB) retains correlations between paths; a simpler resolvable-path approximation is used only when those correlations are sufficiently small.</li>
+          <li><strong>Uncertainty-aware weighting.</strong> Propagate preliminary channel-estimation noise and RIS-gain perturbations as separate covariance contributions, avoiding double counting. Update the weights using the current position estimate so the receiver does not require the true geometry.</li>
+          <li><strong>Constrained estimation.</strong> Form a weighted least-squares (WLS) problem with a five-variable augmented state and physical distance constraints. A compact semidefinite relaxation (SDR) provides a solution whose rank-one consistency can be checked before recovery or refinement.</li>
+          <li><strong>Geometry and identifiability.</strong> Examine rank and conditioning of the localization equations. Three well-placed panels can provide full rank for the augmented state; additional panels help only when their placement adds useful geometric information.</li>
+        </ul>
+      </section>
+      <section class="project-detail" aria-labelledby="results-title">
+        <h2 id="results-title">Numerical results</h2>
+        <p>The draft evaluates SNR, bandwidth, gain uncertainty, and RIS placement with 5,000 independent Monte Carlo trials per stochastic sweep point. The examples below use five RIS panels. SNR refers to the per-subcarrier line-of-sight reference SNR, and gain uncertainty is the standard deviation relative to the nominal gain.</p>
+        <table class="results" aria-label="Selected 3D position RMSE results">
+          <thead>
+            <tr><th scope="col">Operating point</th><th scope="col">3D position error</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>40 dB · 200 MHz<br>5% gain uncertainty</td><td>Robust RMSE: <strong>3.96 mm</strong><br>HCRB position error bound: 3.86 mm<br>Approximately 2.6% above the bound.</td></tr>
+            <tr><td>30 dB · 100 MHz<br>5% gain uncertainty</td><td>Robust RMSE: <strong>0.313 m</strong><br>Hardware-unaware weighting: 1.54 m.</td></tr>
+            <tr><td>30 dB · 100 MHz<br>10% gain uncertainty</td><td>Robust RMSE: <strong>0.319 m</strong><br>Hardware-unaware weighting: 2.36 m.</td></tr>
+          </tbody>
+        </table>
+        <p>These are simulations at the preliminary-channel-estimate level. The error generator retains cross-path correlations through the exact channel information matrix. Dense sweeps enforce the physical constraints by eliminating the auxiliary variables and refining the same WLS objective with Gauss–Newton iterations; representative SDR solutions are checked separately.</p>
+      </section>
+      <section class="project-detail" aria-labelledby="scope-title">
+        <h2 id="scope-title">What the results show</h2>
+        <p>As gain uncertainty increases, the estimator reduces the influence of RSS and approaches TDoA-only performance. When limited bandwidth makes paths difficult to separate, RSS can provide complementary geometric information. The close agreement with the information bound occurs in the tested resolvable, high-SNR regime.</p>
+        <p>The model assumes a direct line-of-sight path, one dominant path per RIS, known anchor locations, and available gain statistics. Its local uncertainty approximation is most appropriate for small gain perturbations. The reported results describe this simulation setting.</p>
       </section>
       <footer>Parham Moshashaei</footer>
     </main>

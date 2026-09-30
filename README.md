@@ -1,10 +1,10 @@
 # Parham Moshashaei — personal website
 
-A simple academic portfolio with a photo and contact sidebar, a homepage, separate pages for six projects, and a favorite-coursework page linking to six empty coursework pages. The original photo and latest supplied CV, `CV_Parham_Moshashaei(7).pdf`, are stored alongside the HTML files and linked from every page. There are no dependencies, third-party scripts, or build commands.
+A simple academic portfolio with a photo and contact sidebar, a homepage showing three research projects, a separate course-project listing, individual pages for six projects, and a favorite-coursework page linking to six empty coursework pages. The original photo and latest supplied CV, `CV_Parham_Moshashaei(7).pdf`, are stored alongside the HTML files and linked from every page. There are no dependencies, third-party scripts, or build commands.
 
 ## Open the complete website
 
-Download the repository as a ZIP, extract it, and open `index.html` in a browser. Every project title on the homepage opens its own page. The navy sidebar uses white text, sits on the left on desktop, and appears above the content on smaller screens. Email addresses stay on one line; the university address uses a shorter `[at]` format.
+Download the repository as a ZIP, extract it, and open `index.html` in a browser. Research project titles on the homepage open their own pages. The sidebar links to `course-projects.html` immediately after My Favorite Coursework; its three entries open the individual course-project pages. The navy sidebar uses white text, sits on the left on desktop, and appears above the content on smaller screens. Email addresses stay on one line; the university address uses a shorter `[at]` format.
 
 ## Publish on GitHub Pages
 
@@ -26,11 +26,11 @@ The project pages are ordinary HTML files:
 | DEX order routing | `project-dex-order-routing.html` |
 | Adaptive object tracking | `project-adaptive-object-tracking.html` |
 
-Each page has a description and fuller details from the CV. The three course-project descriptions match `CV_Parham_Moshashaei(7).pdf`: the coding project reproduces theoretical results, the DEX project describes its formulation without a performance claim, and the tracking project retains its 15–25 FPS result. Add sections, figures, or reports directly to the page as the project develops.
+The RIS localization page summarizes the supplied manuscript drafts, including the model, estimation method, simulation results, and assumptions. The manuscript PDF and LaTeX source are not part of the website. Other project pages retain their descriptions and fuller details from the CV. The three course-project descriptions match `CV_Parham_Moshashaei(7).pdf`: the coding project reproduces theoretical results, the DEX project describes its formulation without a performance claim, and the tracking project retains its 15–25 FPS result. Add sections, figures, or reports directly to the page as the project develops.
 
 To add resource links, find the `Project resources` comment in the relevant page, remove the surrounding HTML comment markers, replace the example URLs with real URLs, and keep only the links that exist. No resource buttons are displayed until real links are supplied.
 
-To point a homepage entry directly to GitHub or another website instead, replace that project's heading-link `href` in `index.html` with the desired URL.
+To point a homepage entry directly to GitHub or another website instead, replace that project's heading-link `href` in `index.html` (research) or `course-projects.html` (course projects) with the desired URL.
 
 
 ## Favorite coursework
@@ -41,7 +41,7 @@ The six coursework pages contain only a course title, its type, and navigation. 
 
 ## Teaching and affiliation
 
-Background appears before Teaching on the homepage and in the sidebar navigation. Teaching is a dedicated homepage section, accessible through the sidebar. Each TA course lists its responsibilities and the years or semesters recorded in the CV. Electronics I and II retain the shared 2025 date because the CV does not assign their individual semesters. Participation in the Theory of Deep Learning Reading Group appears at the end of the Projects section and links to its website from the CV.
+Background appears before Teaching on the homepage and in the sidebar navigation. Teaching is a dedicated homepage section, accessible through the sidebar. Each TA course lists its responsibilities and the years or semesters recorded in the CV. Electronics I and II retain the shared 2025 date because the CV does not assign their individual semesters. Participation in the Theory of Deep Learning Reading Group appears at the end of the Research Projects section and links to its website from the CV.
 
 ## Update the profile
 
