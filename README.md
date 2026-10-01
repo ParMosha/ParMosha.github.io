@@ -1,14 +1,14 @@
 # Parham Moshashaei — personal website
 
-A simple academic portfolio with a photo and contact sidebar, a homepage showing three research projects, a separate course-project listing, individual pages for six projects, and a favorite-coursework page linking to six empty coursework pages. The original photo and latest supplied CV, `CV_Parham_Moshashaei(7).pdf`, are stored alongside the HTML files and linked from every page. There are no dependencies, third-party scripts, or build commands.
+A simple academic portfolio with a photo and contact sidebar, a homepage showing three research projects, a separate course-project listing, individual pages for nine projects, and a favorite-coursework page linking to six empty coursework pages. The original photo and latest supplied CV, `CV_Parham_Moshashaei(7).pdf`, are stored alongside the HTML files and linked from every page. There are no dependencies, third-party scripts, or build commands.
 
 ## Open the complete website
 
-Download the repository as a ZIP, extract it, and open `index.html` in a browser. Research project titles on the homepage open their own pages. The sidebar links to `course-projects.html` immediately after My Favorite Coursework; its three entries open the individual course-project pages. The navy sidebar uses white text, sits on the left on desktop, and appears above the content on smaller screens. Email addresses stay on one line; the university address uses a shorter `[at]` format.
+Download the repository as a ZIP, extract it, and open `index.html` in a browser. Research project titles on the homepage open their own pages. The sidebar links to `course-projects.html` immediately after My Favorite Coursework; its six entries open the individual course-project pages. The navy sidebar uses white text, sits on the left on desktop, and appears above the content on smaller screens. Email addresses stay on one line; the university address uses a shorter `[at]` format.
 
 ## Publish on GitHub Pages
 
-1. Use this public GitHub repository, `ParMosha.github.io`.
+1. Use this GitHub repository, `ParMosha.github.io`.
 2. Keep all HTML files, `portrait.jpg`, `Parham-Moshashaei-CV.pdf`, and `.nojekyll` in the repository root.
 3. In **Settings → Pages**, select **Deploy from a branch**, then `main` and `/ (root)`.
 4. GitHub will publish the website at `https://parmosha.github.io/`.
@@ -25,8 +25,13 @@ The project pages are ordinary HTML files:
 | Channel-aware coding | `project-channel-aware-coding.html` |
 | DEX order routing | `project-dex-order-routing.html` |
 | Adaptive object tracking | `project-adaptive-object-tracking.html` |
+| Single-cycle MIPS processor | `project-mips-single-cycle.html` |
+| Multicycle MIPS processor | `project-mips-multicycle.html` |
+| Floating-point adder | `project-floating-point-adder.html` |
 
-The RIS localization page summarizes the supplied manuscript drafts, including the model, estimation method, simulation results, and assumptions. The manuscript PDF and LaTeX source are not part of the website. Other project pages retain their descriptions and fuller details from the CV. The three course-project descriptions match `CV_Parham_Moshashaei(7).pdf`: the coding project reproduces theoretical results, the DEX project describes its formulation without a performance claim, and the tracking project retains its 15–25 FPS result. Add sections, figures, or reports directly to the page as the project develops.
+The RIS localization page summarizes the supplied manuscript drafts, including the model, estimation method, simulation results, and assumptions. The channel-coding and DEX-routing pages summarize the supplied course reports; the DEX results are labeled as modeled costs. These manuscript and report PDFs are not part of the website. The tracking project retains its description and 15–25 FPS result from the CV.
+
+The three Verilog pages summarize the source files in the corresponding GitHub repositories and link to them. Each belongs to Computer and Microprocessors Architecture, taught by Dr. Movahedin. Add sections, figures, or reflections directly to the project pages as they develop.
 
 To add resource links, find the `Project resources` comment in the relevant page, remove the surrounding HTML comment markers, replace the example URLs with real URLs, and keep only the links that exist. No resource buttons are displayed until real links are supplied.
 
