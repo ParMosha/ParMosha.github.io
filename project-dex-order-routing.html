@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="CVaR-Optimized Order Routing for DEX Pools — a project by Parham Moshashaei.">
+  <meta name="description" content="A Convex Optimization course project on splitting orders across AMM pools with CVaR execution-risk control, by Parham Moshashaei. Instructor: Prof. Dastgheib.">
   <meta name="color-scheme" content="light">
   <title>CVaR-Optimized Order Routing for DEX Pools · Parham Moshashaei</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23213f73'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='22' fill='white'%3EP%3C/text%3E%3C/svg%3E">
@@ -59,6 +59,11 @@
     .project-detail p { margin: 0 0 1rem; }
     .project-detail ul { margin: 0; padding-left: 1.3rem; }
     .project-detail li { padding-left: .15rem; margin-bottom: 1rem; }
+    .results { width: 100%; border-collapse: collapse; margin: 1.25rem 0; font-size: .875rem; }
+    .results caption { text-align: left; margin-bottom: .65rem; color: var(--muted); }
+    .results th, .results td { padding: .75rem .65rem; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+    .results th { font-weight: 600; }
+    .results th:first-child, .results td:first-child { width: 42%; padding-left: 0; }
     .resource-links { display: flex; flex-wrap: wrap; gap: 1.25rem; margin-top: 1.1rem; }
     footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: .875rem; }
     @media (max-height: 760px) { .profile { position: static; } }
@@ -144,7 +149,8 @@
       <a class="back" href="course-projects.html">Course Projects</a>
       <header class="project-header">
         <h1 class="project-title">CVaR-Optimized Order Routing for DEX Pools</h1>
-        <p class="meta">Course project</p>
+        <p class="meta">Course project · Convex Optimization</p>
+        <p class="meta">Instructor: Prof. Dastgheib, Sharif University of Technology</p>
         
         <!-- Project resources: add confirmed links here when available.
         <nav class="resource-links" aria-label="Project resources">
@@ -156,13 +162,42 @@
       </header>
       <section class="project-detail" aria-labelledby="overview-title">
         <h2 id="overview-title">Overview</h2>
-        <p>Formulated convex trade allocation across Uniswap V2/V3, SushiSwap, and Curve pools using on-chain liquidity and MEV data, with a CVaR tail-risk constraint introduced through an epigraph reformulation.</p>
+        <p>How should a large sell order be divided across decentralized exchange pools when liquidity may deteriorate before execution? This project studies order splitting across automated market makers (AMMs), balancing fees, price impact, gas costs, and the risk of unusually expensive execution.</p>
+        <p>I formulated and evaluated a convex router that minimizes expected execution cost plus a weighted conditional value-at-risk (CVaR) term. At the 95% confidence level, CVaR measures the average cost in the worst 5% of modeled outcomes.</p>
       </section>
-      <section class="project-detail" aria-labelledby="work-title">
-        <h2 id="work-title">Work</h2>
-        <ul><li>Formulated convex trade allocation across Uniswap V2/V3, SushiSwap, and Curve pools using on-chain liquidity and MEV data.</li>
-<li>Incorporated a conditional value-at-risk (CVaR) tail-risk constraint through an epigraph reformulation.</li></ul>
-        <!-- Add figures, methodology, reports, and further sections below as the project develops. -->
+      <section class="project-detail" aria-labelledby="method-title">
+        <h2 id="method-title">Model and optimization</h2>
+        <ul>
+          <li><strong>Execution-cost model.</strong> Derived a convex approximation from the constant-product AMM invariant: a linear fee term plus a quadratic price-impact term scaled by available liquidity. Historical liquidity shortfalls define adverse execution scenarios.</li>
+          <li><strong>CVaR formulation.</strong> Used the Rockafellar–Uryasev epigraph formulation, with a threshold and nonnegative excess-loss variables. The risk weight controls the trade-off between average cost and tail cost. I established convexity and checked the formulation against CVXPY's disciplined convex programming rules.</li>
+          <li><strong>Implementation.</strong> Built a parameterized CVXPY problem solved with CLARABEL, with SCS as a fallback. The five-pool, 120-scenario base case has 131 variables and 251 constraints; the report records a 14.6 ms warm solve. Sensitivity experiments vary order size, confidence level, liquidity stress, and risk weight.</li>
+        </ul>
+      </section>
+      <section class="project-detail" aria-labelledby="data-title">
+        <h2 id="data-title">Data and evaluation</h2>
+        <p>The study uses daily DefiLlama TVL histories for five Ethereum USDC–WETH pools: three Uniswap V3 fee tiers (0.01%, 0.05%, and 0.3%), Uniswap V2, and SushiSwap. Scenarios preserve cross-pool dependence by sampling the same historical days across pools.</p>
+        <p>For the backtest, I constructed 2,500 parent orders by aggregating one-minute aggressive sells from 25.5 million Binance ETH/USDT aggregated trades between August 16 and September 14, 2026. Each routing decision uses only earlier liquidity observations. Costs are then evaluated with the execution-cost model at the day's observed liquidity.</p>
+      </section>
+      <section class="project-detail" aria-labelledby="results-title">
+        <h2 id="results-title">Results</h2>
+        <p>For a $250,000 order with 120 historical scenarios, a 95% CVaR level, and risk weight 1, the router reduces modeled tail cost by <strong>19.6%</strong> relative to the best single pool. Compared with mean-only routing, the reduction is <strong>0.7%</strong>, at a 0.26% increase in mean cost.</p>
+        <table class="results">
+          <caption>Modeled execution costs in the 2,500-order walk-forward backtest (USD)</caption>
+          <thead>
+            <tr><th scope="col">Strategy</th><th scope="col">Mean cost per order</th><th scope="col">CVaR at 95%</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">CVaR router</th><td>$6,909</td><td>$117,000</td></tr>
+            <tr><th scope="row">Mean-only router</th><td>$6,917</td><td>$117,140</td></tr>
+            <tr><th scope="row">Best single pool</th><td>$9,987</td><td>$172,781</td></tr>
+          </tbody>
+        </table>
+        <p>The CVaR router's backtest tail cost is <strong>32.3% lower</strong> than the best single pool's, with an average modeled saving of <strong>$3,078 per order</strong>. Benefits are concentrated in larger orders. CVaR and mean-only routing are nearly tied out of sample, with a 0.12% tail-cost difference; doubling the historical deviation intensity in the scenario experiment increases CVaR's advantage to 3.5%.</p>
+      </section>
+      <section class="project-detail" aria-labelledby="limitations-title">
+        <h2 id="limitations-title">Gas costs and model limits</h2>
+        <p>I showed that the relaxed pool-usage variables reduce to allocation shares, making the proposed sparsity penalty constant. This relaxation undercharges fixed gas when an order is split and can make small orders use too many pools. A gas-guard rule compares the split allocation with the best single pool, charging full gas for each used pool, and keeps the cheaper plan on the historical scenario set.</p>
+        <p>The results are model-based estimates. Daily TVL is a liquidity proxy, gas is estimated, and the constant-product approximation does not capture Uniswap V3's full concentrated-liquidity structure. The backtest uses order sizes derived from centralized-exchange trades; it does not replay executed DEX swaps.</p>
       </section>
       <footer>Parham Moshashaei</footer>
     </main>
