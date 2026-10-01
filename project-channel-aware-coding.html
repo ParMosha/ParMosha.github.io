@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Channel-Aware Coding through Optimal Transport — a project by Parham Moshashaei.">
+  <meta name="description" content="An Information Theory and Coding course project on channel-aware optimal transport, common randomness, Gaussian hybrid coding, and a flow-matching extension.">
   <meta name="color-scheme" content="light">
   <title>Channel-Aware Coding through Optimal Transport · Parham Moshashaei</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23213f73'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='22' fill='white'%3EP%3C/text%3E%3C/svg%3E">
@@ -144,8 +144,8 @@
       <a class="back" href="course-projects.html">Course Projects</a>
       <header class="project-header">
         <h1 class="project-title">Channel-Aware Coding through Optimal Transport</h1>
-        <p class="meta">Course project</p>
-        
+        <p class="meta">Course project · Information Theory and Coding · Fall 2025</p>
+        <p class="meta">With Sina Fathi · Instructor: Prof. M. M. Mojahedian, Sharif University of Technology</p>
         <!-- Project resources: add confirmed links here when available.
         <nav class="resource-links" aria-label="Project resources">
           <a href="YOUR_REPOSITORY_URL">GitHub</a>
@@ -156,13 +156,35 @@
       </header>
       <section class="project-detail" aria-labelledby="overview-title">
         <h2 id="overview-title">Overview</h2>
-        <p>Reproduced theoretical results on the necessity of common randomness for source–channel coding optimality and the double-distortion penalty for Gaussian sources using optimal transport.</p>
+        <p>This project studies communication with a distribution constraint: the receiver must reconstruct data with a prescribed probability distribution while minimizing distortion relative to the source. We examine how the physical channel can participate in this reconstruction through channel-aware optimal transport.</p>
+        <p>Our report develops the main arguments from <em>Channel-Aware Optimal Transport: A Theoretical Framework for Generative Communication</em> by Qu et al., with a focus on common randomness and Gaussian sources. It compares separation-based, uncoded, and hybrid transmission, then explores a possible connection to flow-based generative decoding.</p>
       </section>
-      <section class="project-detail" aria-labelledby="work-title">
-        <h2 id="work-title">Work</h2>
-        <ul><li>Reproduced theoretical results on the necessity of common randomness for source–channel coding optimality.</li>
-<li>Reproduced the double-distortion penalty for Gaussian sources using optimal transport.</li></ul>
-        <!-- Add figures, methodology, reports, and further sections below as the project develops. -->
+      <section class="project-detail" aria-labelledby="theory-title">
+        <h2 id="theory-title">Theory and derivations</h2>
+        <ul>
+          <li><strong>The role of common randomness.</strong> Reconstructed the argument that source–channel separation is asymptotically optimal for this distribution-constrained problem when the encoder and decoder share unlimited randomness. Without a shared seed, separation is generally suboptimal, and channel randomness can help the decoder generate the target distribution.</li>
+          <li><strong>Hybrid achievability.</strong> Reviewed the auxiliary-variable construction, mutual-information conditions, likelihood encoding, and soft-covering argument used to establish an achievable distortion without common randomness.</li>
+          <li><strong>The double-distortion penalty.</strong> Derived the Gaussian reconstruction model in which independent compression and decoder-generation errors contribute equally to squared error. This gives twice the sum of the component error variances for the separation-based construction studied in the report.</li>
+          <li><strong>Reverse water-filling.</strong> Worked through the allocation of rate across independent Gaussian components, including the threshold that determines which components receive a positive coding rate.</li>
+        </ul>
+      </section>
+      <section class="project-detail" aria-labelledby="gaussian-title">
+        <h2 id="gaussian-title">Comparing Gaussian coding schemes</h2>
+        <p>The comparison uses a Gaussian vector source with independent components, a scalar additive white Gaussian noise (AWGN) channel with a power constraint, and squared-error distortion. The reconstruction must preserve the source distribution.</p>
+        <ul>
+          <li><strong>Separation-based coding</strong> compresses the source digitally and transmits it through a reliable bit pipeline. Its distortion decreases with increasing power, but includes the generation penalty caused by the absence of a shared seed.</li>
+          <li><strong>Uncoded transmission</strong> sends the highest-variance component directly and generates the remaining components at the receiver. It performs well at low power; for a multi-component source, the unsent components leave an error floor at high power.</li>
+          <li><strong>Hybrid coding</strong> combines analog transmission of the dominant component with digital transmission of the remaining components. We analyze the power split, the low-power threshold below which the scheme becomes fully analog, and the argument showing an improvement over separation-based coding in this Gaussian setting.</li>
+        </ul>
+      </section>
+      <section class="project-detail" aria-labelledby="extension-title">
+        <h2 id="extension-title">A direction to explore: Land-then-Transport</h2>
+        <p>The report also outlines a Land-then-Transport (LTT) approach: map the source to a latent representation aligned with the channel noise, then transport the received distribution toward the target distribution using a learned flow.</p>
+        <p>This conceptual direction connects the coding problem to conditional flow matching. We describe a decoder trained to estimate a time-dependent vector field along an interpolating path, with reconstruction obtained by integrating the resulting differential equation. The aim is to study how channel randomness could support generative reconstruction beyond the Gaussian model.</p>
+      </section>
+      <section class="project-detail" aria-labelledby="reference-title">
+        <h2 id="reference-title">Main reference</h2>
+        <p>Xiqiang Qu, Ruibin Li, Jun Chen, Lei Yu, and Xinbing Wang.<br><a href="https://arxiv.org/abs/2412.19025">Channel-Aware Optimal Transport: A Theoretical Framework for Generative Communication</a>, 2024.</p>
       </section>
       <footer>Parham Moshashaei</footer>
     </main>
