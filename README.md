@@ -6,12 +6,12 @@ A simple academic portfolio with a photo and contact sidebar, a homepage showing
 
 Download the repository as a ZIP, extract it, and open `index.html` in a browser. Research project titles on the homepage open their own pages. The sidebar links to `course-projects.html` immediately after My Favorite Coursework; its six entries open the individual course-project pages. The navy sidebar uses white text, sits on the left on desktop, and appears above the content on smaller screens. Email addresses stay on one line; the university address uses a shorter `[at]` format.
 
-The homepage also links to Course Projects at the end of Research Projects. Main titles, section headings, and links use the same navy color as the sidebar; sidebar text stays white.
+The homepage also links to Course Projects at the end of Research Projects. Every page loads the shared `styles.css` stylesheet. Main titles, section headings, and links use the same navy color as the sidebar; sidebar text stays white. Course-project entries consistently show a title, course and instructor, and a description; their detail pages use the same header and section styles.
 
 ## Publish on GitHub Pages
 
 1. Use this GitHub repository, `ParMosha.github.io`.
-2. Keep all HTML files, `portrait.jpg`, `Parham-Moshashaei-CV.pdf`, and `.nojekyll` in the repository root.
+2. Keep all HTML files, `styles.css`, `portrait.jpg`, `Parham-Moshashaei-CV.pdf`, and `.nojekyll` in the repository root.
 3. In **Settings → Pages**, select **Deploy from a branch**, then `main` and `/ (root)`.
 4. GitHub will publish the website at `https://parmosha.github.io/`.
 
@@ -31,7 +31,9 @@ The project pages are ordinary HTML files:
 | Multicycle MIPS processor | `project-mips-multicycle.html` |
 | Floating-point adder | `project-floating-point-adder.html` |
 
-The RIS localization page summarizes the supplied manuscript drafts, including the model, estimation method, simulation results, and assumptions. The channel-coding and DEX-routing pages summarize the supplied course reports; the DEX results are labeled as modeled costs. These manuscript and report PDFs are not part of the website. The tracking project retains its description and 15–25 FPS result from the CV.
+The RIS localization page summarizes the supplied manuscript drafts, including the model, estimation method, simulation results, and assumptions. The channel-coding and DEX-routing pages summarize the supplied course reports; the DEX results are labeled as modeled costs. These manuscript and report PDFs are not part of the website.
+
+The tracking page summarizes section 5.3 of the public group report and Parham's implementation in `Algorithmparham.py` and `FinalAlgorithm.py`. It identifies Signals and Systems and Prof. Mojahedian, distinguishes the personal contribution from the group project, and links to the existing GitHub report without uploading a PDF copy. The report's illustrated runs give approximately 15 FPS for single-object tracking and 5 FPS for multi-object tracking; these demonstration observations replace the older CV-based 15–25 FPS claim.
 
 The three Verilog pages summarize the source files in the corresponding GitHub repositories and link to them. Each belongs to Computer and Microprocessors Architecture, taught by Dr. Movahedin. Add sections, figures, or reflections directly to the project pages as they develop.
 

@@ -3,119 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Adaptive Online Object Tracking — a project by Parham Moshashaei.">
+  <meta name="description" content="Parham Moshashaei's adaptive Haar-feature and YOLOv11 object tracker for Signals and Systems, taught by Prof. Mojahedian.">
   <meta name="color-scheme" content="light">
   <title>Adaptive Online Object Tracking · Parham Moshashaei</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23213f73'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='22' fill='white'%3EP%3C/text%3E%3C/svg%3E">
-  <style>
-    :root { color-scheme: light; --ink: #24272c; --muted: #626872; --accent: #14263f; --rule: #e1e4e8; }
-    * { box-sizing: border-box; }
-    html { scroll-padding-top: 2rem; }
-    body { margin: 0; background: #fff; color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; font-size: 1rem; line-height: 1.7; }
-    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 4px; }
-    a:hover { text-decoration: underline; }
-    h1, h2, h3, p, li, a { overflow-wrap: anywhere; }
-    main h1, main h2, main h3, main .background h3 { color: var(--accent); }
-    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
-    .skip { position: absolute; top: .5rem; left: .5rem; padding: .5rem 1rem; background: #fff; transform: translateY(-180%); z-index: 2; }
-    .skip:focus { transform: none; }
-    .page { display: grid; grid-template-columns: 310px minmax(0, 1fr); gap: 3rem; width: calc(100% - 3rem); max-width: 1080px; margin: 3.5rem auto; }
-    .profile { position: sticky; top: 2.5rem; align-self: start; padding: 1.5rem 1.25rem; background: #14263f; color: #fff; min-width: 0; }
-    .profile a, .profile .role, .profile .section-links a, .profile .section-links a:hover, .profile .section-links a[aria-current="page"] { color: #fff; }
-    .profile a:focus-visible { outline-color: #fff; }
-    .portrait { display: block; width: 190px; height: 190px; max-width: 100%; object-fit: cover; border-radius: 50%; }
-    .profile-name { margin: 1.35rem 0 .7rem; font-size: 1.65rem; font-weight: 600; line-height: 1.2; letter-spacing: -.025em; }
-    .profile-name a { color: inherit; text-decoration: none; }
-    .role { margin: 0; color: var(--muted); font-size: .875rem; line-height: 1.6; }
-    .profile-links, .profile-emails, .section-links { display: flex; flex-direction: column; gap: .4rem; margin-top: 1.3rem; }
-    .profile-links a, .profile-emails a, .section-links a { text-decoration: none; font-size: .875rem; padding-block: .15rem; }
-    .profile-emails { gap: .55rem; }
-    .profile-emails a { font-size: .8125rem; white-space: nowrap; overflow-wrap: normal; }
-    .section-links { padding-top: 1rem; border-top: 1px solid rgb(255 255 255 / 25%); }
-    .section-links a { color: var(--muted); }
-    .section-links a:hover { color: var(--accent); }
-    main { min-width: 0; }
-    .intro { margin: 0; max-width: 760px; }
-    section { margin-top: 2.8rem; }
-    h2 { margin: 0 0 1.3rem; padding-bottom: .6rem; border-bottom: 1px solid var(--rule); font-size: 1.2rem; line-height: 1.4; font-weight: 600; }
-    h3 { margin: 0 0 .35rem; font-size: 1.0625rem; line-height: 1.5; font-weight: 600; }
-    .project { margin-bottom: 1.8rem; }
-    .project:last-child { margin-bottom: 0; }
-    .project h3 a { text-decoration: none; }
-    .project h3 a:hover { text-decoration: underline; }
-    .project p { margin: .5rem 0 0; }
-    .meta { color: var(--muted); font-size: .875rem; }
-    .project .meta { margin: 0; }
-    .subheading { margin: 2.2rem 0 1.4rem; color: var(--muted); font-size: .875rem; font-weight: 500; }
-    .background { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 1.6rem 1.5rem; }
-    .background h3 { font-size: .9375rem; color: var(--muted); font-weight: 500; }
-    .background p { margin: 0; }
-    .background ul { padding-left: 1.2rem; margin: .35rem 0 0; }
-    .background li { padding-left: .1rem; margin-bottom: .35rem; }
-    .background strong { font-weight: 600; }
-    .detail { margin-top: .25rem !important; color: var(--muted); font-size: .9375rem; }
-    .back { display: inline-block; margin-bottom: 1.5rem; font-size: .875rem; text-decoration: none; }
-    .project-title { margin: 0 0 .75rem; font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 600; line-height: 1.3; letter-spacing: -.015em; }
-    .project-header p { margin: .4rem 0; }
-    .project-detail p { margin: 0 0 1rem; }
-    .project-detail ul { margin: 0; padding-left: 1.3rem; }
-    .project-detail li { padding-left: .15rem; margin-bottom: 1rem; }
-    .resource-links { display: flex; flex-wrap: wrap; gap: 1.25rem; margin-top: 1.1rem; }
-    footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: .875rem; }
-    @media (max-height: 760px) { .profile { position: static; } }
-    @media (max-width: 760px) {
-      .page { grid-template-columns: minmax(0, 1fr); gap: 2rem; max-width: 640px; width: calc(100% - 2.25rem); margin: 2rem auto; }
-      .profile { position: static; display: grid; grid-template-columns: 125px minmax(0, 1fr); gap: .5rem 1.5rem; padding: 1.5rem 1.25rem; border: 0; }
-      .portrait { width: 125px; height: 125px; grid-row: 1 / span 2; }
-      .profile-name { margin: .35rem 0 0; align-self: end; font-size: 1.5rem; }
-      .profile-links, .profile-emails, .section-links { grid-column: 1 / -1; }
-      .profile-links { flex-direction: row; flex-wrap: wrap; gap: 1.5rem; margin-top: .75rem; }
-      .profile-emails { margin-top: .4rem; }
-      .section-links { flex-direction: row; flex-wrap: wrap; gap: 1.5rem; margin-top: .7rem; padding-top: .65rem; }
-    }
-    @media (max-width: 480px) {
-      .profile { grid-template-columns: 105px minmax(0, 1fr); gap: .5rem 1.1rem; }
-      .portrait { width: 105px; height: 105px; }
-      .profile-name { font-size: 1.375rem; }
-      .background { grid-template-columns: minmax(0, 1fr); gap: .45rem; }
-      .background h3:not(:first-child) { margin-top: 1.4rem; }
-      section { margin-top: 2.3rem; }
-    }
-    @media (pointer: coarse) {
-      .profile-links a, .profile-emails a, .section-links a, .back, .resource-links a { min-height: 44px; display: inline-flex; align-items: center; }
-    }
-    @media print {
-      .page { width: 100%; margin: 0; gap: 1.5rem; grid-template-columns: 200px minmax(0, 1fr); }
-      .profile { position: static; background: #fff; color: #24272c; padding: 0; }
-      .profile a, .profile .role { color: #24272c; }
-      .profile-emails a { white-space: normal; }
-      .skip, .section-links { display: none; }
-      .project { break-inside: avoid; }
-      a { color: inherit; }
-    }
-
-    .group-affiliation { margin: 2rem 0 0; }
-    .section-links a[aria-current="page"] { color: var(--accent); }
-    .teaching-intro { margin: -.4rem 0 1.5rem; }
-    .teaching-entry { margin-bottom: 1.8rem; }
-    .teaching-entry:last-child { margin-bottom: 0; }
-    .teaching-entry h3 { margin-bottom: .45rem; }
-    .teaching-roles { margin: 0; padding-left: 1.15rem; }
-    .teaching-roles li { margin: .25rem 0; padding-left: .15rem; }
-    .teaching-roles strong { font-weight: 500; }
-    .coursework-list { list-style: none; padding: 0; margin: 1.6rem 0 0; }
-    .coursework-list li { padding: .85rem 0; border-bottom: 1px solid var(--rule); }
-    .coursework-list a { display: inline-block; text-decoration: none; font-weight: 500; }
-    .coursework-list a:hover { text-decoration: underline; }
-    .coursework-list .meta { display: block; margin-top: .15rem; }
-    .course-intro { margin: 1.25rem 0 0; }
-    @media (max-width: 360px) {
-      .profile { padding-inline: .875rem; }
-    }
-    @media (pointer: coarse) {
-      .coursework-list a { min-height: 44px; display: inline-flex; align-items: center; }
-    }
-  </style>
+  <link rel="stylesheet" href="styles.css?v=20261001-2">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -138,32 +30,44 @@
         <a href="index.html#background">Background</a>
         <a href="index.html#teaching">Teaching</a>
         <a href="favorite-coursework.html">My Favorite Coursework</a>
-        <a href="course-projects.html">Course Projects</a>
+        <a href="course-projects.html" aria-current="page">Course Projects</a>
       </nav>
     </aside>
     <main id="main">
       <a class="back" href="course-projects.html">Course Projects</a>
       <header class="project-header">
         <h1 class="project-title">Adaptive Online Object Tracking</h1>
-        <p class="meta">Course project</p>
-        
-        <!-- Project resources: add confirmed links here when available.
+        <p class="meta">Course project · Signals and Systems</p>
+        <p class="meta">Instructor: Prof. Mojahedian, Sharif University of Technology</p>
+        <p class="meta">With Mohammad Mosayebzadeh and Mani Gholampour</p>
         <nav class="resource-links" aria-label="Project resources">
-          <a href="YOUR_REPOSITORY_URL">GitHub</a>
-          <a href="YOUR_REPORT_URL">Report</a>
-          <a href="YOUR_EXTERNAL_PROJECT_PAGE_URL">Project website</a>
+          <a href="https://github.com/ParMosha/Multiple-Object-tracking---SignalProject">GitHub</a>
+          <a href="https://github.com/ParMosha/Multiple-Object-tracking---SignalProject/blob/main/SignalProject%2022.pdf">Report</a>
         </nav>
-        -->
       </header>
       <section class="project-detail" aria-labelledby="overview-title">
         <h2 id="overview-title">Overview</h2>
-        <p>Built a Haar-feature/AdaBoost tracker with periodic YOLOv11 detection for drift correction, achieving 15–25 frames per second.</p>
+        <p>Our final project combined object detection with frame-by-frame tracking for video analysis. We explored custom trackers alongside OpenCV's CSRT, MOSSE, and KCF implementations, comparing tracking behavior and processing speed.</p>
+        <p>My approach combines an adaptive appearance model with periodic YOLOv11 detections. The appearance model follows the target between detection frames; the detector supplies new bounding boxes to correct accumulated drift and manage objects entering or leaving the scene.</p>
       </section>
-      <section class="project-detail" aria-labelledby="work-title">
-        <h2 id="work-title">Work</h2>
-        <ul><li>Developed a discriminative tracker using Haar-like features and boosted ensemble learning (AdaBoost) for real-time target localization.</li>
-<li>Integrated periodic YOLOv11 detection for drift correction and achieved a frame rate of 15–25 FPS.</li></ul>
-        <!-- Add figures, methodology, reports, and further sections below as the project develops. -->
+      <section class="project-detail" aria-labelledby="contribution-title">
+        <h2 id="contribution-title">My contribution</h2>
+        <p>I developed the online Haar-feature tracker and its YOLOv11 integration, including single-object selection, multiple independent tracks, detection-to-track matching, and live visualization. My implementation is in <a href="https://github.com/ParMosha/Multiple-Object-tracking---SignalProject/blob/main/Algorithmparham.py">Algorithmparham.py</a> and is also included in <a href="https://github.com/ParMosha/Multiple-Object-tracking---SignalProject/blob/main/FinalAlgorithm.py">FinalAlgorithm.py</a>.</p>
+        <p>The tracker is inspired by online multiple-instance learning: it samples candidate patches near the current target and updates the appearance model as new frames arrive.</p>
+      </section>
+      <section class="project-detail" aria-labelledby="implementation-title">
+        <h2 id="implementation-title">Implementation</h2>
+        <ul>
+          <li><strong>Appearance learning.</strong> Extracted horizontal and vertical Haar-like features using grayscale integral images. An AdaBoost-inspired ensemble of decision stumps separates the selected target from background patches; online updates adjust classifier weights using nearby positive candidates and newly sampled negatives.</li>
+          <li><strong>Local tracking.</strong> Searched a grid around the previous bounding box and selected the highest-scoring candidate. Each object has its own appearance model and track ID.</li>
+          <li><strong>Detection and association.</strong> Integrated the pretrained <code>yolo11s.pt</code> model, with detection every 10 frames by default. In multi-object mode, greedy matching by bounding-box center distance associates detections with existing tracks. Matched tracks are reinitialized, unmatched detections create tracks, and unmatched tracks are removed at detection updates.</li>
+          <li><strong>Interactive demo.</strong> Supported webcam and video-file input, manual region selection when YOLO is unavailable, single- and multi-object modes, and overlays showing bounding boxes, labels, track IDs, and a rolling FPS estimate.</li>
+        </ul>
+      </section>
+      <section class="project-detail" aria-labelledby="results-title">
+        <h2 id="results-title">Observations and trade-offs</h2>
+        <p>The report demonstrates single- and multi-object tracking on skiing videos, including a single-target example with temporary occlusion. It reports approximately <strong>15 FPS for single-object tracking</strong> and <strong>5 FPS for multi-object tracking</strong> in the illustrated runs.</p>
+        <p>These are observations from the project demonstrations, rather than a standardized benchmark. Updating a separate appearance model for every object and periodically running YOLO adds computation. Between detector updates, the local search uses a fixed-size box, while proximity-based matching can confuse nearby or crossing objects.</p>
       </section>
       <footer>Parham Moshashaei</footer>
     </main>
