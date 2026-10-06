@@ -19,7 +19,7 @@
     framePending = false;
     let active = 0;
     sections.forEach((section, index) => {
-      if (section && section.getBoundingClientRect().top <= window.innerHeight * .25) active = index;
+      if (section && section.getBoundingClientRect().top <= Math.min(window.innerHeight * .2, 160)) active = index;
     });
     links.forEach((link, index) => {
       if (index === active) link.setAttribute('aria-current', 'location');
