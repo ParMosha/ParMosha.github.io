@@ -11,7 +11,7 @@ The homepage also links to Course Projects at the end of Research Projects. Ever
 ## Publish on GitHub Pages
 
 1. Use this GitHub repository, `ParMosha.github.io`.
-2. Keep all HTML files, `styles.css`, `site.js`, `portrait.jpg`, `ris-gain-uncertainty.png`, `Parham-Moshashaei-CV.pdf`, and `.nojekyll` in the repository root.
+2. Keep all HTML files, `styles.css`, `site.js`, `page-waves.svg`, `rail-waves.svg`, `portrait.jpg`, `ris-gain-uncertainty.png`, `Parham-Moshashaei-CV.pdf`, and `.nojekyll` in the repository root.
 3. In **Settings → Pages**, select **Deploy from a branch**, then `main` and `/ (root)`.
 4. GitHub will publish the website at `https://parmosha.github.io/`.
 
@@ -37,7 +37,7 @@ The RIS page contains the localization model, method, simulation results, and as
 
 Project pages open with a concise summary before the method and results. Longer pages have an on-page contents menu; simulation details can be expanded on the RIS page. The RIS gain-uncertainty plot is extracted from the supplied manuscript as a standalone image, without publishing its PDF. References and source-code links are retained.
 
-The shared design uses navy headings, serif titles, a fixed spacing scale, quiet dividers, and a compact profile sidebar. On smaller screens, a native Navigation disclosure keeps the profile short; JavaScript opens it on desktop and closes it by default below 881 px. Navigation remains available without JavaScript. The homepage highlights the visible section; TA responsibilities and dates have aligned rows. All pages have a back-to-top link. Visible text excludes roadmaps, editorial commentary and placeholder copy.
+The shared design uses navy headings, serif titles, a fixed spacing scale, quiet dividers, and a full-height navy profile rail. The reading area uses a soft paper background and faint vector wave patterns. The rail fills the left edge on desktop and becomes a full-width header below 881 px. Decorative patterns are static and do not intercept input; print styles omit them. On smaller screens, a native Navigation disclosure keeps the profile short; JavaScript opens it on desktop and closes it by default below 881 px. Navigation remains available without JavaScript. The homepage highlights the visible section; TA responsibilities and dates have aligned rows. All pages have a back-to-top link. Visible text excludes roadmaps, editorial commentary and placeholder copy.
 
 The three Verilog pages summarize the source files in the corresponding GitHub repositories and link to them. Each belongs to Computer and Microprocessors Architecture, taught by Dr. Movahedin. Add sections, figures, or reflections directly to the project pages as they develop.
 

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1100" viewBox="0 0 1200 1100" fill="none">
+  <defs>
+    <linearGradient id="ink" x1="400" y1="400" x2="1200" y2="400" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#9eafc3" stop-opacity="0"/>
+      <stop offset=".65" stop-color="#9eafc3" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#9eafc3" stop-opacity=".44"/>
+    </linearGradient>
+  </defs>
+  <g stroke="url(#ink)" stroke-width="1">
+    <path d="M450 -110C850 10 780 205 1040 230S1300 170 1350 390"/>
+    <path d="M445 -88C830 25 755 231 1019 255S1278 194 1340 414"/>
+    <path d="M440 -66C810 40 730 257 998 280S1256 218 1330 438"/>
+    <path d="M435 -44C790 55 705 283 977 305S1234 242 1320 462"/>
+    <path d="M430 -22C770 70 680 309 956 330S1212 266 1310 486"/>
+    <path d="M425 0C750 85 655 335 935 355S1190 290 1300 510"/>
+    <path d="M420 22C730 100 630 361 914 380S1168 314 1290 534"/>
+    <path d="M415 44C710 115 605 387 893 405S1146 338 1280 558"/>
+    <path d="M540 1110C870 930 860 765 1100 760S1330 870 1380 680"/>
+    <path d="M550 1135C885 955 877 789 1115 784S1345 894 1395 704"/>
+    <path d="M560 1160C900 980 894 813 1130 808S1360 918 1410 728"/>
+    <path d="M570 1185C915 1005 911 837 1145 832S1375 942 1425 752"/>
+    <path d="M580 1210C930 1030 928 861 1160 856S1390 966 1440 776"/>
+  </g>
+</svg>
