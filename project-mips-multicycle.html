@@ -3,19 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Implemented a MIPS processor with a finite-state controller, a shared ALU, staged memory access, and an iterative multiplier with HI/LO registers.">
+  <meta name="description" content="I implemented a multicycle MIPS processor in Verilog. A finite-state controller sequences fetch, decode, execution, memory access and register updates, reusing the ALU and memory interface across cycles.">
   <meta name="color-scheme" content="light">
   <title>Multicycle MIPS Processor · Parham Moshashaei</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23213f73'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='22' fill='white'%3EP%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles.css?v=20261007-1">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2314263f'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='22' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css?v=20261007-2">
+  <script src="site.js?v=20261007-2" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <div class="page">
     <aside class="profile" aria-label="Profile and navigation">
-      <img class="portrait" src="portrait.jpg" alt="Parham Moshashaei" width="640" height="640">
+      <div class="profile-identity">
+        <img class="portrait" src="portrait.jpg" alt="Parham Moshashaei" width="640" height="640">
       <p class="profile-name"><a href="index.html">Parham<br> Moshashaei</a></p>
       <p class="role">B.Sc. in Electrical Engineering<br>Sharif University of Technology</p>
+      </div>
       <nav class="profile-links" aria-label="Profile links">
         <a href="Parham-Moshashaei-CV.pdf?v=20261006-8" download="Parham-Moshashaei-CV.pdf">Download CV</a>
         <a href="https://github.com/ParMosha">GitHub</a>
@@ -24,44 +27,45 @@
         <a href="mailto:" onclick="this.href='mailto:'+this.textContent.trim().split(' [dot] ').join('.').split(' [at] ').join('@')">23 [dot] parham [at] gmail [dot] com</a>
         <a href="mailto:" onclick="this.href='mailto:'+this.textContent.trim().split(' [dot] ').join('.').split(' [at] ').join('@')">Parham.Moshashaei23 [at] sharif.edu</a>
       </nav>
-      <nav class="section-links" aria-label="Main navigation">
+      <details class="site-navigation" open>
+        <summary>Navigation</summary>
+        <nav class="section-links" aria-label="Main navigation">
         <a href="index.html#about">About</a>
         <a href="index.html#projects">Research Projects</a>
         <a href="index.html#background">Background</a>
         <a href="index.html#teaching">Teaching</a>
         <a href="favorite-coursework.html">My Favorite Coursework</a>
-        <a href="course-projects.html" aria-current="page">Course Projects</a>
+        <a href="course-projects.html" aria-current="true">Course Projects</a>
       </nav>
+      </details>
     </aside>
-    <main id="main">
-      <a class="back" href="course-projects.html">Course Projects</a>
+    <main id="main" class="project-page">
+      <a class="back" href="course-projects.html"><span aria-hidden="true">←</span> Course Projects</a>
       <header class="project-header">
         <h1 class="project-title">Multicycle MIPS Processor</h1>
+        <div class="project-meta">
         <p class="meta">Course project · Computer and Microprocessors Architecture</p>
         <p class="meta">Instructor: Dr. Movahedin, Sharif University of Technology</p>
+        </div>
+        <p class="project-lede">I implemented a multicycle MIPS processor in Verilog. A finite-state controller sequences fetch, decode, execution, memory access and register updates, reusing the ALU and memory interface across cycles.</p>
         <nav class="resource-links" aria-label="Project resources">
           <a href="https://github.com/ParMosha/MIPS-Multicycle">GitHub</a>
         </nav>
       </header>
-      <section class="project-detail" aria-labelledby="overview-title">
-        <h2 id="overview-title">Overview</h2>
-        <p>This project implements a multicycle MIPS processor in Verilog. A finite-state controller sequences instruction fetch, decode, execution, memory access, and register updates. Intermediate registers retain values between stages, allowing the ALU and memory interface to be reused across cycles.</p>
-      </section>
       <section class="project-detail" aria-labelledby="implementation-title">
         <h2 id="implementation-title">Implementation</h2>
-        <ul>
-          <li><strong>Controller and datapath.</strong> Implemented state transitions and control signals for the program counter, instruction register, operand registers, memory address/data registers, and register file.</li>
-          <li><strong>Instruction decoding.</strong> Included arithmetic and logic operations, immediate instructions, load/store sequences, conditional branches, and jump instructions, including register jumps and link-address write-back.</li>
-          <li><strong>Multiplication.</strong> Integrated a 32-step unsigned shift-and-add multiplier with start/ready signaling. The controller waits for completion, stores the 64-bit product in HI/LO, and provides paths for <code>mfhi</code> and <code>mflo</code>.</li>
-          <li><strong>Memory interface.</strong> Exposed address, read-data, write-data, and read/write-enable ports. Separate controller states manage instruction fetches and data transfers.</li>
+<ul class="method-list">
+          <li><strong>Controller and datapath.</strong> Intermediate registers retain instructions, operands, addresses and memory data between stages. The controller sequences their updates and register-file write-back.</li>
+          <li><strong>Instructions.</strong> The decoder covers arithmetic and logic operations, immediate instructions, loads and stores, conditional branches and jumps, including register jumps and link-address write-back.</li>
+          <li><strong>Multiplication.</strong> A 32-step unsigned shift-and-add multiplier uses start/ready signaling. The controller waits for completion and stores the 64-bit product in HI/LO, accessible through <code>mfhi</code> and <code>mflo</code>.</li>
+          <li><strong>Memory interface.</strong> Address, read-data, write-data and read/write-enable ports are exposed. Separate states manage instruction fetch and data transfers.</li>
         </ul>
       </section>
       <section class="project-detail" aria-labelledby="source-title">
         <h2 id="source-title">Source code</h2>
-        <p><a href="https://github.com/ParMosha/MIPS-Multicycle/blob/main/multi_cycle_mips.v">multi_cycle_mips.v</a> contains the processor, finite-state controller, iterative multiplier, ALU, and register-file modules.</p>
+<p><a href="https://github.com/ParMosha/MIPS-Multicycle/blob/main/multi_cycle_mips.v"><code>multi_cycle_mips.v</code></a> contains the processor, controller, iterative multiplier, ALU and register-file modules.</p>
       </section>
-      <!-- Add coursework reflections, figures, and further details here as the project develops. -->
-      <footer>Parham Moshashaei</footer>
+      <footer><span>Parham Moshashaei</span><a href="#main">Back to top <span aria-hidden="true">↑</span></a></footer>
     </main>
   </div>
 </body>

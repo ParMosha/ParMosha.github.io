@@ -3,19 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Used optimal transport to study when shared randomness is needed for optimal source–channel coding and why Gaussian sources can incur twice the distortion.">
+  <meta name="description" content="We studied distribution-constrained source–channel coding through optimal transport, focusing on the role of shared randomness. We analyzed the Gaussian case and compared separation-based, uncoded and hybrid transmission.">
   <meta name="color-scheme" content="light">
   <title>Channel-Aware Coding through Optimal Transport · Parham Moshashaei</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23213f73'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='22' fill='white'%3EP%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles.css?v=20261007-1">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2314263f'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='22' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css?v=20261007-2">
+  <script src="site.js?v=20261007-2" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <div class="page">
     <aside class="profile" aria-label="Profile and navigation">
-      <img class="portrait" src="portrait.jpg" alt="Parham Moshashaei" width="640" height="640">
+      <div class="profile-identity">
+        <img class="portrait" src="portrait.jpg" alt="Parham Moshashaei" width="640" height="640">
       <p class="profile-name"><a href="index.html">Parham<br> Moshashaei</a></p>
       <p class="role">B.Sc. in Electrical Engineering<br>Sharif University of Technology</p>
+      </div>
       <nav class="profile-links" aria-label="Profile links">
         <a href="Parham-Moshashaei-CV.pdf?v=20261006-8" download="Parham-Moshashaei-CV.pdf">Download CV</a>
         <a href="https://github.com/ParMosha">GitHub</a>
@@ -24,59 +27,66 @@
         <a href="mailto:" onclick="this.href='mailto:'+this.textContent.trim().split(' [dot] ').join('.').split(' [at] ').join('@')">23 [dot] parham [at] gmail [dot] com</a>
         <a href="mailto:" onclick="this.href='mailto:'+this.textContent.trim().split(' [dot] ').join('.').split(' [at] ').join('@')">Parham.Moshashaei23 [at] sharif.edu</a>
       </nav>
-      <nav class="section-links" aria-label="Main navigation">
+      <details class="site-navigation" open>
+        <summary>Navigation</summary>
+        <nav class="section-links" aria-label="Main navigation">
         <a href="index.html#about">About</a>
         <a href="index.html#projects">Research Projects</a>
         <a href="index.html#background">Background</a>
         <a href="index.html#teaching">Teaching</a>
         <a href="favorite-coursework.html">My Favorite Coursework</a>
-        <a href="course-projects.html" aria-current="page">Course Projects</a>
+        <a href="course-projects.html" aria-current="true">Course Projects</a>
       </nav>
+      </details>
     </aside>
-    <main id="main">
-      <a class="back" href="course-projects.html">Course Projects</a>
+    <main id="main" class="project-page">
+      <a class="back" href="course-projects.html"><span aria-hidden="true">←</span> Course Projects</a>
       <header class="project-header">
         <h1 class="project-title">Channel-Aware Coding through Optimal Transport</h1>
+        <div class="project-meta">
         <p class="meta">Course project · Information Theory and Coding · Fall 2025</p>
         <p class="meta">Instructor: Prof. M. M. Mojahedian, Sharif University of Technology</p>
         <p class="meta">With Sina Fathi</p>
-        <!-- Project resources: add confirmed links here when available.
-        <nav class="resource-links" aria-label="Project resources">
-          <a href="YOUR_REPOSITORY_URL">GitHub</a>
-          <a href="YOUR_REPORT_URL">Report</a>
-          <a href="YOUR_EXTERNAL_PROJECT_PAGE_URL">Project website</a>
-        </nav>
-        -->
+        </div>
+        <p class="project-lede">We studied distribution-constrained source–channel coding through optimal transport, focusing on the role of shared randomness. We analyzed the Gaussian case and compared separation-based, uncoded and hybrid transmission.</p>
+        
       </header>
-      <section class="project-detail" aria-labelledby="overview-title">
-        <h2 id="overview-title">Overview</h2>
-        <p>Used optimal transport to study when shared randomness is needed for optimal source–channel coding and why Gaussian sources can incur twice the distortion.</p>
-        <p>The receiver must reconstruct data with a prescribed probability distribution while minimizing distortion relative to the source. We examine how the physical channel can participate in this reconstruction through channel-aware optimal transport.</p>
-        <p>We worked through the main arguments in <em>Channel-Aware Optimal Transport: A Theoretical Framework for Generative Communication</em> by Qu et al., focusing on common randomness and Gaussian sources. We compared separation-based, uncoded, and hybrid transmission.</p>
-      </section>
+      <nav class="page-contents" aria-label="On this page">
+        <span>On this page</span>
+        <div>
+          <a href="#theory-title">Theoretical study</a>
+          <a href="#gaussian-title">Gaussian comparison</a>
+          <a href="#reference-title">Reference</a>
+        </div>
+      </nav>
       <section class="project-detail" aria-labelledby="theory-title">
-        <h2 id="theory-title">Theory and derivations</h2>
-        <ul>
-          <li><strong>The role of common randomness.</strong> Reconstructed the argument that source–channel separation is asymptotically optimal for this distribution-constrained problem when the encoder and decoder share unlimited randomness. Without a shared seed, separation is generally suboptimal, and channel randomness can help the decoder generate the target distribution.</li>
-          <li><strong>Hybrid achievability.</strong> Reviewed the auxiliary-variable construction, mutual-information conditions, likelihood encoding, and soft-covering argument used to establish an achievable distortion without common randomness.</li>
-          <li><strong>The double-distortion penalty.</strong> Derived the Gaussian reconstruction model in which independent compression and decoder-generation errors contribute equally to squared error. This gives twice the sum of the component error variances for the separation-based construction studied in the report.</li>
-          <li><strong>Reverse water-filling.</strong> Worked through the allocation of rate across independent Gaussian components, including the threshold that determines which components receive a positive coding rate.</li>
+        <h2 id="theory-title">Theoretical study</h2>
+<p>The decoder must match a prescribed output distribution while minimizing reconstruction error. Our study follows Qu et al.’s channel-aware optimal transport framework.</p>
+        <ul class="method-list">
+          <li><strong>Common randomness.</strong> We reconstructed the argument for the optimality of separation with unlimited shared randomness and examined why separation can be suboptimal without a shared seed.</li>
+          <li><strong>Hybrid achievability.</strong> We reviewed the auxiliary-variable construction, likelihood encoding and soft-covering argument for transmission without common randomness.</li>
+          <li><strong>Gaussian distortion.</strong> We derived the factor-of-two distortion penalty for the separation-based Gaussian construction without shared randomness, and the reverse water-filling allocation across independent source components.</li>
         </ul>
       </section>
       <section class="project-detail" aria-labelledby="gaussian-title">
-        <h2 id="gaussian-title">Comparing Gaussian coding schemes</h2>
-        <p>The comparison uses a Gaussian vector source with independent components, a scalar additive white Gaussian noise (AWGN) channel with a power constraint, and squared-error distortion. The reconstruction must preserve the source distribution.</p>
-        <ul>
-          <li><strong>Separation-based coding</strong> compresses the source digitally and transmits it through a reliable bit pipeline. Its distortion decreases with increasing power, but includes the generation penalty caused by the absence of a shared seed.</li>
-          <li><strong>Uncoded transmission</strong> sends the highest-variance component directly and generates the remaining components at the receiver. It performs well at low power; for a multi-component source, the unsent components leave an error floor at high power.</li>
-          <li><strong>Hybrid coding</strong> combines analog transmission of the dominant component with digital transmission of the remaining components. We analyze the power split, the low-power threshold below which the scheme becomes fully analog, and the argument showing an improvement over separation-based coding in this Gaussian setting.</li>
-        </ul>
+        <h2 id="gaussian-title">Gaussian comparison</h2>
+<p>The comparison uses independent Gaussian source components, a scalar additive white Gaussian noise channel, a power constraint and squared-error distortion. The reconstructed distribution must match the source distribution.</p>
+        <table class="results scheme-comparison">
+          <caption>Transmission schemes in the Gaussian model</caption>
+          <thead><tr><th scope="col">Scheme</th><th scope="col">Construction and behavior</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Separation-based</th><td>Digital source and channel coding. Distortion falls with power but includes the generation penalty without shared randomness.</td></tr>
+            <tr><th scope="row">Uncoded</th><td>Analog transmission of the highest-variance component; the remaining components are generated at the receiver. It performs well at low power but has a high-power error floor.</td></tr>
+            <tr><th scope="row">Hybrid</th><td>Analog transmission of the dominant component combined with digital transmission of the others. We analyzed the power split and the low-power threshold at which it becomes fully analog.</td></tr>
+          </tbody>
+        </table>
+        <p>In the Gaussian setting studied, hybrid coding improves on separation-based coding by using channel randomness in reconstruction.</p>
       </section>
       <section class="project-detail" aria-labelledby="reference-title">
-        <h2 id="reference-title">Main reference</h2>
-        <p>Xiqiang Qu, Ruibin Li, Jun Chen, Lei Yu, and Xinbing Wang.<br><a href="https://arxiv.org/abs/2412.19025">Channel-Aware Optimal Transport: A Theoretical Framework for Generative Communication</a>, 2024.</p>
+        <h2 id="reference-title">Reference</h2>
+<p class="reference">Xiqiang Qu, Ruibin Li, Jun Chen, Lei Yu and Xinbing Wang. <a href="https://arxiv.org/abs/2412.19025">Channel-Aware Optimal Transport: A Theoretical Framework for Generative Communication</a>, 2024.</p>
       </section>
-      <footer>Parham Moshashaei</footer>
+      <footer><span>Parham Moshashaei</span><a href="#main">Back to top <span aria-hidden="true">↑</span></a></footer>
     </main>
   </div>
 </body>

@@ -6,16 +6,19 @@
   <meta name="description" content="Parham Moshashaei — Electrical Engineering student at Sharif University of Technology. Research and projects in wireless communications, decentralized optimization, and information theory.">
   <meta name="color-scheme" content="light">
   <title>Parham Moshashaei</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23213f73'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='22' fill='white'%3EP%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles.css?v=20261007-1">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2314263f'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='22' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css?v=20261007-2">
+  <script src="site.js?v=20261007-2" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <div class="page">
     <aside class="profile" aria-label="Profile and navigation">
-      <img class="portrait" src="portrait.jpg" alt="Parham Moshashaei" width="640" height="640">
+      <div class="profile-identity">
+        <img class="portrait" src="portrait.jpg" alt="Parham Moshashaei" width="640" height="640">
       <h1 class="profile-name">Parham<br> Moshashaei</h1>
       <p class="role">B.Sc. in Electrical Engineering<br>Sharif University of Technology</p>
+      </div>
       <nav class="profile-links" aria-label="Profile links">
         <a href="Parham-Moshashaei-CV.pdf?v=20261006-8" download="Parham-Moshashaei-CV.pdf">Download CV</a>
         <a href="https://github.com/ParMosha">GitHub</a>
@@ -24,7 +27,9 @@
         <a href="mailto:" onclick="this.href='mailto:'+this.textContent.trim().split(' [dot] ').join('.').split(' [at] ').join('@')">23 [dot] parham [at] gmail [dot] com</a>
         <a href="mailto:" onclick="this.href='mailto:'+this.textContent.trim().split(' [dot] ').join('.').split(' [at] ').join('@')">Parham.Moshashaei23 [at] sharif.edu</a>
       </nav>
-      <nav class="section-links" aria-label="Main navigation">
+      <details class="site-navigation" open>
+        <summary>Navigation</summary>
+        <nav class="section-links" aria-label="Main navigation">
         <a href="#about">About</a>
         <a href="#projects">Research Projects</a>
         <a href="#background">Background</a>
@@ -32,38 +37,39 @@
         <a href="favorite-coursework.html">My Favorite Coursework</a>
         <a href="course-projects.html">Course Projects</a>
       </nav>
+      </details>
     </aside>
     <main id="main">
       
-      <div id="about">
-        <h2>About</h2>
-        <p class="intro">I’m an undergraduate student at Sharif University of Technology, expecting to graduate in 2027. My research spans wireless communications, decentralized optimization, and Information theory and its applications.</p>
+      <section id="about" class="about" aria-labelledby="about-title">
+        <h2 id="about-title">About</h2>
+        <p class="intro">I’m an undergraduate student at Sharif University of Technology, expecting to graduate in 2027. My research spans wireless communications, decentralized optimization, and information theory and its applications.</p>
         
-      </div>
+      </section>
 
       <section id="projects" aria-labelledby="projects-title">
         <h2 id="projects-title">Research Projects</h2>
         <article class="project">
           <h3><a href="project-ris-localization.html">Robust Localization with Reconfigurable Intelligent Surfaces</a></h3>
           <p class="meta">Research · Manuscript in preparation</p>
-          <p>I developed a 3D localization method that combines signal timing and strength across multiple RIS-assisted paths. It accounts for unknown clock offsets, transmit power and uncertain RIS gains, with an accuracy bound and an estimator based on semidefinite relaxation.</p>
-          <p class="meta">Supervisors: Prof. MM Mojahedian and Prof. R Amiri</p>
+          <p>I combine signal timing and strength for 3D localization in RIS-assisted links, accounting for unknown clock offset, transmit power and gain uncertainty. The work includes an accuracy bound and a constrained estimator.</p>
+          <p class="meta">Supervisors: Prof. M. M. Mojahedian and Prof. R. Amiri</p>
         </article>
         <article class="project">
           <h3><a href="project-decentralized-minimax.html">Federated Learning with Expectile Risk under Unknown Client Availability</a></h3>
           <p class="meta">Research · Ongoing</p>
-          <p>I study federated learning with uneven client participation. The method combines mean loss and upper-expectile risk, with cached corrections to local model and threshold updates.</p>
-          <p class="meta">Supervisor: Prof. MM Mojahedian</p>
+          <p>I study federated learning with uneven client participation, combining mean loss and upper-expectile risk. The method uses cached gradients to correct local model and loss-threshold updates.</p>
+          <p class="meta">Supervisor: Prof. M. M. Mojahedian</p>
         </article>
         <article class="project">
           <h3><a href="project-multi-agent-bandits.html">Multi-Agent Bandits under Action-Only Observation</a></h3>
           <p class="meta">Research · Ongoing</p>
-          <p>I study how bandit learners can coordinate by observing one another’s actions, without sharing rewards or sending messages. The work builds on single-agent algorithms and examines when these observations reduce redundant exploration.</p>
-          <p class="meta">Supervisor: Prof. S Vakili</p>
+          <p>I study whether bandit learners can coordinate by observing one another’s actions while keeping rewards private. I build on single-agent algorithms and analyze how this feedback affects regret and repeated exploration.</p>
+          <p class="meta">Supervisor: Prof. S. Vakili</p>
         </article>
 
         <p class="group-affiliation">Participant in the <a href="https://hanjidani.github.io/todl-course/">Theory of Deep Learning Reading Group</a></p>
-        <p><a href="course-projects.html">View my course projects</a>.</p>
+        <p class="project-index-link"><a href="course-projects.html">View my course projects <span aria-hidden="true">→</span></a></p>
       </section>
 
       <section id="background" aria-labelledby="background-title">
@@ -78,9 +84,9 @@
 
           <h3>Awards</h3>
           <ul>
-            <li>Gold Medal, Iran’s National Mathematical Olympiad <span class="meta">· 2023</span></li>
-            <li>Silver Medal, International Zhautykov Olympiad <span class="meta">· 2022</span></li>
-            <li>Second Prize, Tuymaada International Mathematical Olympiad <span class="meta">· 2022</span></li>
+            <li>Gold Medal, Iran’s National Mathematical Olympiad <span class="meta">2023</span></li>
+            <li>Silver Medal, International Zhautykov Olympiad <span class="meta">2022</span></li>
+            <li>Second Prize, Tuymaada International Mathematical Olympiad <span class="meta">2022</span></li>
           </ul>
 
           <h3>Skills</h3>
@@ -97,44 +103,44 @@
         <article class="teaching-entry">
           <h3>Engineering Mathematics</h3>
           <ul class="teaching-roles">
-            <li><strong>Head TA</strong> <span class="meta">· Fall 2026</span></li>
-            <li><strong>Assignment design</strong> <span class="meta">· 2025</span></li>
+            <li><strong>Head TA</strong> <span class="meta">Fall 2026</span></li>
+            <li><strong>Assignment design</strong> <span class="meta">2025</span></li>
           </ul>
         </article>
         <article class="teaching-entry">
           <h3>Engineering Probability and Statistics</h3>
           <ul class="teaching-roles">
-            <li><strong>Head TA for the course project and computational assignments</strong> <span class="meta">· Fall 2026</span></li>
-            <li><strong>Assignment and course-project design</strong> <span class="meta">· Fall 2024, Fall 2025</span></li>
-            <li><strong>Weekly tutorials</strong> <span class="meta">· Fall 2024, Fall 2025</span></li>
+            <li><strong>Head TA for course projects and computational assignments</strong> <span class="meta">Fall 2026</span></li>
+            <li><strong>Assignment and course-project design</strong> <span class="meta">Fall 2024, Fall 2025</span></li>
+            <li><strong>Weekly tutorials</strong> <span class="meta">Fall 2024, Fall 2025</span></li>
           </ul>
         </article>
         <article class="teaching-entry">
           <h3>Electronics I</h3>
           <ul class="teaching-roles">
-            <li><strong>Head of the course project</strong> <span class="meta">· 2025</span></li>
+            <li><strong>Head of the course project</strong> <span class="meta">2025</span></li>
           </ul>
         </article>
         <article class="teaching-entry">
           <h3>Electronics II</h3>
           <ul class="teaching-roles">
-            <li><strong>Head of the course project</strong> <span class="meta">· 2025</span></li>
+            <li><strong>Head of the course project</strong> <span class="meta">2025</span></li>
           </ul>
         </article>
         <article class="teaching-entry">
           <h3>Mathematical Methods</h3>
           <ul class="teaching-roles">
-            <li><strong>Assignment design</strong> <span class="meta">· 2025</span></li>
+            <li><strong>Assignment design</strong> <span class="meta">2025</span></li>
           </ul>
         </article>
         <article class="teaching-entry">
           <h3>Mathematical Olympiad Instruction</h3>
           <p class="meta">Freelance · 2022–2024</p>
-          <p>Developed instructional materials; several students won medals in national competitions.</p>
+          <p>I taught olympiad mathematics and developed lesson materials. Several students earned medals in national competitions.</p>
         </article>
       </section>
     
-      <footer>Parham Moshashaei</footer>
+      <footer><span>Parham Moshashaei</span><a href="#main">Back to top <span aria-hidden="true">↑</span></a></footer>
     </main>
   </div>
 </body>

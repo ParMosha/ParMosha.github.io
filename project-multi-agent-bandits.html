@@ -3,19 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Studying coordination among bandit learners through observed actions, without reward sharing or messages, and analyzing when this reduces redundant exploration.">
+  <meta name="description" content="I study decentralized bandit learning when agents can observe one another’s actions but keep their rewards private. There are no explicit messages between agents.">
   <meta name="color-scheme" content="light">
   <title>Multi-Agent Bandits under Action-Only Observation · Parham Moshashaei</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23213f73'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='22' fill='white'%3EP%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles.css?v=20261007-1">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2314263f'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='22' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css?v=20261007-2">
+  <script src="site.js?v=20261007-2" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <div class="page">
     <aside class="profile" aria-label="Profile and navigation">
-      <img class="portrait" src="portrait.jpg" alt="Parham Moshashaei" width="640" height="640">
+      <div class="profile-identity">
+        <img class="portrait" src="portrait.jpg" alt="Parham Moshashaei" width="640" height="640">
       <p class="profile-name"><a href="index.html">Parham<br> Moshashaei</a></p>
       <p class="role">B.Sc. in Electrical Engineering<br>Sharif University of Technology</p>
+      </div>
       <nav class="profile-links" aria-label="Profile links">
         <a href="Parham-Moshashaei-CV.pdf?v=20261006-8" download="Parham-Moshashaei-CV.pdf">Download CV</a>
         <a href="https://github.com/ParMosha">GitHub</a>
@@ -24,7 +27,9 @@
         <a href="mailto:" onclick="this.href='mailto:'+this.textContent.trim().split(' [dot] ').join('.').split(' [at] ').join('@')">23 [dot] parham [at] gmail [dot] com</a>
         <a href="mailto:" onclick="this.href='mailto:'+this.textContent.trim().split(' [dot] ').join('.').split(' [at] ').join('@')">Parham.Moshashaei23 [at] sharif.edu</a>
       </nav>
-      <nav class="section-links" aria-label="Main navigation">
+      <details class="site-navigation" open>
+        <summary>Navigation</summary>
+        <nav class="section-links" aria-label="Main navigation">
         <a href="index.html#about">About</a>
         <a href="index.html#projects" aria-current="true">Research Projects</a>
         <a href="index.html#background">Background</a>
@@ -32,31 +37,24 @@
         <a href="favorite-coursework.html">My Favorite Coursework</a>
         <a href="course-projects.html">Course Projects</a>
       </nav>
+      </details>
     </aside>
-    <main id="main">
-      <a class="back" href="index.html#projects">Research Projects</a>
+    <main id="main" class="project-page">
+      <a class="back" href="index.html#projects"><span aria-hidden="true">←</span> Research Projects</a>
       <header class="project-header">
         <h1 class="project-title">Multi-Agent Bandits under Action-Only Observation</h1>
+        <div class="project-meta">
         <p class="meta">Research · Ongoing</p>
-        <p class="meta">Supervisor: Prof. S Vakili</p>
-        <!-- Project resources: add confirmed links here when available.
-        <nav class="resource-links" aria-label="Project resources">
-          <a href="YOUR_REPOSITORY_URL">GitHub</a>
-          <a href="YOUR_REPORT_URL">Report</a>
-          <a href="YOUR_EXTERNAL_PROJECT_PAGE_URL">Project website</a>
-        </nav>
-        -->
+        <p class="meta">Supervisor: Prof. S. Vakili</p>
+        </div>
+        <p class="project-lede">I study decentralized bandit learning when agents can observe one another’s actions but keep their rewards private. There are no explicit messages between agents.</p>
+        
       </header>
-      <section class="project-detail" aria-labelledby="overview-title">
-        <h2 id="overview-title">Overview</h2>
-        <p>I study how bandit learners can coordinate by observing one another’s actions, without sharing rewards or sending messages. The question is whether these observations can reduce the exploration that agents repeat when learning independently.</p>
-      </section>
       <section class="project-detail" aria-labelledby="work-title">
-        <h2 id="work-title">Approach</h2>
-        <p>Each agent uses a single-agent bandit algorithm and observes the actions chosen by the other agents. Rewards remain private. I analyze regret to understand what an agent can learn from these action sequences and when that information helps coordinate exploration.</p>
-        <!-- Add figures, methodology, reports, and further sections below as the project develops. -->
+        <h2 id="work-title">Research question</h2>
+<p>Can observing other agents’ actions reduce the exploration that learners repeat when acting independently? I build on single-agent bandit algorithms and analyze regret to understand what this restricted feedback reveals and when it helps coordinate exploration.</p>
       </section>
-      <footer>Parham Moshashaei</footer>
+      <footer><span>Parham Moshashaei</span><a href="#main">Back to top <span aria-hidden="true">↑</span></a></footer>
     </main>
   </div>
 </body>

@@ -3,19 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A convex model for risk-aware trade splitting across decentralized exchange pools using on-chain liquidity and MEV data, with CVaR tail-risk control.">
+  <meta name="description" content="I developed a convex router that splits trades across automated market maker pools while balancing average execution cost and tail risk. The model includes fees, price impact, gas costs and uncertain liquidity.">
   <meta name="color-scheme" content="light">
   <title>Risk-Aware Trade Routing across Decentralized Exchanges · Parham Moshashaei</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23213f73'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='22' fill='white'%3EP%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles.css?v=20261007-1">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2314263f'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='22' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css?v=20261007-2">
+  <script src="site.js?v=20261007-2" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <div class="page">
     <aside class="profile" aria-label="Profile and navigation">
-      <img class="portrait" src="portrait.jpg" alt="Parham Moshashaei" width="640" height="640">
+      <div class="profile-identity">
+        <img class="portrait" src="portrait.jpg" alt="Parham Moshashaei" width="640" height="640">
       <p class="profile-name"><a href="index.html">Parham<br> Moshashaei</a></p>
       <p class="role">B.Sc. in Electrical Engineering<br>Sharif University of Technology</p>
+      </div>
       <nav class="profile-links" aria-label="Profile links">
         <a href="Parham-Moshashaei-CV.pdf?v=20261006-8" download="Parham-Moshashaei-CV.pdf">Download CV</a>
         <a href="https://github.com/ParMosha">GitHub</a>
@@ -24,70 +27,68 @@
         <a href="mailto:" onclick="this.href='mailto:'+this.textContent.trim().split(' [dot] ').join('.').split(' [at] ').join('@')">23 [dot] parham [at] gmail [dot] com</a>
         <a href="mailto:" onclick="this.href='mailto:'+this.textContent.trim().split(' [dot] ').join('.').split(' [at] ').join('@')">Parham.Moshashaei23 [at] sharif.edu</a>
       </nav>
-      <nav class="section-links" aria-label="Main navigation">
+      <details class="site-navigation" open>
+        <summary>Navigation</summary>
+        <nav class="section-links" aria-label="Main navigation">
         <a href="index.html#about">About</a>
         <a href="index.html#projects">Research Projects</a>
         <a href="index.html#background">Background</a>
         <a href="index.html#teaching">Teaching</a>
         <a href="favorite-coursework.html">My Favorite Coursework</a>
-        <a href="course-projects.html" aria-current="page">Course Projects</a>
+        <a href="course-projects.html" aria-current="true">Course Projects</a>
       </nav>
+      </details>
     </aside>
-    <main id="main">
-      <a class="back" href="course-projects.html">Course Projects</a>
+    <main id="main" class="project-page">
+      <a class="back" href="course-projects.html"><span aria-hidden="true">←</span> Course Projects</a>
       <header class="project-header">
         <h1 class="project-title">Risk-Aware Trade Routing across Decentralized Exchanges</h1>
+        <div class="project-meta">
         <p class="meta">Course project · Convex Optimization</p>
         <p class="meta">Instructor: Prof. Dastgheib, Sharif University of Technology</p>
+        </div>
+        <p class="project-lede">I developed a convex router that splits trades across automated market maker pools while balancing average execution cost and tail risk. The model includes fees, price impact, gas costs and uncertain liquidity.</p>
         
-        <!-- Project resources: add confirmed links here when available.
-        <nav class="resource-links" aria-label="Project resources">
-          <a href="YOUR_REPOSITORY_URL">GitHub</a>
-          <a href="YOUR_REPORT_URL">Report</a>
-          <a href="YOUR_EXTERNAL_PROJECT_PAGE_URL">Project website</a>
-        </nav>
-        -->
       </header>
-      <section class="project-detail" aria-labelledby="overview-title">
-        <h2 id="overview-title">Overview</h2>
-        <p>I formulated a convex model to split trades across exchange pools using on-chain liquidity and maximal extractable value (MEV) data, with a conditional value-at-risk (CVaR) constraint to limit tail risk.</p>
-        <p>I also studied a formulation that minimizes expected execution cost plus a weighted CVaR term, accounting for fees, price impact and gas costs across automated market makers (AMMs). At the 95% confidence level, CVaR measures the average cost in the worst 5% of modeled outcomes.</p>
-      </section>
+      <nav class="page-contents" aria-label="On this page">
+        <span>On this page</span>
+        <div>
+          <a href="#method-title">Method</a>
+          <a href="#data-title">Data and evaluation</a>
+          <a href="#results-title">Results</a>
+          <a href="#limitations-title">Gas costs and model limits</a>
+        </div>
+      </nav>
       <section class="project-detail" aria-labelledby="method-title">
         <h2 id="method-title">Method</h2>
-        <ul>
-          <li><strong>Execution-cost model.</strong> Derived a convex approximation from the constant-product AMM invariant: a linear fee term plus a quadratic price-impact term scaled by available liquidity. Historical liquidity shortfalls define adverse execution scenarios.</li>
-          <li><strong>CVaR formulation.</strong> Used the Rockafellar–Uryasev epigraph formulation, with a threshold and nonnegative excess-loss variables. The risk weight controls the trade-off between average cost and tail cost. I established convexity and checked the formulation against CVXPY's disciplined convex programming rules.</li>
-          <li><strong>Implementation.</strong> Built a parameterized CVXPY problem solved with CLARABEL, with SCS as a fallback. The five-pool, 120-scenario base case has 131 variables and 251 constraints; the report records a 14.6 ms warm solve. Sensitivity experiments vary order size, confidence level, liquidity stress, and risk weight.</li>
-        </ul>
+<p>I derived a convex cost approximation from the constant-product AMM model and used conditional value-at-risk (CVaR) to measure adverse execution costs. At a 95% confidence level, CVaR is the average cost in the worst 5% of modeled outcomes.</p>
+        <p>The objective combines expected cost with a weighted CVaR term. I used the Rockafellar–Uryasev epigraph formulation, established convexity and implemented a parameterized CVXPY problem with CLARABEL and an SCS fallback. The five-pool, 120-scenario base case has 131 variables and 251 constraints; its recorded warm solve time is 14.6 ms.</p>
       </section>
       <section class="project-detail" aria-labelledby="data-title">
         <h2 id="data-title">Data and evaluation</h2>
-        <p>The study uses daily DefiLlama TVL histories for five Ethereum USDC–WETH pools: three Uniswap V3 fee tiers (0.01%, 0.05%, and 0.3%), Uniswap V2, and SushiSwap. Scenarios preserve cross-pool dependence by sampling the same historical days across pools.</p>
-        <p>For the backtest, I constructed 2,500 parent orders by aggregating one-minute aggressive sells from 25.5 million Binance ETH/USDT aggregated trades between August 16 and September 14, 2026. Each routing decision uses only earlier liquidity observations. Costs are then evaluated with the execution-cost model at the day's observed liquidity.</p>
+<p>I used daily DefiLlama TVL histories for five Ethereum USDC–WETH pools: three Uniswap V3 fee tiers, Uniswap V2 and SushiSwap. Scenarios sample the same historical days across pools to retain cross-pool dependence.</p>
+        <p>The backtest uses 2,500 parent orders constructed from one-minute aggressive sells in 25.5 million Binance ETH/USDT aggregated trades, from August 16 to September 14, 2026. Each decision uses earlier liquidity observations; execution costs are then evaluated with the model at the day’s observed liquidity.</p>
       </section>
       <section class="project-detail" aria-labelledby="results-title">
         <h2 id="results-title">Results</h2>
-        <p>For a $250,000 order with 120 historical scenarios, a 95% CVaR level, and risk weight 1, the router reduces modeled tail cost by <strong>19.6%</strong> relative to the best single pool. Compared with mean-only routing, the reduction is <strong>0.7%</strong>, at a 0.26% increase in mean cost.</p>
+<p>For a $250,000 order, 120 historical scenarios, a 95% CVaR level and risk weight 1, modeled tail cost falls by <strong>19.6%</strong> versus the best single pool. The reduction versus mean-only routing is <strong>0.7%</strong>, with a 0.26% increase in mean cost.</p>
         <table class="results">
-          <caption>Modeled execution costs in the 2,500-order walk-forward backtest (USD)</caption>
-          <thead>
-            <tr><th scope="col">Strategy</th><th scope="col">Mean cost per order</th><th scope="col">CVaR at 95%</th></tr>
-          </thead>
+          <caption>Modeled costs in the 2,500-order walk-forward backtest (USD)</caption>
+          <thead><tr><th scope="col">Strategy</th><th scope="col">Mean cost per order</th><th scope="col">CVaR at 95%</th></tr></thead>
           <tbody>
             <tr><th scope="row">CVaR router</th><td>$6,909</td><td>$117,000</td></tr>
             <tr><th scope="row">Mean-only router</th><td>$6,917</td><td>$117,140</td></tr>
             <tr><th scope="row">Best single pool</th><td>$9,987</td><td>$172,781</td></tr>
           </tbody>
         </table>
-        <p>The CVaR router's backtest tail cost is <strong>32.3% lower</strong> than the best single pool's, with an average modeled saving of <strong>$3,078 per order</strong>. Benefits are concentrated in larger orders. CVaR and mean-only routing are nearly tied out of sample, with a 0.12% tail-cost difference; doubling the historical deviation intensity in the scenario experiment increases CVaR's advantage to 3.5%.</p>
+        <p>Backtest tail cost is <strong>32.3% lower</strong> than the best single pool’s, with an average modeled saving of <strong>$3,078 per order</strong>. Gains are concentrated in larger orders. CVaR and mean-only routing are nearly tied out of sample; doubling liquidity-deviation intensity in the scenario experiment increases CVaR’s tail-cost advantage to 3.5%.</p>
       </section>
       <section class="project-detail" aria-labelledby="limitations-title">
         <h2 id="limitations-title">Gas costs and model limits</h2>
-        <p>I showed that the relaxed pool-usage variables reduce to allocation shares, making the proposed sparsity penalty constant. This relaxation undercharges fixed gas when an order is split and can make small orders use too many pools. A gas-guard rule compares the split allocation with the best single pool, charging full gas for each used pool, and keeps the cheaper plan on the historical scenario set.</p>
-        <p>The results are model-based estimates. Daily TVL is a liquidity proxy, gas is estimated, and the constant-product approximation does not capture Uniswap V3's full concentrated-liquidity structure. The backtest uses order sizes derived from centralized-exchange trades; it does not replay executed DEX swaps.</p>
+<p>I showed that the relaxed pool-usage variables collapse to allocation shares, making the sparsity penalty constant and undercharging fixed gas for split orders. A gas-guard rule compares the split route with the best single pool after charging full gas per used pool.</p>
+        <p>These are model-based estimates. Daily TVL is a liquidity proxy, gas is estimated, and the constant-product approximation omits Uniswap V3’s full concentrated-liquidity structure. The backtest uses order sizes derived from centralized-exchange trades rather than replaying executed DEX swaps.</p>
       </section>
-      <footer>Parham Moshashaei</footer>
+      <footer><span>Parham Moshashaei</span><a href="#main">Back to top <span aria-hidden="true">↑</span></a></footer>
     </main>
   </div>
 </body>

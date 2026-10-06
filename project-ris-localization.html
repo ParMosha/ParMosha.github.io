@@ -3,19 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Robust 3D localization with multiple RISs, combining TDoA and RSS measurements under stochastic gain uncertainty. Research by Parham Moshashaei.">
+  <meta name="description" content="I developed an uncertainty-aware 3D localization method for RIS-assisted wireless links. It combines signal timing and strength while accounting for unknown clock offset, transmit power and RIS gains.">
   <meta name="color-scheme" content="light">
   <title>Robust Localization with Reconfigurable Intelligent Surfaces · Parham Moshashaei</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23213f73'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='22' fill='white'%3EP%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles.css?v=20261007-1">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2314263f'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='22' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css?v=20261007-2">
+  <script src="site.js?v=20261007-2" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <div class="page">
     <aside class="profile" aria-label="Profile and navigation">
-      <img class="portrait" src="portrait.jpg" alt="Parham Moshashaei" width="640" height="640">
+      <div class="profile-identity">
+        <img class="portrait" src="portrait.jpg" alt="Parham Moshashaei" width="640" height="640">
       <p class="profile-name"><a href="index.html">Parham<br> Moshashaei</a></p>
       <p class="role">B.Sc. in Electrical Engineering<br>Sharif University of Technology</p>
+      </div>
       <nav class="profile-links" aria-label="Profile links">
         <a href="Parham-Moshashaei-CV.pdf?v=20261006-8" download="Parham-Moshashaei-CV.pdf">Download CV</a>
         <a href="https://github.com/ParMosha">GitHub</a>
@@ -24,7 +27,9 @@
         <a href="mailto:" onclick="this.href='mailto:'+this.textContent.trim().split(' [dot] ').join('.').split(' [at] ').join('@')">23 [dot] parham [at] gmail [dot] com</a>
         <a href="mailto:" onclick="this.href='mailto:'+this.textContent.trim().split(' [dot] ').join('.').split(' [at] ').join('@')">Parham.Moshashaei23 [at] sharif.edu</a>
       </nav>
-      <nav class="section-links" aria-label="Main navigation">
+      <details class="site-navigation" open>
+        <summary>Navigation</summary>
+        <nav class="section-links" aria-label="Main navigation">
         <a href="index.html#about">About</a>
         <a href="index.html#projects" aria-current="true">Research Projects</a>
         <a href="index.html#background">Background</a>
@@ -32,57 +37,69 @@
         <a href="favorite-coursework.html">My Favorite Coursework</a>
         <a href="course-projects.html">Course Projects</a>
       </nav>
+      </details>
     </aside>
-    <main id="main">
-      <a class="back" href="index.html#projects">Research Projects</a>
+    <main id="main" class="project-page">
+      <a class="back" href="index.html#projects"><span aria-hidden="true">←</span> Research Projects</a>
       <header class="project-header">
         <h1 class="project-title">Robust Localization with Reconfigurable Intelligent Surfaces</h1>
+        <div class="project-meta">
         <p class="meta">Research · Manuscript in preparation</p>
-        <p class="meta">Supervisors: Prof. MM Mojahedian and Prof. R Amiri, Sharif University of Technology</p>
-        <!-- Project resources: add confirmed links here when available.
-        <nav class="resource-links" aria-label="Project resources">
-          <a href="YOUR_REPOSITORY_URL">GitHub</a>
-          <a href="YOUR_REPORT_URL">Report</a>
-          <a href="YOUR_EXTERNAL_PROJECT_PAGE_URL">Project website</a>
-        </nav>
-        -->
+        <p class="meta">Supervisors: Prof. M. M. Mojahedian and Prof. R. Amiri, Sharif University of Technology</p>
+        </div>
+        <p class="project-lede">I developed an uncertainty-aware 3D localization method for RIS-assisted wireless links. It combines signal timing and strength while accounting for unknown clock offset, transmit power and RIS gains.</p>
+        
       </header>
+      <nav class="page-contents" aria-label="On this page">
+        <span>On this page</span>
+        <div>
+          <a href="#overview-title">Localization model</a>
+          <a href="#method-title">Method</a>
+          <a href="#results-title">Results</a>
+          <a href="#scope-title">Assumptions</a>
+        </div>
+      </nav>
       <section class="project-detail" aria-labelledby="overview-title">
-        <h2 id="overview-title">Overview</h2>
-        <p>I developed 3D localization from signal timing and strength across multiple RIS-assisted paths, handling unknown clock offsets, transmit power and gain uncertainty. The work derives an accuracy bound and an estimator using semidefinite relaxation. At 30 dB SNR, 100 MHz bandwidth and 5% gain uncertainty, position RMSE was <strong>0.313 m</strong>, compared with <strong>1.54 m</strong> under hardware-unaware weighting.</p>
-        <p>The model uses an asynchronous, single-antenna user and a single-antenna base station with known base-station and RIS positions. A wideband OFDM link provides one direct path and one dominant reflected path through each RIS.</p>
-        <p>Time-difference-of-arrival (TDoA) measurements remove the common clock offset, while received-signal-strength (RSS) ratios remove the unknown transmit-power scale. The challenge is to combine these measurements when the effective RIS gains are uncertain: treating nominal gains as exact can make RSS measurements misleadingly confident.</p>
+        <h2 id="overview-title">Localization model</h2>
+<p>The model has a single-antenna user, a base station and multiple RIS panels with known locations. A wideband OFDM link provides a direct path and one dominant reflected path per panel.</p>
+        <p>Time-difference-of-arrival (TDoA) measurements remove the common clock offset; received-signal-strength (RSS) ratios remove the unknown transmit-power scale. Combining them requires care: uncertain RIS gains can make RSS measurements less reliable than their nominal values suggest.</p>
       </section>
       <section class="project-detail" aria-labelledby="method-title">
         <h2 id="method-title">Method</h2>
-        <ul>
-          <li><strong>Hybrid information bound.</strong> Treat the position, synchronization, power, and phase parameters as deterministic unknowns, and the RIS gains as random nuisance parameters with known statistics. The exact hybrid Cramér–Rao bound (HCRB) retains correlations between paths; a simpler resolvable-path approximation is used only when those correlations are sufficiently small.</li>
-          <li><strong>Uncertainty-aware weighting.</strong> Propagate preliminary channel-estimation noise and RIS-gain perturbations as separate covariance contributions, avoiding double counting. Update the weights using the current position estimate so the receiver does not require the true geometry.</li>
-          <li><strong>Constrained estimation.</strong> Form a weighted least-squares (WLS) problem with a five-variable augmented state and physical distance constraints. A compact semidefinite relaxation (SDR) provides a solution whose rank-one consistency can be checked before recovery or refinement.</li>
-          <li><strong>Geometry and identifiability.</strong> Examine rank and conditioning of the localization equations. Three well-placed panels can provide full rank for the augmented state; additional panels help only when their placement adds useful geometric information.</li>
+<ul class="method-list">
+          <li><strong>Information bound.</strong> I derived a hybrid Cramér–Rao bound (HCRB) that treats RIS gains as random nuisance parameters and retains cross-path correlations. A resolvable-path approximation is used only when those correlations are small.</li>
+          <li><strong>Measurement weighting.</strong> The weights account separately for channel-estimation noise and RIS-gain uncertainty. They are updated from the estimated position, so the receiver does not need the true geometry.</li>
+          <li><strong>Constrained estimation.</strong> I formulated a five-variable weighted least-squares problem with physical distance constraints and a semidefinite relaxation (SDR). Dense numerical sweeps use Gauss–Newton refinement of the same constrained objective; representative SDR solutions are checked separately.</li>
+          <li><strong>Geometry.</strong> I examined rank and conditioning of the localization equations. Three well-placed panels give full rank in the tested deployment; further panels help when they add geometric diversity.</li>
         </ul>
       </section>
       <section class="project-detail" aria-labelledby="results-title">
-        <h2 id="results-title">Numerical results</h2>
-        <p>I evaluated SNR, bandwidth, gain uncertainty, and RIS placement with 5,000 independent Monte Carlo trials per stochastic sweep point. The examples below use five RIS panels. SNR refers to the per-subcarrier line-of-sight reference SNR, and gain uncertainty is the standard deviation relative to the nominal gain.</p>
-        <table class="results" aria-label="Selected 3D position RMSE results">
-          <thead>
-            <tr><th scope="col">Operating point</th><th scope="col">3D position error</th></tr>
-          </thead>
+        <h2 id="results-title">Results</h2>
+<p>The simulations use five RIS panels and 5,000 Monte Carlo trials per stochastic sweep point. Accounting for gain uncertainty prevents the large error increase seen when nominal gains are treated as exact.</p>
+        <figure class="project-figure">
+          <img src="ris-gain-uncertainty.png" width="764" height="610" loading="lazy" alt="Position error versus RIS-gain uncertainty. Uncertainty-aware joint TDoA/RSS approaches the TDoA-only baseline as uncertainty increases, while hardware-unaware joint estimation deteriorates.">
+          <figcaption>3D position RMSE versus relative RIS-gain standard deviation, at 30 dB reference line-of-sight SNR and 100 MHz bandwidth.</figcaption>
+        </figure>
+        <table class="results">
+          <caption>Selected 3D position RMSE results</caption>
+          <thead><tr><th scope="col">Operating point</th><th scope="col">Robust estimator</th><th scope="col">Reference</th></tr></thead>
           <tbody>
-            <tr><td>40 dB · 200 MHz<br>5% gain uncertainty</td><td>Robust RMSE: <strong>3.96 mm</strong><br>HCRB position error bound: 3.86 mm<br>Approximately 2.6% above the bound.</td></tr>
-            <tr><td>30 dB · 100 MHz<br>5% gain uncertainty</td><td>Robust RMSE: <strong>0.313 m</strong><br>Hardware-unaware weighting: 1.54 m.</td></tr>
-            <tr><td>30 dB · 100 MHz<br>10% gain uncertainty</td><td>Robust RMSE: <strong>0.319 m</strong><br>Hardware-unaware weighting: 2.36 m.</td></tr>
+            <tr><th scope="row">40 dB · 200 MHz<br>5% gain uncertainty</th><td>3.96 mm</td><td>3.86 mm HCRB bound</td></tr>
+            <tr><th scope="row">30 dB · 100 MHz<br>5% gain uncertainty</th><td>0.313 m</td><td>1.54 m with hardware-unaware weighting</td></tr>
+            <tr><th scope="row">30 dB · 100 MHz<br>10% gain uncertainty</th><td>0.319 m</td><td>2.36 m with hardware-unaware weighting</td></tr>
           </tbody>
         </table>
-        <p>These are simulations at the preliminary-channel-estimate level. The error generator retains cross-path correlations through the exact channel information matrix. Dense sweeps enforce the physical constraints by eliminating the auxiliary variables and refining the same WLS objective with Gauss–Newton iterations; representative SDR solutions are checked separately.</p>
+        <p>As gain uncertainty grows, the estimator gives RSS less weight and approaches TDoA-only performance. Close agreement with the information bound occurs in the tested high-SNR, resolvable-path regime.</p>
+        <details class="technical-note">
+          <summary>Simulation details</summary>
+          <p>SNR is the per-subcarrier line-of-sight reference SNR. Gain uncertainty is the standard deviation relative to nominal gain. Simulations start from preliminary channel estimates, with cross-path correlations retained through the exact channel information matrix.</p>
+        </details>
       </section>
       <section class="project-detail" aria-labelledby="scope-title">
-        <h2 id="scope-title">What the results show</h2>
-        <p>As gain uncertainty increases, the estimator reduces the influence of RSS and approaches TDoA-only performance. When limited bandwidth makes paths difficult to separate, RSS can provide complementary geometric information. The close agreement with the information bound occurs in the tested resolvable, high-SNR regime.</p>
-        <p>The model assumes a direct line-of-sight path, one dominant path per RIS, known anchor locations, and available gain statistics. Its local uncertainty approximation is most appropriate for small gain perturbations.</p>
+        <h2 id="scope-title">Assumptions</h2>
+<p>The model assumes a direct line-of-sight path, known anchor locations, one dominant path per RIS, and available gain statistics. The local uncertainty approximation is most suitable for small gain perturbations.</p>
       </section>
-      <footer>Parham Moshashaei</footer>
+      <footer><span>Parham Moshashaei</span><a href="#main">Back to top <span aria-hidden="true">↑</span></a></footer>
     </main>
   </div>
 </body>

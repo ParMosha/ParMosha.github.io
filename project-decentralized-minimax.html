@@ -3,19 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Federated learning with expectile risk under unknown client availability, using cached corrections to local model and threshold updates.">
+  <meta name="description" content="I study federated learning when client participation is uneven and its distribution is unknown. The objective combines mean loss with upper-expectile risk to give more weight to large prediction errors.">
   <meta name="color-scheme" content="light">
   <title>Federated Learning with Expectile Risk under Unknown Client Availability · Parham Moshashaei</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23213f73'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='22' fill='white'%3EP%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles.css?v=20261007-1">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2314263f'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='22' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css?v=20261007-2">
+  <script src="site.js?v=20261007-2" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <div class="page">
     <aside class="profile" aria-label="Profile and navigation">
-      <img class="portrait" src="portrait.jpg" alt="Parham Moshashaei" width="640" height="640">
+      <div class="profile-identity">
+        <img class="portrait" src="portrait.jpg" alt="Parham Moshashaei" width="640" height="640">
       <p class="profile-name"><a href="index.html">Parham<br> Moshashaei</a></p>
       <p class="role">B.Sc. in Electrical Engineering<br>Sharif University of Technology</p>
+      </div>
       <nav class="profile-links" aria-label="Profile links">
         <a href="Parham-Moshashaei-CV.pdf?v=20261006-8" download="Parham-Moshashaei-CV.pdf">Download CV</a>
         <a href="https://github.com/ParMosha">GitHub</a>
@@ -24,7 +27,9 @@
         <a href="mailto:" onclick="this.href='mailto:'+this.textContent.trim().split(' [dot] ').join('.').split(' [at] ').join('@')">23 [dot] parham [at] gmail [dot] com</a>
         <a href="mailto:" onclick="this.href='mailto:'+this.textContent.trim().split(' [dot] ').join('.').split(' [at] ').join('@')">Parham.Moshashaei23 [at] sharif.edu</a>
       </nav>
-      <nav class="section-links" aria-label="Main navigation">
+      <details class="site-navigation" open>
+        <summary>Navigation</summary>
+        <nav class="section-links" aria-label="Main navigation">
         <a href="index.html#about">About</a>
         <a href="index.html#projects" aria-current="true">Research Projects</a>
         <a href="index.html#background">Background</a>
@@ -32,37 +37,42 @@
         <a href="favorite-coursework.html">My Favorite Coursework</a>
         <a href="course-projects.html">Course Projects</a>
       </nav>
+      </details>
     </aside>
-    <main id="main">
-      <a class="back" href="index.html#projects">Research Projects</a>
+    <main id="main" class="project-page">
+      <a class="back" href="index.html#projects"><span aria-hidden="true">←</span> Research Projects</a>
       <header class="project-header">
         <h1 class="project-title">Federated Learning with Expectile Risk under Unknown Client Availability</h1>
+        <div class="project-meta">
         <p class="meta">Research · Ongoing</p>
-        <p class="meta">Supervisor: Prof. MM Mojahedian, Sharif University of Technology</p>
-        <!-- Project resources: add confirmed links here when available.
-        <nav class="resource-links" aria-label="Project resources">
-          <a href="YOUR_REPOSITORY_URL">GitHub</a>
-          <a href="YOUR_REPORT_URL">Report</a>
-          <a href="YOUR_EXTERNAL_PROJECT_PAGE_URL">Project website</a>
-        </nav>
-        -->
+        <p class="meta">Supervisor: Prof. M. M. Mojahedian, Sharif University of Technology</p>
+        </div>
+        <p class="project-lede">I study federated learning when client participation is uneven and its distribution is unknown. The objective combines mean loss with upper-expectile risk to give more weight to large prediction errors.</p>
+        
       </header>
+      <nav class="page-contents" aria-label="On this page">
+        <span>On this page</span>
+        <div>
+          <a href="#overview-title">Risk objective</a>
+          <a href="#method-title">Method</a>
+          <a href="#theory-title">Analysis</a>
+        </div>
+      </nav>
       <section class="project-detail" aria-labelledby="overview-title">
-        <h2 id="overview-title">Overview</h2>
-        <p>A federated model can have a low average loss while making large errors on a small part of its data. I study this problem when clients participate unevenly and their availability distribution is unknown.</p>
-        <p>The training objective combines mean loss with upper-expectile risk. The expectile gives more weight to losses above a shared threshold, making the objective sensitive to the size of large prediction errors.</p>
+        <h2 id="overview-title">Risk objective</h2>
+<p>An upper expectile is a loss threshold that balances weighted excesses and shortfalls, giving greater weight to losses above the threshold. The objective is defined on the distribution of observed losses, so it reflects which clients participate.</p>
       </section>
       <section class="project-detail" aria-labelledby="method-title">
         <h2 id="method-title">Method</h2>
-        <p>I formulate the objective as a minimax problem in the model, a loss threshold and a scalar multiplier. Clients update the model and threshold locally; the server aggregates their updates and adjusts the shared multiplier.</p>
-        <p>Each client stores an estimate of its risk-weighted gradient. During local training, it subtracts that estimate and adds the participating clients' average control. This gives a joint correction for model and threshold updates. The analysis accounts for estimates becoming stale as the model and risk state change between client visits.</p>
+<p>I formulate the objective as a minimax problem in the model, a shared loss threshold and a scalar multiplier. Clients update the model and threshold locally. The server aggregates their updates and adjusts the multiplier.</p>
+        <p>Each client caches a risk-weighted gradient estimate. Local updates subtract that estimate and add the participating clients’ average control, correcting both the model and threshold updates. The analysis tracks how these estimates become stale as the shared model and risk parameters change between visits.</p>
       </section>
       <section class="project-detail" aria-labelledby="theory-title">
         <h2 id="theory-title">Analysis</h2>
-        <p>Softplus smoothing and quadratic dual regularization give a tractable surrogate, with a bound on its approximation error. The stationarity analysis separates sampling noise, local drift, stale controls and error in tracking the multiplier.</p>
-        <p>For the smoothed objective, a preliminary analysis bounds the average expected squared gradient norm by <strong>O(R<sup>−2/5</sup>)</strong> over R communication rounds, under smoothness, bounded-gradient, variance and stationary, independent-participation assumptions.</p>
+        <p>Softplus smoothing and quadratic regularization of the multiplier give a tractable surrogate with a quantified approximation error. The preliminary analysis separates sampling noise, local drift, stale controls and error in tracking the multiplier.</p>
+        <p>For fixed surrogate parameters, the average expected squared gradient norm is bounded by <strong>O(R<sup>−2/5</sup>)</strong> over R communication rounds. The bound assumes smoothness, bounded gradients, finite variance and independent, stationary sampling of nonempty client cohorts. It applies to the smoothed objective.</p>
       </section>
-      <footer>Parham Moshashaei</footer>
+      <footer><span>Parham Moshashaei</span><a href="#main">Back to top <span aria-hidden="true">↑</span></a></footer>
     </main>
   </div>
 </body>

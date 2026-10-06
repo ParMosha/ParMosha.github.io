@@ -3,19 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Designed a combinational 32-bit floating-point adder in Verilog, with exponent alignment, signed significand addition, normalization, and rounding logic.">
+  <meta name="description" content="I designed a combinational 32-bit floating-point adder in Verilog. The datapath aligns the operands, adds their signed significands, then normalizes and rounds the result.">
   <meta name="color-scheme" content="light">
   <title>Floating-Point Adder · Parham Moshashaei</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23213f73'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='22' fill='white'%3EP%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles.css?v=20261007-1">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2314263f'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='22' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css?v=20261007-2">
+  <script src="site.js?v=20261007-2" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <div class="page">
     <aside class="profile" aria-label="Profile and navigation">
-      <img class="portrait" src="portrait.jpg" alt="Parham Moshashaei" width="640" height="640">
+      <div class="profile-identity">
+        <img class="portrait" src="portrait.jpg" alt="Parham Moshashaei" width="640" height="640">
       <p class="profile-name"><a href="index.html">Parham<br> Moshashaei</a></p>
       <p class="role">B.Sc. in Electrical Engineering<br>Sharif University of Technology</p>
+      </div>
       <nav class="profile-links" aria-label="Profile links">
         <a href="Parham-Moshashaei-CV.pdf?v=20261006-8" download="Parham-Moshashaei-CV.pdf">Download CV</a>
         <a href="https://github.com/ParMosha">GitHub</a>
@@ -24,44 +27,45 @@
         <a href="mailto:" onclick="this.href='mailto:'+this.textContent.trim().split(' [dot] ').join('.').split(' [at] ').join('@')">23 [dot] parham [at] gmail [dot] com</a>
         <a href="mailto:" onclick="this.href='mailto:'+this.textContent.trim().split(' [dot] ').join('.').split(' [at] ').join('@')">Parham.Moshashaei23 [at] sharif.edu</a>
       </nav>
-      <nav class="section-links" aria-label="Main navigation">
+      <details class="site-navigation" open>
+        <summary>Navigation</summary>
+        <nav class="section-links" aria-label="Main navigation">
         <a href="index.html#about">About</a>
         <a href="index.html#projects">Research Projects</a>
         <a href="index.html#background">Background</a>
         <a href="index.html#teaching">Teaching</a>
         <a href="favorite-coursework.html">My Favorite Coursework</a>
-        <a href="course-projects.html" aria-current="page">Course Projects</a>
+        <a href="course-projects.html" aria-current="true">Course Projects</a>
       </nav>
+      </details>
     </aside>
-    <main id="main">
-      <a class="back" href="course-projects.html">Course Projects</a>
+    <main id="main" class="project-page">
+      <a class="back" href="course-projects.html"><span aria-hidden="true">←</span> Course Projects</a>
       <header class="project-header">
         <h1 class="project-title">Floating-Point Adder</h1>
+        <div class="project-meta">
         <p class="meta">Course project · Computer and Microprocessors Architecture</p>
         <p class="meta">Instructor: Dr. Movahedin, Sharif University of Technology</p>
+        </div>
+        <p class="project-lede">I designed a combinational 32-bit floating-point adder in Verilog. The datapath aligns the operands, adds their signed significands, then normalizes and rounds the result.</p>
         <nav class="resource-links" aria-label="Project resources">
           <a href="https://github.com/ParMosha/Floating-Point-Adder">GitHub</a>
         </nav>
       </header>
-      <section class="project-detail" aria-labelledby="overview-title">
-        <h2 id="overview-title">Overview</h2>
-        <p>This project implements a combinational 32-bit floating-point adder in Verilog. Each operand is divided into a sign bit, an 8-bit exponent, and a 23-bit fraction. The datapath aligns the operands, combines their signed significands, and normalizes and rounds the result before repacking it.</p>
-      </section>
       <section class="project-detail" aria-labelledby="implementation-title">
         <h2 id="implementation-title">Implementation</h2>
-        <ul>
-          <li><strong>Unpacking and alignment.</strong> Extracted sign, exponent, and fraction fields, with separate hidden-bit handling for zero exponents. Compared exponents and shifted the smaller operand, retaining a sticky bit from discarded bits.</li>
-          <li><strong>Signed arithmetic.</strong> Converted aligned significands to two's-complement form for addition, then recovered the magnitude and sign of the result.</li>
-          <li><strong>Normalization.</strong> Used leading-bit detection to determine the required shift and adjust the exponent, including the path for results with a zero exponent.</li>
-          <li><strong>Rounding and packing.</strong> Implemented rounding logic using the discarded bits and retained least-significant bit, then adjusted the fraction and exponent when rounding produces a carry.</li>
+<ul class="method-list">
+          <li><strong>Alignment.</strong> The operands use a sign bit, 8-bit exponent and 23-bit fraction. The smaller significand is shifted to align exponents, retaining a sticky bit from discarded bits. Hidden-bit handling distinguishes zero exponents.</li>
+          <li><strong>Signed addition.</strong> Aligned significands are converted to two’s-complement form, added, then converted back to a magnitude and sign.</li>
+          <li><strong>Normalization.</strong> Leading-bit detection determines the shift and exponent adjustment, including the path for a zero exponent.</li>
+          <li><strong>Rounding.</strong> Discarded bits and the retained least-significant bit determine rounding. A rounding carry adjusts the fraction and exponent before the result is packed.</li>
         </ul>
       </section>
       <section class="project-detail" aria-labelledby="source-title">
         <h2 id="source-title">Source code</h2>
-        <p><a href="https://github.com/ParMosha/Floating-Point-Adder/blob/main/fp_adder.v">fp_adder.v</a> contains the complete combinational datapath, with two 32-bit inputs and one 32-bit output.</p>
+<p><a href="https://github.com/ParMosha/Floating-Point-Adder/blob/main/fp_adder.v"><code>fp_adder.v</code></a> contains the combinational datapath, with two 32-bit inputs and one 32-bit output.</p>
       </section>
-      <!-- Add coursework reflections, figures, and further details here as the project develops. -->
-      <footer>Parham Moshashaei</footer>
+      <footer><span>Parham Moshashaei</span><a href="#main">Back to top <span aria-hidden="true">↑</span></a></footer>
     </main>
   </div>
 </body>

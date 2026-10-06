@@ -6,16 +6,19 @@
   <meta name="description" content="Course projects by Parham Moshashaei in information theory, convex optimization, signals and systems, and computer architecture.">
   <meta name="color-scheme" content="light">
   <title>Course Projects · Parham Moshashaei</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23213f73'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='22' fill='white'%3EP%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles.css?v=20261007-1">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2314263f'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='22' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css?v=20261007-2">
+  <script src="site.js?v=20261007-2" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <div class="page">
     <aside class="profile" aria-label="Profile and navigation">
-      <img class="portrait" src="portrait.jpg" alt="Parham Moshashaei" width="640" height="640">
+      <div class="profile-identity">
+        <img class="portrait" src="portrait.jpg" alt="Parham Moshashaei" width="640" height="640">
       <p class="profile-name"><a href="index.html">Parham<br> Moshashaei</a></p>
       <p class="role">B.Sc. in Electrical Engineering<br>Sharif University of Technology</p>
+      </div>
       <nav class="profile-links" aria-label="Profile links">
         <a href="Parham-Moshashaei-CV.pdf?v=20261006-8" download="Parham-Moshashaei-CV.pdf">Download CV</a>
         <a href="https://github.com/ParMosha">GitHub</a>
@@ -24,7 +27,9 @@
         <a href="mailto:" onclick="this.href='mailto:'+this.textContent.trim().split(' [dot] ').join('.').split(' [at] ').join('@')">23 [dot] parham [at] gmail [dot] com</a>
         <a href="mailto:" onclick="this.href='mailto:'+this.textContent.trim().split(' [dot] ').join('.').split(' [at] ').join('@')">Parham.Moshashaei23 [at] sharif.edu</a>
       </nav>
-      <nav class="section-links" aria-label="Main navigation">
+      <details class="site-navigation" open>
+        <summary>Navigation</summary>
+        <nav class="section-links" aria-label="Main navigation">
         <a href="index.html#about">About</a>
         <a href="index.html#projects">Research Projects</a>
         <a href="index.html#background">Background</a>
@@ -32,44 +37,45 @@
         <a href="favorite-coursework.html">My Favorite Coursework</a>
         <a href="course-projects.html" aria-current="page">Course Projects</a>
       </nav>
+      </details>
     </aside>
-    <main id="main">
+    <main id="main" class="project-index">
       <header class="project-header">
         <h1 class="project-title">Course Projects</h1>
       </header>
-      <section aria-label="Course project list">
+      <section class="project-list" aria-label="Course project list">
         <article class="project">
           <h3><a href="project-channel-aware-coding.html">Channel-Aware Coding through Optimal Transport</a></h3>
           <p class="meta">Information Theory and Coding · Prof. M. M. Mojahedian</p>
-          <p>Used optimal transport to study when shared randomness is needed for optimal source–channel coding and why Gaussian sources can incur twice the distortion.</p>
+          <p>We studied how shared randomness affects distribution-constrained source–channel coding, using optimal transport and Gaussian examples to compare separation-based, uncoded and hybrid schemes.</p>
         </article>
         <article class="project">
           <h3><a href="project-dex-order-routing.html">Risk-Aware Trade Routing across Decentralized Exchanges</a></h3>
           <p class="meta">Convex Optimization · Prof. Dastgheib</p>
-          <p>Formulated a convex model to split trades across exchange pools using on-chain liquidity and MEV data, with a CVaR constraint to limit tail risk.</p>
+          <p>I built a convex router for splitting trades across exchange pools, using liquidity scenarios and CVaR to balance average execution cost and tail risk.</p>
         </article>
         <article class="project">
           <h3><a href="project-adaptive-object-tracking.html">Adaptive Online Object Tracking</a></h3>
           <p class="meta">Signals and Systems · Prof. Mojahedian</p>
-          <p>Built a Haar-feature/AdaBoost tracker that uses periodic YOLOv11 detections to correct drift, running at 15–25 frames per second.</p>
+          <p>I built an online Haar-feature/AdaBoost tracker with periodic YOLOv11 detections to correct drift and manage multiple targets.</p>
         </article>
         <article class="project">
           <h3><a href="project-mips-single-cycle.html">Single-Cycle MIPS Processor</a></h3>
           <p class="meta">Computer and Microprocessors Architecture · Dr. Movahedin</p>
-          <p>Implemented a 32-bit MIPS datapath and instruction decoder in Verilog, with an ALU, register file, separate instruction and data memories, and conditional branches.</p>
+          <p>I implemented a 32-bit MIPS datapath and instruction decoder in Verilog, with an ALU, register file, separate instruction and data memories, and conditional branches.</p>
         </article>
         <article class="project">
           <h3><a href="project-mips-multicycle.html">Multicycle MIPS Processor</a></h3>
           <p class="meta">Computer and Microprocessors Architecture · Dr. Movahedin</p>
-          <p>Implemented a MIPS processor with a finite-state controller, a shared ALU, staged memory access, and an iterative multiplier with HI/LO registers.</p>
+          <p>I implemented a MIPS processor with a finite-state controller, a shared ALU, staged memory access and an iterative multiplier with HI/LO registers.</p>
         </article>
         <article class="project">
           <h3><a href="project-floating-point-adder.html">Floating-Point Adder</a></h3>
           <p class="meta">Computer and Microprocessors Architecture · Dr. Movahedin</p>
-          <p>Designed a combinational 32-bit floating-point adder in Verilog, with exponent alignment, signed significand addition, normalization, and rounding logic.</p>
+          <p>I designed a combinational 32-bit floating-point adder in Verilog, with exponent alignment, signed significand addition, normalization and rounding logic.</p>
         </article>
       </section>
-      <footer>Parham Moshashaei</footer>
+      <footer><span>Parham Moshashaei</span><a href="#main">Back to top <span aria-hidden="true">↑</span></a></footer>
     </main>
   </div>
 </body>

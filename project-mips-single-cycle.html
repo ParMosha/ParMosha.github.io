@@ -3,19 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Implemented a 32-bit MIPS datapath and instruction decoder in Verilog, with an ALU, register file, separate instruction and data memories, and conditional branches.">
+  <meta name="description" content="I implemented a 32-bit single-cycle MIPS processor in Verilog, connecting instruction decoding, the register file, ALU, memory access and program-counter updates in one datapath.">
   <meta name="color-scheme" content="light">
   <title>Single-Cycle MIPS Processor · Parham Moshashaei</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23213f73'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='22' fill='white'%3EP%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles.css?v=20261007-1">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2314263f'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='22' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css?v=20261007-2">
+  <script src="site.js?v=20261007-2" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <div class="page">
     <aside class="profile" aria-label="Profile and navigation">
-      <img class="portrait" src="portrait.jpg" alt="Parham Moshashaei" width="640" height="640">
+      <div class="profile-identity">
+        <img class="portrait" src="portrait.jpg" alt="Parham Moshashaei" width="640" height="640">
       <p class="profile-name"><a href="index.html">Parham<br> Moshashaei</a></p>
       <p class="role">B.Sc. in Electrical Engineering<br>Sharif University of Technology</p>
+      </div>
       <nav class="profile-links" aria-label="Profile links">
         <a href="Parham-Moshashaei-CV.pdf?v=20261006-8" download="Parham-Moshashaei-CV.pdf">Download CV</a>
         <a href="https://github.com/ParMosha">GitHub</a>
@@ -24,43 +27,44 @@
         <a href="mailto:" onclick="this.href='mailto:'+this.textContent.trim().split(' [dot] ').join('.').split(' [at] ').join('@')">23 [dot] parham [at] gmail [dot] com</a>
         <a href="mailto:" onclick="this.href='mailto:'+this.textContent.trim().split(' [dot] ').join('.').split(' [at] ').join('@')">Parham.Moshashaei23 [at] sharif.edu</a>
       </nav>
-      <nav class="section-links" aria-label="Main navigation">
+      <details class="site-navigation" open>
+        <summary>Navigation</summary>
+        <nav class="section-links" aria-label="Main navigation">
         <a href="index.html#about">About</a>
         <a href="index.html#projects">Research Projects</a>
         <a href="index.html#background">Background</a>
         <a href="index.html#teaching">Teaching</a>
         <a href="favorite-coursework.html">My Favorite Coursework</a>
-        <a href="course-projects.html" aria-current="page">Course Projects</a>
+        <a href="course-projects.html" aria-current="true">Course Projects</a>
       </nav>
+      </details>
     </aside>
-    <main id="main">
-      <a class="back" href="course-projects.html">Course Projects</a>
+    <main id="main" class="project-page">
+      <a class="back" href="course-projects.html"><span aria-hidden="true">←</span> Course Projects</a>
       <header class="project-header">
         <h1 class="project-title">Single-Cycle MIPS Processor</h1>
+        <div class="project-meta">
         <p class="meta">Course project · Computer and Microprocessors Architecture</p>
         <p class="meta">Instructor: Dr. Movahedin, Sharif University of Technology</p>
+        </div>
+        <p class="project-lede">I implemented a 32-bit single-cycle MIPS processor in Verilog, connecting instruction decoding, the register file, ALU, memory access and program-counter updates in one datapath.</p>
         <nav class="resource-links" aria-label="Project resources">
           <a href="https://github.com/ParMosha/MIPS-Singlecylce">GitHub</a>
         </nav>
       </header>
-      <section class="project-detail" aria-labelledby="overview-title">
-        <h2 id="overview-title">Overview</h2>
-        <p>This project implements a single-cycle MIPS processor in Verilog. It connects a 32-bit datapath with instruction decoding, register selection, memory access, and program-counter updates, so each instruction follows a combinational path between clock edges.</p>
-      </section>
       <section class="project-detail" aria-labelledby="implementation-title">
         <h2 id="implementation-title">Implementation</h2>
-        <ul>
-          <li><strong>Datapath and control.</strong> Connected the register file, ALU, immediate-extension logic, and write-back multiplexers. The decoder generates control signals from the instruction opcode and function fields.</li>
-          <li><strong>Instruction set.</strong> Included arithmetic and logic operations, signed and unsigned comparisons, immediate instructions, load/store operations, load upper immediate, and the conditional branches <code>beq</code> and <code>bne</code>.</li>
-          <li><strong>Memory and branching.</strong> Used separate instruction and data memories with asynchronous reads and clocked writes. The program counter selects between the next sequential instruction and a PC-relative branch target.</li>
+<ul class="method-list">
+          <li><strong>Datapath and control.</strong> The decoder generates control signals from the opcode and function fields. The datapath connects the register file, ALU, immediate-extension logic and write-back multiplexers.</li>
+          <li><strong>Instructions.</strong> The processor supports arithmetic and logic operations, signed and unsigned comparisons, immediate instructions, loads and stores, load upper immediate, and <code>beq</code>/<code>bne</code> branches.</li>
+          <li><strong>Memory and branching.</strong> Separate instruction and data memories use asynchronous reads and clocked writes. The program counter selects the next sequential instruction or a PC-relative branch target.</li>
         </ul>
       </section>
       <section class="project-detail" aria-labelledby="source-title">
         <h2 id="source-title">Source code</h2>
-        <p><a href="https://github.com/ParMosha/MIPS-Singlecylce/blob/main/single_cycle_mips.v">single_cycle_mips.v</a> contains the processor and ALU. <a href="https://github.com/ParMosha/MIPS-Singlecylce/blob/main/building_blocks.v">building_blocks.v</a> provides the memory and register-file modules.</p>
+<p><a href="https://github.com/ParMosha/MIPS-Singlecylce/blob/main/single_cycle_mips.v"><code>single_cycle_mips.v</code></a> contains the processor and ALU. <a href="https://github.com/ParMosha/MIPS-Singlecylce/blob/main/building_blocks.v"><code>building_blocks.v</code></a> contains the memory and register-file modules.</p>
       </section>
-      <!-- Add coursework reflections, figures, and further details here as the project develops. -->
-      <footer>Parham Moshashaei</footer>
+      <footer><span>Parham Moshashaei</span><a href="#main">Back to top <span aria-hidden="true">↑</span></a></footer>
     </main>
   </div>
 </body>

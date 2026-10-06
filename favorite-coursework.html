@@ -6,16 +6,19 @@
   <meta name="description" content="Favorite coursework, reading groups, and independent study by Parham Moshashaei.">
   <meta name="color-scheme" content="light">
   <title>My Favorite Coursework · Parham Moshashaei</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23213f73'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='22' fill='white'%3EP%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles.css?v=20261007-1">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2314263f'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='22' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css?v=20261007-2">
+  <script src="site.js?v=20261007-2" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <div class="page">
     <aside class="profile" aria-label="Profile and navigation">
-      <img class="portrait" src="portrait.jpg" alt="Parham Moshashaei" width="640" height="640">
+      <div class="profile-identity">
+        <img class="portrait" src="portrait.jpg" alt="Parham Moshashaei" width="640" height="640">
       <p class="profile-name"><a href="index.html">Parham<br> Moshashaei</a></p>
       <p class="role">B.Sc. in Electrical Engineering<br>Sharif University of Technology</p>
+      </div>
       <nav class="profile-links" aria-label="Profile links">
         <a href="Parham-Moshashaei-CV.pdf?v=20261006-8" download="Parham-Moshashaei-CV.pdf">Download CV</a>
         <a href="https://github.com/ParMosha">GitHub</a>
@@ -24,7 +27,9 @@
         <a href="mailto:" onclick="this.href='mailto:'+this.textContent.trim().split(' [dot] ').join('.').split(' [at] ').join('@')">23 [dot] parham [at] gmail [dot] com</a>
         <a href="mailto:" onclick="this.href='mailto:'+this.textContent.trim().split(' [dot] ').join('.').split(' [at] ').join('@')">Parham.Moshashaei23 [at] sharif.edu</a>
       </nav>
-      <nav class="section-links" aria-label="Main navigation">
+      <details class="site-navigation" open>
+        <summary>Navigation</summary>
+        <nav class="section-links" aria-label="Main navigation">
         <a href="index.html#about">About</a>
         <a href="index.html#projects">Research Projects</a>
         <a href="index.html#background">Background</a>
@@ -32,20 +37,21 @@
         <a href="favorite-coursework.html" aria-current="page">My Favorite Coursework</a>
         <a href="course-projects.html">Course Projects</a>
       </nav>
+      </details>
     </aside>
-    <main id="main">
+    <main id="main" class="coursework-index">
       <a class="back" href="index.html">Home</a>
       <h1 class="project-title">My Favorite Coursework</h1>
-      <p class="course-intro">Courses, reading groups, and independent study.</p>
-      <ul class="coursework-list" aria-label="Coursework"><li><a href="course-information-theory.html">Information Theory</a><span class="meta">Formal university course</span></li>
-<li><a href="course-wireless-communications.html">Wireless Communications</a><span class="meta">Formal university course</span></li>
-<li><a href="course-higher-dimensional-probability.html">Higher Dimensional Probability</a><span class="meta">Formal university course</span></li>
-<li><a href="course-convex-optimization.html">Convex Optimization</a><span class="meta">Formal university course</span></li>
+      <p class="course-intro">Courses, a reading group and independent study.</p>
+      <ul class="coursework-list" aria-label="Coursework"><li><a href="course-information-theory.html">Information Theory</a><span class="meta">Course</span></li>
+<li><a href="course-wireless-communications.html">Wireless Communications</a><span class="meta">Course</span></li>
+<li><a href="course-higher-dimensional-probability.html">High-Dimensional Probability</a><span class="meta">Course</span></li>
+<li><a href="course-convex-optimization.html">Convex Optimization</a><span class="meta">Course</span></li>
 <li><a href="course-theory-of-deep-learning.html">Theory of Deep Learning</a><span class="meta"><a href="https://hanjidani.github.io/todl-course/">Theory of Deep Learning Reading Group</a></span></li>
 <li><a href="course-information-theory-statistical-learning.html">Information Theory and Statistical Learning</a><span class="meta">Independent study</span></li>
 
 </ul>
-      <footer>Parham Moshashaei</footer>
+      <footer><span>Parham Moshashaei</span><a href="#main">Back to top <span aria-hidden="true">↑</span></a></footer>
     </main>
   </div>
 </body>

@@ -3,19 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Parham Moshashaei's adaptive Haar-feature and YOLOv11 object tracker for Signals and Systems, taught by Prof. Mojahedian.">
+  <meta name="description" content="I built an online object tracker using Haar features and an AdaBoost-inspired appearance model. Periodic YOLOv11 detections correct drift and update the set of tracked objects.">
   <meta name="color-scheme" content="light">
   <title>Adaptive Online Object Tracking · Parham Moshashaei</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23213f73'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='22' fill='white'%3EP%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles.css?v=20261007-1">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2314263f'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='22' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css?v=20261007-2">
+  <script src="site.js?v=20261007-2" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <div class="page">
     <aside class="profile" aria-label="Profile and navigation">
-      <img class="portrait" src="portrait.jpg" alt="Parham Moshashaei" width="640" height="640">
+      <div class="profile-identity">
+        <img class="portrait" src="portrait.jpg" alt="Parham Moshashaei" width="640" height="640">
       <p class="profile-name"><a href="index.html">Parham<br> Moshashaei</a></p>
       <p class="role">B.Sc. in Electrical Engineering<br>Sharif University of Technology</p>
+      </div>
       <nav class="profile-links" aria-label="Profile links">
         <a href="Parham-Moshashaei-CV.pdf?v=20261006-8" download="Parham-Moshashaei-CV.pdf">Download CV</a>
         <a href="https://github.com/ParMosha">GitHub</a>
@@ -24,52 +27,61 @@
         <a href="mailto:" onclick="this.href='mailto:'+this.textContent.trim().split(' [dot] ').join('.').split(' [at] ').join('@')">23 [dot] parham [at] gmail [dot] com</a>
         <a href="mailto:" onclick="this.href='mailto:'+this.textContent.trim().split(' [dot] ').join('.').split(' [at] ').join('@')">Parham.Moshashaei23 [at] sharif.edu</a>
       </nav>
-      <nav class="section-links" aria-label="Main navigation">
+      <details class="site-navigation" open>
+        <summary>Navigation</summary>
+        <nav class="section-links" aria-label="Main navigation">
         <a href="index.html#about">About</a>
         <a href="index.html#projects">Research Projects</a>
         <a href="index.html#background">Background</a>
         <a href="index.html#teaching">Teaching</a>
         <a href="favorite-coursework.html">My Favorite Coursework</a>
-        <a href="course-projects.html" aria-current="page">Course Projects</a>
+        <a href="course-projects.html" aria-current="true">Course Projects</a>
       </nav>
+      </details>
     </aside>
-    <main id="main">
-      <a class="back" href="course-projects.html">Course Projects</a>
+    <main id="main" class="project-page">
+      <a class="back" href="course-projects.html"><span aria-hidden="true">←</span> Course Projects</a>
       <header class="project-header">
         <h1 class="project-title">Adaptive Online Object Tracking</h1>
+        <div class="project-meta">
         <p class="meta">Course project · Signals and Systems</p>
         <p class="meta">Instructor: Prof. Mojahedian, Sharif University of Technology</p>
         <p class="meta">With Mohammad Mosayebzadeh and Mani Gholampour</p>
+        </div>
+        <p class="project-lede">I built an online object tracker using Haar features and an AdaBoost-inspired appearance model. Periodic YOLOv11 detections correct drift and update the set of tracked objects.</p>
         <nav class="resource-links" aria-label="Project resources">
           <a href="https://github.com/ParMosha/Multiple-Object-tracking---SignalProject">GitHub</a>
           <a href="https://github.com/ParMosha/Multiple-Object-tracking---SignalProject/blob/main/SignalProject%2022.pdf">Report</a>
         </nav>
       </header>
-      <section class="project-detail" aria-labelledby="overview-title">
-        <h2 id="overview-title">Overview</h2>
-        <p>I built an online object tracker using Haar features and an AdaBoost-inspired appearance model. Periodic YOLOv11 detections correct drift and handle objects entering or leaving the scene. The tracker runs at 15–25 frames per second.</p>
-        <p>For our Signals and Systems final project, we compared custom trackers with OpenCV's CSRT, MOSSE, and KCF implementations. My tracker follows each target between detection frames and updates its appearance model as new frames arrive.</p>
-      </section>
+      <nav class="page-contents" aria-label="On this page">
+        <span>On this page</span>
+        <div>
+          <a href="#contribution-title">My contribution</a>
+          <a href="#implementation-title">Implementation</a>
+          <a href="#results-title">Performance and limitations</a>
+        </div>
+      </nav>
       <section class="project-detail" aria-labelledby="contribution-title">
         <h2 id="contribution-title">My contribution</h2>
-        <p>I developed the online Haar-feature tracker and its YOLOv11 integration, including single-object selection, multiple independent tracks, detection-to-track matching, and live visualization. My implementation is in <a href="https://github.com/ParMosha/Multiple-Object-tracking---SignalProject/blob/main/Algorithmparham.py">Algorithmparham.py</a> and is also included in <a href="https://github.com/ParMosha/Multiple-Object-tracking---SignalProject/blob/main/FinalAlgorithm.py">FinalAlgorithm.py</a>.</p>
-        <p>The tracker is inspired by online multiple-instance learning: it samples candidate patches near the current target and updates the appearance model as new frames arrive.</p>
+<p>I developed the online tracker, its YOLOv11 integration and detection-to-track matching. The code supports single-object selection, multiple independent tracks and live visualization. My implementation is in <a href="https://github.com/ParMosha/Multiple-Object-tracking---SignalProject/blob/main/Algorithmparham.py"><code>Algorithmparham.py</code></a> and is included in <a href="https://github.com/ParMosha/Multiple-Object-tracking---SignalProject/blob/main/FinalAlgorithm.py"><code>FinalAlgorithm.py</code></a>.</p>
+        <p>The group project compared custom trackers with OpenCV’s CSRT, MOSSE and KCF implementations. My tracker updates each target’s appearance model from nearby candidate patches as new frames arrive.</p>
       </section>
       <section class="project-detail" aria-labelledby="implementation-title">
         <h2 id="implementation-title">Implementation</h2>
-        <ul>
-          <li><strong>Appearance learning.</strong> Extracted horizontal and vertical Haar-like features using grayscale integral images. An AdaBoost-inspired ensemble of decision stumps separates the selected target from background patches; online updates adjust classifier weights using nearby positive candidates and newly sampled negatives.</li>
-          <li><strong>Local tracking.</strong> Searched a grid around the previous bounding box and selected the highest-scoring candidate. Each object has its own appearance model and track ID.</li>
-          <li><strong>Detection and association.</strong> Integrated the pretrained <code>yolo11s.pt</code> model, with detection every 10 frames by default. In multi-object mode, greedy matching by bounding-box center distance associates detections with existing tracks. Matched tracks are reinitialized, unmatched detections create tracks, and unmatched tracks are removed at detection updates.</li>
-          <li><strong>Interactive demo.</strong> Supported webcam and video-file input, manual region selection when YOLO is unavailable, single- and multi-object modes, and overlays showing bounding boxes, labels, track IDs, and a rolling FPS estimate.</li>
+<ul class="method-list">
+          <li><strong>Appearance model.</strong> Grayscale integral images provide horizontal and vertical Haar-like features. An ensemble of decision stumps separates the target from background patches and updates its weights online.</li>
+          <li><strong>Local search.</strong> The tracker scores a grid of candidate boxes around the previous position. Each object has its own appearance model and track ID.</li>
+          <li><strong>Detection and association.</strong> The <code>yolo11s.pt</code> detector runs every 10 frames by default. Greedy matching by bounding-box center distance associates detections with tracks. Matched tracks are reinitialized; unmatched detections create tracks and unmatched tracks are removed.</li>
+          <li><strong>Interface.</strong> The code accepts webcam or video-file input and supports manual region selection when YOLO is unavailable. Overlays show bounding boxes, labels, track IDs and a rolling FPS estimate.</li>
         </ul>
       </section>
       <section class="project-detail" aria-labelledby="results-title">
         <h2 id="results-title">Performance and limitations</h2>
-        <p>The skiing-video demonstrations in the group report ran at approximately <strong>15 FPS with one target</strong> and <strong>5 FPS with multiple targets</strong>. The single-target example includes temporary occlusion.</p>
-        <p>Processing speed depends on the number of objects and the frequency of YOLO updates. Between detector updates, local search uses a fixed-size box. Matching detections by proximity can confuse nearby or crossing objects.</p>
+<p>The project reached <strong>15–25 FPS</strong> in selected runs. The skiing-video demonstrations in the group report ran at approximately <strong>15 FPS with one target</strong> and <strong>5 FPS with multiple targets</strong>, including a single-target example with temporary occlusion.</p>
+        <p>Runtime grows with the number of targets and the frequency of detector updates. Local search uses a fixed-size box between detections, and proximity-based matching can confuse nearby or crossing objects.</p>
       </section>
-      <footer>Parham Moshashaei</footer>
+      <footer><span>Parham Moshashaei</span><a href="#main">Back to top <span aria-hidden="true">↑</span></a></footer>
     </main>
   </div>
 </body>
