@@ -4,7 +4,7 @@ A simple academic portfolio with a photo and contact sidebar, a homepage showing
 
 ## Open the complete website
 
-Download the repository as a ZIP, extract it, and open `index.html` in a browser. Research project titles on the homepage open their own pages. The sidebar links to `course-projects.html` immediately after My Favorite Coursework; its six entries open the individual course-project pages. The navy sidebar uses white text, sits on the left on desktop, and appears above the content on smaller screens. Email addresses stay on one line; the university address uses a shorter `[at]` format.
+Download the repository as a ZIP, extract it, and open `index.html` in a browser. Research project titles on the homepage open their own pages. The sidebar links to `course-projects.html` immediately after My Favorite Coursework; its six entries open the individual course-project pages. The navy sidebar uses white text, sits on the left on desktop, and appears above the content on smaller screens. Email links are labeled Personal email and Academic email.
 
 The homepage also links to Course Projects at the end of Research Projects. Every page loads the shared `styles.css` stylesheet and `site.js`. Main titles, section headings, and links use the same navy color as the sidebar; sidebar text stays white. Course-project entries consistently show a title, course and instructor, and a description; their detail pages use the same header and section styles.
 
@@ -58,7 +58,7 @@ Background appears before Teaching on the homepage and in the sidebar navigation
 
 ## Update the profile
 
-The sidebar contains both email addresses, the GitHub profile link, and the CV download. The Gmail address uses `[dot]` and `[at]` in the visible text; the university address uses ordinary dots and `[at]` to fit neatly on one line. A small inline click handler reconstructs each `mailto:` link when clicked, keeping the link usable without putting the full address in its initial HTML attribute. The initial project statuses and results come from the supplied CV. Individual repositories have not been assigned to projects without confirmed matching links.
+The sidebar contains Personal email and Academic email links, the GitHub profile link, and the CV download. Both email labels use native `mailto:` links to their corresponding addresses. The initial project statuses and results come from the supplied CV. Individual repositories have not been assigned to projects without confirmed matching links.
 
 To update the downloadable CV, replace `Parham-Moshashaei-CV.pdf` and update the version query on its links to avoid stale cached downloads. Every page links to the latest supplied PDF without altering its contents.
 
