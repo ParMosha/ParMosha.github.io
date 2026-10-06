@@ -17,7 +17,7 @@
       <p class="profile-name"><a href="index.html">Parham<br> Moshashaei</a></p>
       <p class="role">B.Sc. in Electrical Engineering<br>Sharif University of Technology</p>
       <nav class="profile-links" aria-label="Profile links">
-        <a href="Parham-Moshashaei-CV.pdf" download="Parham-Moshashaei-CV.pdf">Download CV</a>
+        <a href="Parham-Moshashaei-CV.pdf?v=20261006-8" download="Parham-Moshashaei-CV.pdf">Download CV</a>
         <a href="https://github.com/ParMosha">GitHub</a>
       </nav>
       <nav class="profile-emails" aria-label="Email addresses">
@@ -47,7 +47,8 @@
       </header>
       <section class="project-detail" aria-labelledby="overview-title">
         <h2 id="overview-title">Overview</h2>
-        <p>Our final project combined object detection with frame-by-frame tracking for video analysis. We explored custom trackers alongside OpenCV's CSRT, MOSSE, and KCF implementations, comparing tracking behavior and processing speed.</p>
+        <p>Built a Haar-feature/AdaBoost tracker that uses periodic YOLOv11 detections to correct drift. My CV reports a processing speed of 15–25 frames per second.</p>
+        <p>Our Signals and Systems final project combined object detection with frame-by-frame tracking for video analysis. We explored custom trackers alongside OpenCV's CSRT, MOSSE, and KCF implementations, comparing tracking behavior and processing speed.</p>
         <p>My approach combines an adaptive appearance model with periodic YOLOv11 detections. The appearance model follows the target between detection frames; the detector supplies new bounding boxes to correct accumulated drift and manage objects entering or leaving the scene.</p>
       </section>
       <section class="project-detail" aria-labelledby="contribution-title">
@@ -66,7 +67,7 @@
       </section>
       <section class="project-detail" aria-labelledby="results-title">
         <h2 id="results-title">Observations and trade-offs</h2>
-        <p>The report demonstrates single- and multi-object tracking on skiing videos, including a single-target example with temporary occlusion. It reports approximately <strong>15 FPS for single-object tracking</strong> and <strong>5 FPS for multi-object tracking</strong> in the illustrated runs.</p>
+        <p>My CV reports <strong>15–25 FPS</strong> for the project. The group report separately illustrates single- and multi-object tracking on skiing videos, including a single-target example with temporary occlusion. Those runs are reported at approximately <strong>15 FPS for single-object tracking</strong> and <strong>5 FPS for multi-object tracking</strong>.</p>
         <p>These are observations from the project demonstrations, rather than a standardized benchmark. Updating a separate appearance model for every object and periodically running YOLO adds computation. Between detector updates, the local search uses a fixed-size box, while proximity-based matching can confuse nearby or crossing objects.</p>
       </section>
       <footer>Parham Moshashaei</footer>

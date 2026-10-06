@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A Convex Optimization course project on splitting orders across AMM pools with CVaR execution-risk control, by Parham Moshashaei. Instructor: Prof. Dastgheib.">
+  <meta name="description" content="A convex model for risk-aware trade splitting across decentralized exchange pools using on-chain liquidity and MEV data, with CVaR tail-risk control.">
   <meta name="color-scheme" content="light">
-  <title>CVaR-Optimized Order Routing for DEX Pools · Parham Moshashaei</title>
+  <title>Risk-Aware Trade Routing across Decentralized Exchanges · Parham Moshashaei</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23213f73'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='22' fill='white'%3EP%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css?v=20261001-2">
 </head>
@@ -17,7 +17,7 @@
       <p class="profile-name"><a href="index.html">Parham<br> Moshashaei</a></p>
       <p class="role">B.Sc. in Electrical Engineering<br>Sharif University of Technology</p>
       <nav class="profile-links" aria-label="Profile links">
-        <a href="Parham-Moshashaei-CV.pdf" download="Parham-Moshashaei-CV.pdf">Download CV</a>
+        <a href="Parham-Moshashaei-CV.pdf?v=20261006-8" download="Parham-Moshashaei-CV.pdf">Download CV</a>
         <a href="https://github.com/ParMosha">GitHub</a>
       </nav>
       <nav class="profile-emails" aria-label="Email addresses">
@@ -36,7 +36,7 @@
     <main id="main">
       <a class="back" href="course-projects.html">Course Projects</a>
       <header class="project-header">
-        <h1 class="project-title">CVaR-Optimized Order Routing for DEX Pools</h1>
+        <h1 class="project-title">Risk-Aware Trade Routing across Decentralized Exchanges</h1>
         <p class="meta">Course project · Convex Optimization</p>
         <p class="meta">Instructor: Prof. Dastgheib, Sharif University of Technology</p>
         
@@ -50,11 +50,11 @@
       </header>
       <section class="project-detail" aria-labelledby="overview-title">
         <h2 id="overview-title">Overview</h2>
-        <p>How should a large sell order be divided across decentralized exchange pools when liquidity may deteriorate before execution? This project studies order splitting across automated market makers (AMMs), balancing fees, price impact, gas costs, and the risk of unusually expensive execution.</p>
-        <p>I formulated and evaluated a convex router that minimizes expected execution cost plus a weighted conditional value-at-risk (CVaR) term. At the 95% confidence level, CVaR measures the average cost in the worst 5% of modeled outcomes.</p>
+        <p>I formulated a convex model to split trades across exchange pools using on-chain liquidity and maximal extractable value (MEV) data, with a conditional value-at-risk (CVaR) constraint to limit tail risk.</p>
+        <p>The project report evaluates a variant that minimizes expected execution cost plus a weighted CVaR term. It accounts for fees, price impact and gas costs across automated market makers (AMMs). At the 95% confidence level, CVaR measures the average cost in the worst 5% of modeled outcomes.</p>
       </section>
       <section class="project-detail" aria-labelledby="method-title">
-        <h2 id="method-title">Model and optimization</h2>
+        <h2 id="method-title">Evaluated formulation</h2>
         <ul>
           <li><strong>Execution-cost model.</strong> Derived a convex approximation from the constant-product AMM invariant: a linear fee term plus a quadratic price-impact term scaled by available liquidity. Historical liquidity shortfalls define adverse execution scenarios.</li>
           <li><strong>CVaR formulation.</strong> Used the Rockafellar–Uryasev epigraph formulation, with a threshold and nonnegative excess-loss variables. The risk weight controls the trade-off between average cost and tail cost. I established convexity and checked the formulation against CVXPY's disciplined convex programming rules.</li>

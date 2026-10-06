@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Robust 3D localization with multiple RISs, combining TDoA and RSS measurements under stochastic gain uncertainty. Research by Parham Moshashaei.">
   <meta name="color-scheme" content="light">
-  <title>Robust Joint TDoA/RSS Localization With Multiple RISs Under Stochastic Gain Uncertainty · Parham Moshashaei</title>
+  <title>Robust Localization with Reconfigurable Intelligent Surfaces · Parham Moshashaei</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23213f73'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='22' fill='white'%3EP%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css?v=20261001-2">
 </head>
@@ -17,7 +17,7 @@
       <p class="profile-name"><a href="index.html">Parham<br> Moshashaei</a></p>
       <p class="role">B.Sc. in Electrical Engineering<br>Sharif University of Technology</p>
       <nav class="profile-links" aria-label="Profile links">
-        <a href="Parham-Moshashaei-CV.pdf" download="Parham-Moshashaei-CV.pdf">Download CV</a>
+        <a href="Parham-Moshashaei-CV.pdf?v=20261006-8" download="Parham-Moshashaei-CV.pdf">Download CV</a>
         <a href="https://github.com/ParMosha">GitHub</a>
       </nav>
       <nav class="profile-emails" aria-label="Email addresses">
@@ -36,8 +36,8 @@
     <main id="main">
       <a class="back" href="index.html#projects">Research Projects</a>
       <header class="project-header">
-        <h1 class="project-title">Robust Joint TDoA/RSS Localization With Multiple RISs Under Stochastic Gain Uncertainty</h1>
-        <p class="meta">Research · Manuscript draft</p>
+        <h1 class="project-title">Robust Localization with Reconfigurable Intelligent Surfaces</h1>
+        <p class="meta">Research · Manuscript in preparation</p>
         <p class="meta">Supervisors: Prof. MM Mojahedian and Prof. R Amiri, Sharif University of Technology</p>
         <!-- Project resources: add confirmed links here when available.
         <nav class="resource-links" aria-label="Project resources">
@@ -49,7 +49,8 @@
       </header>
       <section class="project-detail" aria-labelledby="overview-title">
         <h2 id="overview-title">Overview</h2>
-        <p>This project studies 3D localization of an asynchronous, single-antenna user from a single-antenna base station aided by multiple reconfigurable intelligent surfaces (RISs). A wideband OFDM link provides one direct path and one dominant reflected path through each RIS. The base-station and RIS positions are known.</p>
+        <p>I developed 3D localization from signal timing and strength across multiple RIS-assisted paths, handling unknown clock offsets, transmit power and gain uncertainty. The work derives an accuracy bound and an estimator using semidefinite relaxation. At 30 dB SNR, 100 MHz bandwidth and 5% gain uncertainty, position RMSE was <strong>0.313 m</strong>, compared with <strong>1.54 m</strong> under hardware-unaware weighting.</p>
+        <p>The model uses an asynchronous, single-antenna user and a single-antenna base station with known base-station and RIS positions. A wideband OFDM link provides one direct path and one dominant reflected path through each RIS.</p>
         <p>Time-difference-of-arrival (TDoA) measurements remove the common clock offset, while received-signal-strength (RSS) ratios remove the unknown transmit-power scale. The challenge is to combine these measurements when the effective RIS gains are uncertain: treating nominal gains as exact can make RSS measurements misleadingly confident.</p>
       </section>
       <section class="project-detail" aria-labelledby="method-title">

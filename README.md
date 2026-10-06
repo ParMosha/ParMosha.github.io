@@ -1,6 +1,6 @@
 # Parham Moshashaei — personal website
 
-A simple academic portfolio with a photo and contact sidebar, a homepage showing three research projects, a separate course-project listing, individual pages for nine projects, and a favorite-coursework page linking to six empty coursework pages. The original photo and latest supplied CV, `CV_Parham_Moshashaei(7).pdf`, are stored alongside the HTML files and linked from every page. There are no dependencies, third-party scripts, or build commands.
+A simple academic portfolio with a photo and contact sidebar, a homepage showing three research projects, a separate course-project listing, individual pages for nine projects, and a favorite-coursework page linking to six empty coursework pages. The original photo and latest supplied CV, `CV_Parham_Moshashaei(8).pdf`, are stored alongside the HTML files and linked from every page. There are no dependencies, third-party scripts, or build commands.
 
 ## Open the complete website
 
@@ -31,9 +31,13 @@ The project pages are ordinary HTML files:
 | Multicycle MIPS processor | `project-mips-multicycle.html` |
 | Floating-point adder | `project-floating-point-adder.html` |
 
-The RIS localization page summarizes the supplied manuscript drafts, including the model, estimation method, simulation results, and assumptions. The channel-coding and DEX-routing pages summarize the supplied course reports; the DEX results are labeled as modeled costs. These manuscript and report PDFs are not part of the website.
+The homepage and the six CV-covered project overviews follow the descriptions in the latest CV. The Verilog projects are not listed in that CV and retain their source-based descriptions. Existing project URLs are preserved.
 
-The tracking page summarizes section 5.3 of the public group report and Parham's implementation in `Algorithmparham.py` and `FinalAlgorithm.py`. It identifies Signals and Systems and Prof. Mojahedian, distinguishes the personal contribution from the group project, and links to the existing GitHub report without uploading a PDF copy. The report's illustrated runs give approximately 15 FPS for single-object tracking and 5 FPS for multi-object tracking; these demonstration observations replace the older CV-based 15–25 FPS claim.
+The RIS localization page summarizes the supplied manuscript drafts, including the model, estimation method, simulation results, and assumptions. The channel-coding and DEX-routing pages retain their detailed course-report material. The DEX overview uses the new CV's liquidity/MEV and CVaR-constraint description; the evaluated weighted-CVaR variant and model-based results are identified separately. These manuscript and report PDFs are not part of the website.
+
+The federated-learning page describes the October 6, 2026 working draft, *Federated Learning with Expectile Risk under Unknown Client Availability*: the pooled risk objective, scalar saddle formulation, joint model/threshold cached controls, surrogate theory, and planned experiments. The draft's initial method is synchronous and server-based; peer-to-peer gradient tracking remains a separate broader research direction. The page does not claim demonstrated optimizer improvements or completed learning experiments. The draft PDF is not uploaded.
+
+The tracking page summarizes section 5.3 of the public group report and Parham's implementation in `Algorithmparham.py` and `FinalAlgorithm.py`. It identifies Signals and Systems and Prof. Mojahedian, distinguishes the personal contribution from the group project, and links to the existing GitHub report without uploading a PDF copy. The latest CV reports 15–25 FPS; the group report's illustrated runs separately give approximately 15 FPS for single-object tracking and 5 FPS for multi-object tracking. The page attributes these figures to their respective sources rather than treating them as one benchmark.
 
 The three Verilog pages summarize the source files in the corresponding GitHub repositories and link to them. Each belongs to Computer and Microprocessors Architecture, taught by Dr. Movahedin. Add sections, figures, or reflections directly to the project pages as they develop.
 
@@ -56,6 +60,6 @@ Background appears before Teaching on the homepage and in the sidebar navigation
 
 The sidebar contains both email addresses, the GitHub profile link, and the CV download. The Gmail address uses `[dot]` and `[at]` in the visible text; the university address uses ordinary dots and `[at]` to fit neatly on one line. A small inline click handler reconstructs each `mailto:` link when clicked, keeping the link usable without putting the full address in its initial HTML attribute. The initial project statuses and results come from the supplied CV. Individual repositories have not been assigned to projects without confirmed matching links.
 
-To update the downloadable CV, replace `Parham-Moshashaei-CV.pdf`. Every page already links to that file.
+To update the downloadable CV, replace `Parham-Moshashaei-CV.pdf` and update the version query on its links to avoid stale cached downloads. Every page links to the latest supplied PDF without altering its contents.
 
 The photo is the original uploaded JPEG, displayed as a circle through CSS. It has not been retouched.

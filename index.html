@@ -17,7 +17,7 @@
       <h1 class="profile-name">Parham<br> Moshashaei</h1>
       <p class="role">B.Sc. in Electrical Engineering<br>Sharif University of Technology</p>
       <nav class="profile-links" aria-label="Profile links">
-        <a href="Parham-Moshashaei-CV.pdf" download="Parham-Moshashaei-CV.pdf">Download CV</a>
+        <a href="Parham-Moshashaei-CV.pdf?v=20261006-8" download="Parham-Moshashaei-CV.pdf">Download CV</a>
         <a href="https://github.com/ParMosha">GitHub</a>
       </nav>
       <nav class="profile-emails" aria-label="Email addresses">
@@ -44,21 +44,22 @@
       <section id="projects" aria-labelledby="projects-title">
         <h2 id="projects-title">Research Projects</h2>
         <article class="project">
-          <h3><a href="project-ris-localization.html">Robust Joint TDoA/RSS Localization with Multiple RISs</a></h3>
-          <p class="meta">Research · Manuscript draft</p>
-          <p>A 3D localization framework that combines time-difference-of-arrival and received-signal-strength measurements from multiple reconfigurable intelligent surfaces. The estimator accounts for channel noise and uncertainty in RIS gains.</p>
+          <h3><a href="project-ris-localization.html">Robust Localization with Reconfigurable Intelligent Surfaces</a></h3>
+          <p class="meta">Research · Manuscript in preparation</p>
+          <p>Developed 3D localization from signal timing and strength across multiple RIS-assisted paths, handling unknown clock offsets, transmit power and gain uncertainty. Derived an accuracy bound and an estimator using semidefinite relaxation; position RMSE was 0.313 m versus 1.54 m with hardware-unaware weighting at 30 dB SNR, 100 MHz bandwidth and 5% gain uncertainty.</p>
           <p class="meta">Supervisors: Prof. MM Mojahedian and Prof. R Amiri</p>
         </article>
         <article class="project">
-          <h3><a href="project-decentralized-minimax.html">Decentralized Minimax Optimization for Heterogeneous Federated Learning</a></h3>
+          <h3><a href="project-decentralized-minimax.html">Decentralized Minimax Optimization for Federated Learning</a></h3>
           <p class="meta">Research · Ongoing</p>
-          <p>Developing a gradient-tracking algorithm and convergence analysis for decentralized stochastic minimax problems with nonconvex–nonconcave objectives satisfying the Kurdyka–Łojasiewicz condition.</p>
+          <p>Developing a peer-to-peer federated learning algorithm for minimax problems with heterogeneous client objectives. Studying how gradient tracking and local descent–ascent updates affect convergence in nonconvex–nonconcave settings with noisy gradients and network disagreement.</p>
+          <p class="detail">Current study: expectile risk under unknown client availability.</p>
           <p class="meta">Supervisor: Prof. MM Mojahedian</p>
         </article>
         <article class="project">
           <h3><a href="project-multi-agent-bandits.html">Multi-Agent Bandits under Action-Only Observation</a></h3>
           <p class="meta">Research · Ongoing</p>
-          <p>Studying how agents can coordinate through observed actions alone, without sharing rewards or explicit messages. The goal is to reduce redundant exploration and improve regret over independent learning.</p>
+          <p>Studying how bandit learners can coordinate by observing one another’s actions without sharing rewards or sending messages. Building on single-agent algorithms and analyzing regret to understand when these observations reduce redundant exploration.</p>
           <p class="meta">Supervisor: Prof. S Vakili</p>
         </article>
 
