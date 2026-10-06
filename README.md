@@ -22,7 +22,7 @@ The project pages are ordinary HTML files:
 | Project | File |
 | --- | --- |
 | RIS localization | `project-ris-localization.html` |
-| Decentralized minimax optimization | `project-decentralized-minimax.html` |
+| Federated learning with expectile risk | `project-decentralized-minimax.html` |
 | Multi-agent bandits | `project-multi-agent-bandits.html` |
 | Channel-aware coding | `project-channel-aware-coding.html` |
 | DEX order routing | `project-dex-order-routing.html` |
@@ -31,13 +31,11 @@ The project pages are ordinary HTML files:
 | Multicycle MIPS processor | `project-mips-multicycle.html` |
 | Floating-point adder | `project-floating-point-adder.html` |
 
-The homepage and the six CV-covered project overviews follow the descriptions in the latest CV. The Verilog projects are not listed in that CV and retain their source-based descriptions. Existing project URLs are preserved.
+Project descriptions use the supplied CV and project material. The federated-learning entry is titled *Federated Learning with Expectile Risk under Unknown Client Availability* on both the homepage and its detail page. Its page covers the risk objective, cached model/threshold corrections, and stationarity analysis. The existing `project-decentralized-minimax.html` URL is kept so earlier links still work.
 
-The RIS localization page summarizes the supplied manuscript drafts, including the model, estimation method, simulation results, and assumptions. The channel-coding and DEX-routing pages retain their detailed course-report material. The DEX overview uses the new CV's liquidity/MEV and CVaR-constraint description; the evaluated weighted-CVaR variant and model-based results are identified separately. These manuscript and report PDFs are not part of the website.
+The RIS page contains the localization model, method, simulation results, and assumptions. The channel-coding page focuses on the completed theoretical study. The DEX page distinguishes constrained and penalized CVaR formulations and gives model-based results. The tracking page describes Parham's contribution in `Algorithmparham.py` and `FinalAlgorithm.py`, with implementation details and performance limits. It links to the existing GitHub report. Supplied research manuscript PDFs are not uploaded.
 
-The federated-learning page describes the October 6, 2026 working draft, *Federated Learning with Expectile Risk under Unknown Client Availability*: the pooled risk objective, scalar saddle formulation, joint model/threshold cached controls, surrogate theory, and planned experiments. The draft's initial method is synchronous and server-based; peer-to-peer gradient tracking remains a separate broader research direction. The page does not claim demonstrated optimizer improvements or completed learning experiments. The draft PDF is not uploaded.
-
-The tracking page summarizes section 5.3 of the public group report and Parham's implementation in `Algorithmparham.py` and `FinalAlgorithm.py`. It identifies Signals and Systems and Prof. Mojahedian, distinguishes the personal contribution from the group project, and links to the existing GitHub report without uploading a PDF copy. The latest CV reports 15–25 FPS; the group report's illustrated runs separately give approximately 15 FPS for single-object tracking and 5 FPS for multi-object tracking. The page attributes these figures to their respective sources rather than treating them as one benchmark.
+The shared stylesheet uses navy headings, serif project titles, thin dividers, and a compact profile sidebar. All pages use the same navigation and header styles. Visible text excludes project roadmaps and editorial commentary.
 
 The three Verilog pages summarize the source files in the corresponding GitHub repositories and link to them. Each belongs to Computer and Microprocessors Architecture, taught by Dr. Movahedin. Add sections, figures, or reflections directly to the project pages as they develop.
 

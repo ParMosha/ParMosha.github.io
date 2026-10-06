@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Federated minimax optimization with heterogeneous clients. Current research studies expectile risk, unknown client availability, and cached model/threshold drift correction.">
+  <meta name="description" content="Federated learning with expectile risk under unknown client availability, using cached corrections to local model and threshold updates.">
   <meta name="color-scheme" content="light">
-  <title>Decentralized Minimax Optimization for Federated Learning · Parham Moshashaei</title>
+  <title>Federated Learning with Expectile Risk under Unknown Client Availability · Parham Moshashaei</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23213f73'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='22' fill='white'%3EP%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles.css?v=20261001-2">
+  <link rel="stylesheet" href="styles.css?v=20261007-1">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -26,7 +26,7 @@
       </nav>
       <nav class="section-links" aria-label="Main navigation">
         <a href="index.html#about">About</a>
-        <a href="index.html#projects">Research Projects</a>
+        <a href="index.html#projects" aria-current="true">Research Projects</a>
         <a href="index.html#background">Background</a>
         <a href="index.html#teaching">Teaching</a>
         <a href="favorite-coursework.html">My Favorite Coursework</a>
@@ -36,8 +36,8 @@
     <main id="main">
       <a class="back" href="index.html#projects">Research Projects</a>
       <header class="project-header">
-        <h1 class="project-title">Decentralized Minimax Optimization for Federated Learning</h1>
-        <p class="meta">Research · Ongoing · Working draft, October 2026</p>
+        <h1 class="project-title">Federated Learning with Expectile Risk under Unknown Client Availability</h1>
+        <p class="meta">Research · Ongoing</p>
         <p class="meta">Supervisor: Prof. MM Mojahedian, Sharif University of Technology</p>
         <!-- Project resources: add confirmed links here when available.
         <nav class="resource-links" aria-label="Project resources">
@@ -49,37 +49,18 @@
       </header>
       <section class="project-detail" aria-labelledby="overview-title">
         <h2 id="overview-title">Overview</h2>
-        <p>My broader research is on peer-to-peer federated learning for minimax problems with heterogeneous client objectives. I am studying how gradient tracking and local descent–ascent updates affect convergence in nonconvex–nonconcave settings with noisy gradients and network disagreement.</p>
-        <p>The current study develops <em>Federated Learning with Expectile Risk under Unknown Client Availability</em>. It starts with synchronous, server-based training; a peer-to-peer gradient-tracking implementation is a separate extension.</p>
-      </section>
-      <section class="project-detail" aria-labelledby="risk-title">
-        <h2 id="risk-title">Current study: expectile risk</h2>
-        <p>A low average loss can hide severe prediction errors, especially when clients with difficult data participate infrequently. The proposed objective combines average loss with an upper expectile, a threshold that gives more weight to the magnitude of losses above it while keeping losses below it involved in training.</p>
-        <p>The target is the pooled loss distribution induced by actual client participation. The method does not require those participation probabilities in advance, and it does not recover information from clients that never appear. The expectile level controls the weighting asymmetry; it is not a tail probability.</p>
+        <p>A federated model can have a low average loss while making large errors on a small part of its data. I study this problem when clients participate unevenly and their availability distribution is unknown.</p>
+        <p>The training objective combines mean loss with upper-expectile risk. The expectile gives more weight to losses above a shared threshold, making the objective sensitive to the size of large prediction errors.</p>
       </section>
       <section class="project-detail" aria-labelledby="method-title">
-        <h2 id="method-title">Proposed method</h2>
-        <ul>
-          <li><strong>A compact minimax formulation.</strong> Minimize over the model and a shared loss threshold, and maximize over a bounded scalar multiplier that enforces the expectile balance equation. Clients estimate the needed quantities from local losses.</li>
-          <li><strong>Joint drift correction.</strong> Cache each client's risk-weighted model and threshold gradient. Participating clients take several local steps, subtracting their cached control and adding the selected cohort's average control.</li>
-          <li><strong>A shared risk state.</strong> Hold the multiplier fixed during local work, estimate its update at the common starting point, then aggregate the model/threshold increments and project the multiplier at the server.</li>
-          <li><strong>The staleness question.</strong> Study when stored controls remain useful after a client has been absent, as the model, threshold and multiplier all change. The initial protocol assumes every client selected for a round returns its update.</li>
-        </ul>
+        <h2 id="method-title">Method</h2>
+        <p>I formulate the objective as a minimax problem in the model, a loss threshold and a scalar multiplier. Clients update the model and threshold locally; the server aggregates their updates and adjusts the shared multiplier.</p>
+        <p>Each client stores an estimate of its risk-weighted gradient. During local training, it subtracts that estimate and adds the participating clients' average control. This gives a joint correction for model and threshold updates. The analysis accounts for estimates becoming stale as the model and risk state change between client visits.</p>
       </section>
       <section class="project-detail" aria-labelledby="theory-title">
-        <h2 id="theory-title">Preliminary theory</h2>
-        <p>The draft establishes the scalar saddle representation, derives the update gradients, and quantifies the value error from softplus smoothing and quadratic dual regularization.</p>
-        <p>Under the stated smoothness, bounded-gradient, variance and stationary-participation assumptions, the preliminary analysis gives an <strong>O(R<sup>−2/5</sup>)</strong> bound on the average squared gradient norm of the smooth model–threshold objective over R communication rounds. It separates sampling noise, local drift, stale controls and dual-tracking error.</p>
-        <p>This is a baseline stationarity guarantee for the surrogate. An improvement from correction, reduced communication cost, and stationarity of the exact expectile objective remain open questions.</p>
-      </section>
-      <section class="project-detail" aria-labelledby="evaluation-title">
-        <h2 id="evaluation-title">Planned evaluation</h2>
-        <p>The experimental study is planned. It will separate the choice of risk measure from the choice of optimizer:</p>
-        <ul>
-          <li>Compare mean loss, CVaR and expectile training at calibrated risk severity, measuring average loss, severe-loss profiles and threshold-exceedance rates.</li>
-          <li>On the same expectile surrogate, compare uncorrected updates, cached joint correction, fresh controls and model-only correction at equal communication and gradient budgets.</li>
-          <li>Start with 20 synthetic clients, including four harder clients whose availability is 5, 20 or 50 times lower. Track cache age, control error, threshold movement and dual error using matched participation traces.</li>
-        </ul>
+        <h2 id="theory-title">Analysis</h2>
+        <p>Softplus smoothing and quadratic dual regularization give a tractable surrogate, with a bound on its approximation error. The stationarity analysis separates sampling noise, local drift, stale controls and error in tracking the multiplier.</p>
+        <p>For the smoothed objective, a preliminary analysis bounds the average expected squared gradient norm by <strong>O(R<sup>−2/5</sup>)</strong> over R communication rounds, under smoothness, bounded-gradient, variance and stationary, independent-participation assumptions.</p>
       </section>
       <footer>Parham Moshashaei</footer>
     </main>

@@ -7,7 +7,7 @@
   <meta name="color-scheme" content="light">
   <title>Robust Localization with Reconfigurable Intelligent Surfaces · Parham Moshashaei</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23213f73'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='22' fill='white'%3EP%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles.css?v=20261001-2">
+  <link rel="stylesheet" href="styles.css?v=20261007-1">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -26,7 +26,7 @@
       </nav>
       <nav class="section-links" aria-label="Main navigation">
         <a href="index.html#about">About</a>
-        <a href="index.html#projects">Research Projects</a>
+        <a href="index.html#projects" aria-current="true">Research Projects</a>
         <a href="index.html#background">Background</a>
         <a href="index.html#teaching">Teaching</a>
         <a href="favorite-coursework.html">My Favorite Coursework</a>
@@ -64,7 +64,7 @@
       </section>
       <section class="project-detail" aria-labelledby="results-title">
         <h2 id="results-title">Numerical results</h2>
-        <p>The draft evaluates SNR, bandwidth, gain uncertainty, and RIS placement with 5,000 independent Monte Carlo trials per stochastic sweep point. The examples below use five RIS panels. SNR refers to the per-subcarrier line-of-sight reference SNR, and gain uncertainty is the standard deviation relative to the nominal gain.</p>
+        <p>I evaluated SNR, bandwidth, gain uncertainty, and RIS placement with 5,000 independent Monte Carlo trials per stochastic sweep point. The examples below use five RIS panels. SNR refers to the per-subcarrier line-of-sight reference SNR, and gain uncertainty is the standard deviation relative to the nominal gain.</p>
         <table class="results" aria-label="Selected 3D position RMSE results">
           <thead>
             <tr><th scope="col">Operating point</th><th scope="col">3D position error</th></tr>
@@ -80,7 +80,7 @@
       <section class="project-detail" aria-labelledby="scope-title">
         <h2 id="scope-title">What the results show</h2>
         <p>As gain uncertainty increases, the estimator reduces the influence of RSS and approaches TDoA-only performance. When limited bandwidth makes paths difficult to separate, RSS can provide complementary geometric information. The close agreement with the information bound occurs in the tested resolvable, high-SNR regime.</p>
-        <p>The model assumes a direct line-of-sight path, one dominant path per RIS, known anchor locations, and available gain statistics. Its local uncertainty approximation is most appropriate for small gain perturbations. The reported results describe this simulation setting.</p>
+        <p>The model assumes a direct line-of-sight path, one dominant path per RIS, known anchor locations, and available gain statistics. Its local uncertainty approximation is most appropriate for small gain perturbations.</p>
       </section>
       <footer>Parham Moshashaei</footer>
     </main>

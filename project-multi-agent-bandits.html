@@ -7,7 +7,7 @@
   <meta name="color-scheme" content="light">
   <title>Multi-Agent Bandits under Action-Only Observation · Parham Moshashaei</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23213f73'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='22' fill='white'%3EP%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles.css?v=20261001-2">
+  <link rel="stylesheet" href="styles.css?v=20261007-1">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -26,7 +26,7 @@
       </nav>
       <nav class="section-links" aria-label="Main navigation">
         <a href="index.html#about">About</a>
-        <a href="index.html#projects">Research Projects</a>
+        <a href="index.html#projects" aria-current="true">Research Projects</a>
         <a href="index.html#background">Background</a>
         <a href="index.html#teaching">Teaching</a>
         <a href="favorite-coursework.html">My Favorite Coursework</a>
@@ -49,13 +49,11 @@
       </header>
       <section class="project-detail" aria-labelledby="overview-title">
         <h2 id="overview-title">Overview</h2>
-        <p>Studying how bandit learners can coordinate by observing one another’s actions without sharing rewards or sending messages. Building on single-agent algorithms and analyzing regret to understand when these observations reduce redundant exploration.</p>
+        <p>I study how bandit learners can coordinate by observing one another’s actions, without sharing rewards or sending messages. The question is whether these observations can reduce the exploration that agents repeat when learning independently.</p>
       </section>
       <section class="project-detail" aria-labelledby="work-title">
-        <h2 id="work-title">Work</h2>
-        <ul><li>Formulating a decentralized stochastic multi-agent bandit model in which agents face a shared problem and observe only one another’s selected actions. Agents do not exchange rewards, statistics, or explicit messages.</li>
-<li>Developing a policy-agnostic coordination framework that treats each agent’s single-agent bandit algorithm as a black box and uses observed action sequences as implicit information.</li>
-<li>Analyzing finite-time regret to determine when this feedback can reduce redundant exploration and improve upon independent learning.</li></ul>
+        <h2 id="work-title">Approach</h2>
+        <p>Each agent uses a single-agent bandit algorithm and observes the actions chosen by the other agents. Rewards remain private. I analyze regret to understand what an agent can learn from these action sequences and when that information helps coordinate exploration.</p>
         <!-- Add figures, methodology, reports, and further sections below as the project develops. -->
       </section>
       <footer>Parham Moshashaei</footer>

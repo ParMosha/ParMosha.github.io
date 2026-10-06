@@ -7,7 +7,7 @@
   <meta name="color-scheme" content="light">
   <title>Risk-Aware Trade Routing across Decentralized Exchanges · Parham Moshashaei</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23213f73'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='22' fill='white'%3EP%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles.css?v=20261001-2">
+  <link rel="stylesheet" href="styles.css?v=20261007-1">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -51,10 +51,10 @@
       <section class="project-detail" aria-labelledby="overview-title">
         <h2 id="overview-title">Overview</h2>
         <p>I formulated a convex model to split trades across exchange pools using on-chain liquidity and maximal extractable value (MEV) data, with a conditional value-at-risk (CVaR) constraint to limit tail risk.</p>
-        <p>The project report evaluates a variant that minimizes expected execution cost plus a weighted CVaR term. It accounts for fees, price impact and gas costs across automated market makers (AMMs). At the 95% confidence level, CVaR measures the average cost in the worst 5% of modeled outcomes.</p>
+        <p>I also studied a formulation that minimizes expected execution cost plus a weighted CVaR term, accounting for fees, price impact and gas costs across automated market makers (AMMs). At the 95% confidence level, CVaR measures the average cost in the worst 5% of modeled outcomes.</p>
       </section>
       <section class="project-detail" aria-labelledby="method-title">
-        <h2 id="method-title">Evaluated formulation</h2>
+        <h2 id="method-title">Method</h2>
         <ul>
           <li><strong>Execution-cost model.</strong> Derived a convex approximation from the constant-product AMM invariant: a linear fee term plus a quadratic price-impact term scaled by available liquidity. Historical liquidity shortfalls define adverse execution scenarios.</li>
           <li><strong>CVaR formulation.</strong> Used the Rockafellar–Uryasev epigraph formulation, with a threshold and nonnegative excess-loss variables. The risk weight controls the trade-off between average cost and tail cost. I established convexity and checked the formulation against CVXPY's disciplined convex programming rules.</li>
