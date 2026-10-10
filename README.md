@@ -1,6 +1,6 @@
 # Parham Moshashaei — personal website
 
-A simple academic portfolio with a photo and contact sidebar, a homepage showing three research projects, a separate course-project listing, individual pages for nine projects, and a favorite-coursework page linking to six empty coursework pages. The original photo and latest supplied CV, `CV_Parham_Moshashaei(8).pdf`, are stored alongside the HTML files and linked from every page. There are no dependencies, third-party scripts, or build commands. A small local `site.js` controls the responsive navigation and highlights the current homepage section.
+A simple academic portfolio with a photo and contact sidebar, a homepage showing four research projects, a separate course-project listing, individual pages for ten projects, and a favorite-coursework page linking to six empty coursework pages. The original photo and latest supplied CV, `CV_Parham_Moshashaei(20261010-184230).pdf`, are stored alongside the HTML files and linked from every page. There are no dependencies, third-party scripts, or build commands. A small local `site.js` controls the responsive navigation and highlights the current homepage section.
 
 ## Open the complete website
 
@@ -22,6 +22,7 @@ The project pages are ordinary HTML files:
 | Project | File |
 | --- | --- |
 | RIS localization | `project-ris-localization.html` |
+| Random binning under generalized divergence criteria | `project-random-binning.html` |
 | Federated learning with expectile risk | `project-decentralized-minimax.html` |
 | Multi-agent bandits | `project-multi-agent-bandits.html` |
 | Channel-aware coding | `project-channel-aware-coding.html` |
@@ -33,7 +34,7 @@ The project pages are ordinary HTML files:
 
 Project descriptions use the supplied CV and project material. The federated-learning entry is titled *Federated Learning with Expectile Risk under Unknown Client Availability* on both the homepage and its detail page. Its page covers the participation-induced risk objective, cached model/threshold corrections, and preliminary surrogate stationarity analysis. The existing `project-decentralized-minimax.html` URL is kept so earlier links still work.
 
-The RIS page contains the localization model, method, simulation results, and assumptions. The channel-coding page focuses on the completed theoretical study. The DEX page distinguishes constrained and penalized CVaR formulations and gives model-based results. The tracking page describes Parham's contribution in `Algorithmparham.py` and `FinalAlgorithm.py`, with implementation details and performance limits. It links to the existing GitHub report. Supplied research manuscript PDFs are not uploaded.
+The RIS page contains the localization model, method, simulation results, and assumptions. The random-binning page uses the October 10 CV title and covers the research question, functional-growth rate bounds, nonlinear averaging, and the proved scope. Its source manuscript and audit files are not published. The channel-coding page focuses on the completed theoretical study. The DEX page distinguishes constrained and penalized CVaR formulations and gives model-based results. The tracking page describes Parham's contribution in `Algorithmparham.py` and `FinalAlgorithm.py`, with implementation details and performance limits. It links to the existing GitHub report. Supplied research manuscript PDFs are not uploaded.
 
 Project pages open with a concise summary before the method and results. Longer pages have an on-page contents menu; simulation details can be expanded on the RIS page. The RIS gain-uncertainty plot is extracted from the supplied manuscript as a standalone image, without publishing its PDF. References and source-code links are retained.
 

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="I study how random binning extracts nearly uniform randomness that is independent of correlated side information. I derive rate bounds that connect divergence growth and nonlinear averaging to Shannon and Rényi entropy thresholds.">
+  <meta name="color-scheme" content="light">
+  <title>Random Binning under Generalized Divergence Criteria · Parham Moshashaei</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2314263f'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='22' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css?v=20261007-4">
+  <script src="site.js?v=20261007-3" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="page">
+    <aside class="profile" aria-label="Profile and navigation">
+      <div class="profile-identity">
+        <img class="portrait" src="portrait.jpg" alt="Parham Moshashaei" width="640" height="640">
+      <p class="profile-name"><a href="index.html">Parham<br> Moshashaei</a></p>
+      <p class="role">B.Sc. in Electrical Engineering<br>Sharif University of Technology</p>
+      </div>
+      <nav class="profile-links" aria-label="Profile links">
+        <a href="Parham-Moshashaei-CV.pdf?v=20261010" download="Parham-Moshashaei-CV.pdf">Download CV</a>
+        <a href="https://github.com/ParMosha">GitHub</a>
+      </nav>
+      <nav class="profile-emails" aria-label="Email addresses">
+        <a href="mailto:23.parham@gmail.com">Personal email</a>
+        <a href="mailto:Parham.Moshashaei23@sharif.edu">Academic email</a>
+      </nav>
+      <details class="site-navigation" open>
+        <summary>Navigation</summary>
+        <nav class="section-links" aria-label="Main navigation">
+        <a href="index.html#about">About</a>
+        <a href="index.html#projects" aria-current="true">Research Projects</a>
+        <a href="index.html#background">Background</a>
+        <a href="index.html#teaching">Teaching</a>
+        <a href="favorite-coursework.html">My Favorite Coursework</a>
+        <a href="course-projects.html">Course Projects</a>
+      </nav>
+      </details>
+    </aside>
+    <main id="main" class="project-page">
+      <a class="back" href="index.html#projects"><span aria-hidden="true">←</span> Research Projects</a>
+      <header class="project-header">
+        <h1 class="project-title">Random Binning under Generalized Divergence Criteria</h1>
+        <div class="project-meta">
+          <p class="meta">Research · Ongoing</p>
+          <p class="meta">Supervisor: Prof. M. M. Mojahedian, Sharif University of Technology</p>
+        </div>
+        <p class="project-lede">I study how random binning extracts nearly uniform randomness that is independent of correlated side information. I derive rate bounds that connect divergence growth and nonlinear averaging to Shannon and Rényi entropy thresholds.</p>
+      </header>
+      <nav class="page-contents" aria-label="On this page">
+        <span>On this page</span>
+        <div>
+          <a href="#question-title">Research question</a>
+          <a href="#bounds-title">Rate bounds</a>
+          <a href="#averaging-title">Nonlinear averaging</a>
+          <a href="#scope-title">Scope</a>
+        </div>
+      </nav>
+      <section class="project-detail" aria-labelledby="question-title">
+        <h2 id="question-title">Research question</h2>
+        <p>Each of several correlated sources is independently mapped to a bin index. The goal is to make the indices jointly close to independent uniform variables and independent of the side information. I ask which rates achieve this when closeness is measured by a transformed <var>f</var>-divergence.</p>
+      </section>
+      <section class="project-detail" aria-labelledby="bounds-title">
+        <h2 id="bounds-title">Rate bounds</h2>
+        <p>I derive rate constraints for every subset of sources from the growth of the divergence generator and its outer transformation. The converse applies to deterministic binning maps; matching random-binning achievability is established in the following regimes.</p>
+        <ul class="method-list">
+          <li><strong>Order-one growth.</strong> The distributed threshold remains the Shannon conditional entropy for every outer transformation with finite polynomial growth.</li>
+          <li><strong>Superlinear growth below order two.</strong> A two-parameter conditional Rényi entropy determines the distributed threshold when the outer growth order is at most one. The single-source result extends to every finite superlinear order under the same restriction.</li>
+          <li><strong>Quadratically dominated generators of order two.</strong> A tensor decomposition of chi-squared leakage gives uniform moment bounds, sharp distributed thresholds for every finite outer growth order, and exact exponential rates for powers of that leakage.</li>
+        </ul>
+      </section>
+      <section class="project-detail" aria-labelledby="averaging-title">
+        <h2 id="averaging-title">Nonlinear averaging</h2>
+        <p>Applying the transformation before averaging over side information can change the first-order rate threshold. Applying it after forming the joint divergence gives a different threshold in the characterized regimes.</p>
+        <p>I also study a superpolynomial counterexample in which rare bad binning maps dominate the ensemble average, even though a deterministic partition produces exactly uniform output.</p>
+      </section>
+      <section class="project-detail" aria-labelledby="scope-title">
+        <h2 id="scope-title">Scope</h2>
+        <p>The analysis assumes finite-alphabet memoryless sources, finite-valued divergence generators and regular, nondecreasing outer transformations. The achievability results use fully independent random binning; the general distributed converse extends beyond the regimes with matching bounds.</p>
+      </section>
+      <footer><span>Parham Moshashaei</span><a href="#main">Back to top <span aria-hidden="true">↑</span></a></footer>
+    </main>
+  </div>
+</body>
+</html>
