@@ -1,6 +1,6 @@
 # Parham Moshashaei — personal website
 
-A simple academic portfolio with a photo and contact sidebar, a homepage showing four research projects, a separate course-project listing, individual pages for ten projects, and a favorite-coursework page linking to six empty coursework pages. The original photo and latest supplied CV, `CV_Parham_Moshashaei(20261010-184230).pdf`, are stored alongside the HTML files and linked from every page. There are no dependencies, third-party scripts, or build commands. A small local `site.js` controls the responsive navigation and highlights the current homepage section.
+A simple academic portfolio with a photo and contact sidebar, a homepage showing three research projects, a separate course-project listing, individual pages for nine projects, and a favorite-coursework page linking to six empty coursework pages. The original photo and latest supplied CV, `CV_Parham_Moshashaei(20261010-184230).pdf`, are stored alongside the HTML files and linked from every page. There are no dependencies, third-party scripts, or build commands. A small local `site.js` controls the responsive navigation and highlights the current homepage section.
 
 ## Open the complete website
 
@@ -24,7 +24,6 @@ The project pages are ordinary HTML files:
 | RIS localization | `project-ris-localization.html` |
 | Random binning under generalized divergence criteria | `project-random-binning.html` |
 | Federated learning with expectile risk | `project-decentralized-minimax.html` |
-| Multi-agent bandits | `project-multi-agent-bandits.html` |
 | Channel-aware coding | `project-channel-aware-coding.html` |
 | DEX order routing | `project-dex-order-routing.html` |
 | Adaptive object tracking | `project-adaptive-object-tracking.html` |
