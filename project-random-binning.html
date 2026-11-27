@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="I study how random binning extracts nearly uniform randomness that is independent of correlated side information. I derive rate bounds that connect divergence growth and nonlinear averaging to Shannon and Rényi entropy thresholds.">
+  <meta name="description" content="How much nearly uniform randomness can separate encoders extract from correlated sources while keeping their outputs independent of side information? I derive matching rate bounds for this problem under generalized divergence criteria.">
   <meta name="color-scheme" content="light">
   <title>Random Binning under Generalized Divergence Criteria · Parham Moshashaei</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2314263f'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='22' fill='white'%3EP%3C/text%3E%3C/svg%3E">
@@ -20,7 +20,7 @@
       <p class="role">B.Sc. in Electrical Engineering<br>Sharif University of Technology</p>
       </div>
       <nav class="profile-links" aria-label="Profile links">
-        <a href="Parham-Moshashaei-CV.pdf?v=20261010" download="Parham-Moshashaei-CV.pdf">Download CV</a>
+        <a href="Parham-Moshashaei-CV.pdf?v=20261127" download="Parham-Moshashaei-CV.pdf">Download CV</a>
         <a href="https://github.com/ParMosha">GitHub</a>
       </nav>
       <nav class="profile-emails" aria-label="Email addresses">
@@ -44,10 +44,10 @@
       <header class="project-header">
         <h1 class="project-title">Random Binning under Generalized Divergence Criteria</h1>
         <div class="project-meta">
-          <p class="meta">Research · Ongoing</p>
+          <p class="meta">Research · Manuscript in preparation</p>
           <p class="meta">Supervisor: Prof. M. M. Mojahedian, Sharif University of Technology</p>
         </div>
-        <p class="project-lede">I study how random binning extracts nearly uniform randomness that is independent of correlated side information. I derive rate bounds that connect divergence growth and nonlinear averaging to Shannon and Rényi entropy thresholds.</p>
+        <p class="project-lede">How much nearly uniform randomness can separate encoders extract from correlated sources while keeping their outputs independent of side information? I derive matching rate bounds for this problem under generalized divergence criteria.</p>
       </header>
       <nav class="page-contents" aria-label="On this page">
         <span>On this page</span>
@@ -60,25 +60,20 @@
       </nav>
       <section class="project-detail" aria-labelledby="question-title">
         <h2 id="question-title">Research question</h2>
-        <p>Each of several correlated sources is independently mapped to a bin index. The goal is to make the indices jointly close to independent uniform variables and independent of the side information. I ask which rates achieve this when closeness is measured by a transformed <var>f</var>-divergence.</p>
+        <p>Each encoder maps its own source sequence to a bin index. The target is a set of independent, uniform indices that are asymptotically independent of the side information. I measure the discrepancy with a (<var>G</var>, <var>f</var>)-divergence: an <var>f</var>-divergence followed by a nondecreasing transform <var>G</var>.</p>
       </section>
       <section class="project-detail" aria-labelledby="bounds-title">
         <h2 id="bounds-title">Rate bounds</h2>
-        <p>I derive rate constraints for every subset of sources from the growth of the divergence generator and its outer transformation. The converse applies to deterministic binning maps; matching random-binning achievability is established in the following regimes.</p>
-        <ul class="method-list">
-          <li><strong>Order-one growth.</strong> The distributed threshold remains the Shannon conditional entropy for every outer transformation with finite polynomial growth.</li>
-          <li><strong>Superlinear growth below order two.</strong> A two-parameter conditional Rényi entropy determines the distributed threshold when the outer growth order is at most one. The single-source result extends to every finite superlinear order under the same restriction.</li>
-          <li><strong>Quadratically dominated generators of order two.</strong> A tensor decomposition of chi-squared leakage gives uniform moment bounds, sharp distributed thresholds for every finite outer growth order, and exact exponential rates for powers of that leakage.</li>
-        </ul>
+        <p>For a finite convex generator with growth order α &gt; 1 and an outer transform with finite growth order <var>q</var> ≥ 0, the rate limit for each nonempty subset of encoders is a two-parameter conditional Rényi entropy, H<sub>α,q</sub>. The converse applies to any deterministic binning or source-independent ensemble. Fully independent random binning achieves the strict rate region across these growth orders, including α &gt; 2 and <var>q</var> &gt; 1. Boundary rates are attainable by choosing bin counts whose normalized logarithms approach the target rates from below.</p>
+        <p>At generator growth order one, the threshold is Shannon conditional entropy when the transformed divergence from a point mass to a uniform law grows subpolynomially with the number of bins. Total variation and forward KL divergence satisfy this condition.</p>
       </section>
       <section class="project-detail" aria-labelledby="averaging-title">
         <h2 id="averaging-title">Nonlinear averaging</h2>
-        <p>Applying the transformation before averaging over side information can change the first-order rate threshold. This can give a different threshold from applying it after forming the joint divergence.</p>
-        <p>I also study a superpolynomial counterexample in which rare bad binning maps dominate the ensemble average, even though a deterministic partition produces exactly uniform output.</p>
+        <p>The characterized rate region is for conditional leakage: apply <var>G</var> to the divergence for each side-information value, then take the average. The placement matters because the transform determines how much weight large conditional divergences receive. For example, Pearson chi-squared divergence has parameters (2, 1), while applying the logarithmic transform that gives Rényi divergence of order two changes them to (2, 0).</p>
       </section>
       <section class="project-detail" aria-labelledby="scope-title">
         <h2 id="scope-title">Scope</h2>
-        <p>The analysis assumes finite-alphabet memoryless sources, finite-valued divergence generators and regular, nondecreasing outer transformations. The achievability results use fully independent random binning; the general distributed converse extends beyond the regimes with matching bounds.</p>
+        <p>The results assume jointly memoryless sources with finite alphabets. The bounds above characterize conditional leakage; applying the transform to the joint divergence after averaging defines a separate criterion.</p>
       </section>
       <footer><span>Parham Moshashaei</span><a href="#main">Back to top <span aria-hidden="true">↑</span></a></footer>
     </main>

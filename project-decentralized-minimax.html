@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="I study federated learning when client participation is uneven and its distribution is unknown. The objective combines mean loss with upper-expectile risk to give more weight to large prediction errors.">
+  <meta name="description" content="I study federated learning when clients participate at different rates and those rates are unknown. The objective combines mean batch loss with its upper expectile to give more weight to high-loss batches.">
   <meta name="color-scheme" content="light">
-  <title>Federated Learning with Expectile Risk under Unknown Client Availability · Parham Moshashaei</title>
+  <title>Risk-Aware Federated Learning under Unknown Client Availability · Parham Moshashaei</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2314263f'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='22' fill='white'%3EP%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css?v=20261007-4">
   <script src="site.js?v=20261007-3" defer></script>
@@ -20,7 +20,7 @@
       <p class="role">B.Sc. in Electrical Engineering<br>Sharif University of Technology</p>
       </div>
       <nav class="profile-links" aria-label="Profile links">
-        <a href="Parham-Moshashaei-CV.pdf?v=20261010" download="Parham-Moshashaei-CV.pdf">Download CV</a>
+        <a href="Parham-Moshashaei-CV.pdf?v=20261127" download="Parham-Moshashaei-CV.pdf">Download CV</a>
         <a href="https://github.com/ParMosha">GitHub</a>
       </nav>
       <nav class="profile-emails" aria-label="Email addresses">
@@ -42,12 +42,12 @@
     <main id="main" class="project-page">
       <a class="back" href="index.html#projects"><span aria-hidden="true">←</span> Research Projects</a>
       <header class="project-header">
-        <h1 class="project-title">Federated Learning with Expectile Risk under Unknown Client Availability</h1>
+        <h1 class="project-title">Risk-Aware Federated Learning under Unknown Client Availability</h1>
         <div class="project-meta">
-        <p class="meta">Research · Ongoing</p>
+        <p class="meta">Research · Manuscript in preparation</p>
         <p class="meta">Supervisor: Prof. M. M. Mojahedian, Sharif University of Technology</p>
         </div>
-        <p class="project-lede">I study federated learning when client participation is uneven and its distribution is unknown. The objective combines mean loss with upper-expectile risk to give more weight to large prediction errors.</p>
+        <p class="project-lede">I study federated learning when clients participate at different rates and those rates are unknown. The objective combines mean batch loss with its upper expectile to give more weight to high-loss batches.</p>
         
       </header>
       <nav class="page-contents" aria-label="On this page">
@@ -56,21 +56,35 @@
           <a href="#overview-title">Risk objective</a>
           <a href="#method-title">Method</a>
           <a href="#theory-title">Analysis</a>
+          <a href="#results-title">CIFAR-10 results</a>
         </div>
       </nav>
       <section class="project-detail" aria-labelledby="overview-title">
         <h2 id="overview-title">Risk objective</h2>
-<p>An upper expectile is a loss threshold that balances weighted excesses and shortfalls, giving greater weight to losses above the threshold. The objective is defined on the distribution of observed losses, so it reflects which clients participate.</p>
+        <p>An upper expectile balances weighted deviations above and below a shared loss threshold, giving greater weight to deviations above it. The objective uses the distribution of batches induced by client participation. Averaging over the participating clients estimates statistics of that distribution without first estimating participation probabilities.</p>
       </section>
       <section class="project-detail" aria-labelledby="method-title">
         <h2 id="method-title">Method</h2>
-<p>I formulate the objective as a minimax problem in the model, a shared loss threshold and a scalar multiplier. Clients update the model and threshold locally. The server aggregates their updates and adjusts the multiplier.</p>
-        <p>Each client caches a risk-weighted gradient estimate. Local updates subtract that estimate and add the participating clients’ average control, correcting both the model and threshold updates. The analysis tracks how these estimates become stale as the shared model and risk parameters change between visits.</p>
+        <p>An exact minimax reformulation uses the model, a shared loss threshold and one scalar multiplier. Clients take local steps on the model and threshold; the server averages their updates and adjusts the multiplier. Softplus smoothing and quadratic regularization give a surrogate with a bound on the approximation error.</p>
+        <p>Clients use cached gradient corrections on a fixed set of model parameters and, optionally, the threshold. In the CIFAR-10 experiment, the mask covers only the classifier and threshold. The model still receives full gradient updates, and clients still transmit full model updates.</p>
       </section>
       <section class="project-detail" aria-labelledby="theory-title">
         <h2 id="theory-title">Analysis</h2>
-        <p>Softplus smoothing and quadratic regularization of the multiplier give a tractable surrogate with a quantified approximation error. The preliminary analysis separates sampling noise, local drift, stale controls and error in tracking the multiplier.</p>
-        <p>For fixed surrogate parameters, the average expected squared gradient norm is bounded by <strong>O(R<sup>−2/5</sup>)</strong> over R communication rounds. The bound assumes smoothness, bounded gradients, finite variance and independent, stationary sampling of nonempty client cohorts. It applies to the smoothed objective.</p>
+        <p>For nonconvex losses, the draft gives an <strong>O(R<sup>−2/5</sup>)</strong> bound on the expected squared gradient norm of the surrogate at the returned model, after minimizing over the threshold. For convex losses with an attained surrogate minimum, averaging the iterates gives <strong>O(R<sup>−1/2</sup>)</strong> bounds on expected surrogate suboptimality and expected squared gradient norm.</p>
+        <p>These bounds hold for any fixed correction mask with fixed smoothing and regularization parameters, under independent draws from a stationary distribution of nonempty client sets, an update from each selected client, and the draft’s smoothness and boundedness assumptions.</p>
+      </section>
+      <section class="project-detail" aria-labelledby="results-title">
+        <h2 id="results-title">CIFAR-10 results</h2>
+        <p>In five runs with nonuniform client availability, correcting only the classifier and threshold reduced each auxiliary control message by <strong>98.63%</strong>. Mean held-out client accuracy over the final ten rounds was similar for masked and full correction at their respective learning rates. The accuracy difference changed sign across seeds.</p>
+        <table class="results">
+          <caption>Nonuniform availability. Accuracy is averaged across five seeds and the final ten rounds.</caption>
+          <thead><tr><th scope="col">Correction</th><th scope="col">Scalars per control message</th><th scope="col">Mean accuracy</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Full model and threshold</th><td>62,007</td><td>55.60%</td></tr>
+            <tr><th scope="row">Classifier and threshold</th><td>851</td><td>55.83%</td></tr>
+          </tbody>
+        </table>
+        <p>The reduction applies to the auxiliary control message. Each client also sends its full model and threshold update.</p>
       </section>
       <footer><span>Parham Moshashaei</span><a href="#main">Back to top <span aria-hidden="true">↑</span></a></footer>
     </main>
