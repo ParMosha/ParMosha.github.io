@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Parham Moshashaei — Electrical Engineering student at Sharif University of Technology. Research and projects in wireless communications, decentralized optimization, and information theory.">
+  <meta name="description" content="Parham Moshashaei, electrical engineering student at Sharif University of Technology. Research in information theory, statistical learning and wireless localization.">
   <meta name="color-scheme" content="light">
   <title>Parham Moshashaei</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2314263f'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='22' fill='white'%3EP%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles.css?v=20261007-4">
+  <link rel="stylesheet" href="styles.css?v=20261212">
   <script src="site.js?v=20261007-3" defer></script>
 </head>
 <body>
@@ -19,13 +19,12 @@
       <h1 class="profile-name">Parham<br> Moshashaei</h1>
       <p class="role">B.Sc. in Electrical Engineering<br>Sharif University of Technology</p>
       </div>
-      <nav class="profile-links" aria-label="Profile links">
-        <a href="Parham-Moshashaei-CV.pdf?v=20261127" download="Parham-Moshashaei-CV.pdf">Download CV</a>
-        <a href="https://github.com/ParMosha">GitHub</a>
-      </nav>
-      <nav class="profile-emails" aria-label="Email addresses">
+      <nav class="profile-links" aria-label="CV, contact and profiles">
+        <a href="Parham-Moshashaei-CV.pdf?v=20261212" download="Parham-Moshashaei-CV.pdf">Download CV <span aria-hidden="true">↓</span></a>
         <a href="mailto:23.parham@gmail.com">Personal email</a>
+        <a href="https://scholar.google.com/citations?user=-XVt2u0AAAAJ&amp;hl=en&amp;oi=ao">Google Scholar</a>
         <a href="mailto:Parham.Moshashaei23@sharif.edu">Academic email</a>
+        <a href="https://github.com/ParMosha">GitHub</a>
       </nav>
       <details class="site-navigation" open>
         <summary>Navigation</summary>
@@ -43,28 +42,28 @@
       
       <section id="about" class="about" aria-labelledby="about-title">
         <h2 id="about-title">About</h2>
-        <p class="intro">I’m an undergraduate student at Sharif University of Technology, expecting to graduate in 2027. My research spans wireless communications, decentralized optimization, and information theory and its applications.</p>
+        <p class="intro">I’m an electrical engineering undergraduate at Sharif University of Technology, expecting to graduate in June 2027. My research spans information theory, statistical learning and wireless localization. I’m also interested in graphical models, learning on graphs and optimization for federated learning.</p>
         
       </section>
 
       <section id="projects" aria-labelledby="projects-title">
         <h2 id="projects-title">Research Projects</h2>
         <article class="project">
-          <h3><a href="project-ris-localization.html">Robust Localization with Reconfigurable Intelligent Surfaces</a></h3>
-          <p class="meta">Research · Manuscript in preparation</p>
-          <p>I combine signal timing and strength for 3D localization across multiple RIS-assisted paths. At 30 dB SNR, 100 MHz bandwidth and 5% gain uncertainty, the estimator achieved 0.313 m position RMSE in simulation, compared with 1.54 m for weighting that ignored gain uncertainty.</p>
+          <h3><a href="project-ris-localization.html">Joint TDoA/RSS Localization With Multiple RISs Under Gain Uncertainty</a></h3>
+          <p class="meta">First-author preprint · <a href="https://arxiv.org/abs/2612.08820">arXiv:2612.08820</a> (2026)</p>
+          <p>I developed a weighted least-squares estimator that combines signal timing and strength for 3D localization. In simulations with three reconfigurable intelligent surfaces, it reduced position RMSE by 45.1% compared with timing alone at 20 MHz bandwidth, 20 dB reference SNR and 5% gain uncertainty.</p>
           <p class="meta">Supervisors: Prof. M. M. Mojahedian and Prof. R. Amiri</p>
         </article>
         <article class="project">
-          <h3><a href="project-random-binning.html">Random Binning under Generalized Divergence Criteria</a></h3>
-          <p class="meta">Research · Manuscript in preparation</p>
-          <p>I derive matching rate bounds for distributed random binning under generalized divergence criteria. The growth of the divergence and its outer transform determine a two-parameter conditional Rényi entropy threshold; common criteria such as total variation and forward KL retain the Shannon region.</p>
+          <h3><a href="project-random-binning.html">FG-OSRB: Functional Growth and Rate Thresholds in Random Binning under (G, f)-Divergences</a></h3>
+          <p class="meta">Manuscript in preparation</p>
+          <p>We derived matching bounds on how much randomness separate encoders can extract from correlated sources in the presence of side information. For superlinear divergence generators, the growth rates of <var>f</var> and <var>G</var> determine the conditional Rényi entropy that sets the limit.</p>
           <p class="meta">Supervisor: Prof. M. M. Mojahedian</p>
         </article>
         <article class="project">
-          <h3><a href="project-decentralized-minimax.html">Risk-Aware Federated Learning under Unknown Client Availability</a></h3>
-          <p class="meta">Research · Manuscript in preparation</p>
-          <p>I combine mean loss with upper-expectile risk under unknown client availability. In a five-seed CIFAR-10 experiment with nonuniform availability, correcting only the classifier and loss threshold reduced each auxiliary control message from 62,007 to 851 scalars, with similar accuracy to full correction over the final ten rounds.</p>
+          <h3><a href="project-decentralized-minimax.html">Federated Mean-Expectile Learning under Unknown Stationary Participation</a></h3>
+          <p class="meta">Manuscript in preparation</p>
+          <p>I combine mean loss with an upper expectile to give more weight to high-loss batches when client participation rates are unknown. On CIFAR-10, correcting only the classifier and loss threshold reduced each auxiliary message from 62,007 to 851 scalars. Mean accuracy over the final ten rounds was 55.83%, compared with 55.60% for full correction.</p>
           <p class="meta">Supervisor: Prof. M. M. Mojahedian</p>
         </article>
 
@@ -78,7 +77,7 @@
           <h3>Education</h3>
           <div>
             <p><strong>Sharif University of Technology</strong></p>
-            <p>B.Sc. in Electrical Engineering · Fall 2023–2027 (expected)</p>
+            <p>B.Sc. in Electrical Engineering · Fall 2023–June 2027 (expected)</p>
             <p class="detail">Cumulative GPA: 18.68/20 · EE courses GPA: 19.16/20</p>
           </div>
 

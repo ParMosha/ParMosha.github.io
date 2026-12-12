@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="How much nearly uniform randomness can separate encoders extract from correlated sources while keeping their outputs independent of side information? I derive matching rate bounds for this problem under generalized divergence criteria.">
+  <meta name="description" content="FG-OSRB: matching rate bounds for distributed random binning, with conditional Rényi and Shannon entropy thresholds for different leakage criteria.">
   <meta name="color-scheme" content="light">
-  <title>Random Binning under Generalized Divergence Criteria · Parham Moshashaei</title>
+  <title>FG-OSRB: Functional Growth and Rate Thresholds in Random Binning under (G, f)-Divergences · Parham Moshashaei</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2314263f'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='22' fill='white'%3EP%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles.css?v=20261007-4">
+  <link rel="stylesheet" href="styles.css?v=20261212">
   <script src="site.js?v=20261007-3" defer></script>
 </head>
 <body>
@@ -19,13 +19,12 @@
       <p class="profile-name"><a href="index.html">Parham<br> Moshashaei</a></p>
       <p class="role">B.Sc. in Electrical Engineering<br>Sharif University of Technology</p>
       </div>
-      <nav class="profile-links" aria-label="Profile links">
-        <a href="Parham-Moshashaei-CV.pdf?v=20261127" download="Parham-Moshashaei-CV.pdf">Download CV</a>
-        <a href="https://github.com/ParMosha">GitHub</a>
-      </nav>
-      <nav class="profile-emails" aria-label="Email addresses">
+      <nav class="profile-links" aria-label="CV, contact and profiles">
+        <a href="Parham-Moshashaei-CV.pdf?v=20261212" download="Parham-Moshashaei-CV.pdf">Download CV <span aria-hidden="true">↓</span></a>
         <a href="mailto:23.parham@gmail.com">Personal email</a>
+        <a href="https://scholar.google.com/citations?user=-XVt2u0AAAAJ&amp;hl=en&amp;oi=ao">Google Scholar</a>
         <a href="mailto:Parham.Moshashaei23@sharif.edu">Academic email</a>
+        <a href="https://github.com/ParMosha">GitHub</a>
       </nav>
       <details class="site-navigation" open>
         <summary>Navigation</summary>
@@ -42,38 +41,40 @@
     <main id="main" class="project-page">
       <a class="back" href="index.html#projects"><span aria-hidden="true">←</span> Research Projects</a>
       <header class="project-header">
-        <h1 class="project-title">Random Binning under Generalized Divergence Criteria</h1>
+        <h1 class="project-title">FG-OSRB: Functional Growth and Rate Thresholds in Random Binning under (G, f)-Divergences</h1>
         <div class="project-meta">
-          <p class="meta">Research · Manuscript in preparation</p>
-          <p class="meta">Supervisor: Prof. M. M. Mojahedian, Sharif University of Technology</p>
+          <p class="meta">Manuscript in preparation</p>
+          <p class="meta">Parham Moshashaei and Mohammad Mahdi Mojahedian · Information Systems and Security Lab, Sharif University of Technology</p>
         </div>
-        <p class="project-lede">How much nearly uniform randomness can separate encoders extract from correlated sources while keeping their outputs independent of side information? I derive matching rate bounds for this problem under generalized divergence criteria.</p>
+        <p class="project-lede">How much nearly uniform randomness can separate encoders extract from correlated sources when an observer has side information? We show how the answer depends on the way we measure information leakage.</p>
       </header>
       <nav class="page-contents" aria-label="On this page">
         <span>On this page</span>
         <div>
-          <a href="#question-title">Research question</a>
+          <a href="#question-title">Conditional leakage</a>
           <a href="#bounds-title">Rate bounds</a>
-          <a href="#averaging-title">Nonlinear averaging</a>
-          <a href="#scope-title">Scope</a>
+          <a href="#averaging-title">A binary example</a>
+          <a href="#scope-title">Shannon rates</a>
         </div>
       </nav>
       <section class="project-detail" aria-labelledby="question-title">
-        <h2 id="question-title">Research question</h2>
-        <p>Each encoder maps its own source sequence to a bin index. The target is a set of independent, uniform indices that are asymptotically independent of the side information. I measure the discrepancy with a (<var>G</var>, <var>f</var>)-divergence: an <var>f</var>-divergence followed by a nondecreasing transform <var>G</var>.</p>
+        <h2 id="question-title">Conditional leakage</h2>
+        <p>Each encoder assigns its source sequence to a bin. We want the bin indices to be nearly uniform and independent, even given the observer’s side information. We consider memoryless sources with finite alphabets.</p>
+        <p>For each value of the side information, we compare the conditional distribution of the indices with the uniform distribution using an <var>f</var>-divergence. We apply a function <var>G</var> to that discrepancy before averaging over the side information and the random binning maps.</p>
       </section>
       <section class="project-detail" aria-labelledby="bounds-title">
         <h2 id="bounds-title">Rate bounds</h2>
-        <p>For a finite convex generator with growth order α &gt; 1 and an outer transform with finite growth order <var>q</var> ≥ 0, the rate limit for each nonempty subset of encoders is a two-parameter conditional Rényi entropy, H<sub>α,q</sub>. The converse applies to any deterministic binning or source-independent ensemble. Fully independent random binning achieves the strict rate region across these growth orders, including α &gt; 2 and <var>q</var> &gt; 1. Boundary rates are attainable by choosing bin counts whose normalized logarithms approach the target rates from below.</p>
-        <p>At generator growth order one, the threshold is Shannon conditional entropy when the transformed divergence from a point mass to a uniform law grows subpolynomially with the number of bins. Total variation and forward KL divergence satisfy this condition.</p>
+        <p>For a generator <var>f</var> with growth exponent α &gt; 1 and a transform <var>G</var> with finite growth exponent <var>q</var> ≥ 0, only these two exponents matter for the rate region. For every nonempty subset <var>S</var> of encoders, the sum of their rates cannot exceed the conditional Rényi entropy <var>H</var><sub>α,q</sub>(<var>X</var><sub>S</sub> | <var>Z</var>).</p>
+        <p>This upper bound applies to arbitrary binning maps. Independent uniform random binning attains the entire region, including its boundary, with a suitable choice of bin counts.</p>
       </section>
       <section class="project-detail" aria-labelledby="averaging-title">
-        <h2 id="averaging-title">Nonlinear averaging</h2>
-        <p>The characterized rate region is for conditional leakage: apply <var>G</var> to the divergence for each side-information value, then take the average. The placement matters because the transform determines how much weight large conditional divergences receive. For example, Pearson chi-squared divergence has parameters (2, 1), while applying the logarithmic transform that gives Rényi divergence of order two changes them to (2, 0).</p>
+        <h2 id="averaging-title">A binary example</h2>
+        <p>Let the side information <var>Z</var> be a fair bit. When <var>Z</var> = 0, the source <var>X</var> is always zero. When <var>Z</var> = 1, <var>X</var> is a fair bit.</p>
+        <p>With Pearson’s χ² divergence, the rate limit is log<sub>2</sub>(4/3), or about <strong>0.415 bits</strong> per source symbol. Applying log<sub>2</sub>(1 + χ²) before averaging gives Rényi divergence of order two. This reduces the influence of large conditional discrepancies and raises the limit to <strong>0.5 bits</strong> per symbol.</p>
       </section>
       <section class="project-detail" aria-labelledby="scope-title">
-        <h2 id="scope-title">Scope</h2>
-        <p>The results assume jointly memoryless sources with finite alphabets. The bounds above characterize conditional leakage; applying the transform to the joint divergence after averaging defines a separate criterion.</p>
+        <h2 id="scope-title">Shannon rates</h2>
+        <p>For generators of growth exponent one, we recover the conditional Shannon entropy region when the transformed divergence from a point mass to the uniform distribution is finite and grows more slowly than any positive power of the bin count. Total variation and forward Kullback–Leibler divergence both satisfy this condition.</p>
       </section>
       <footer><span>Parham Moshashaei</span><a href="#main">Back to top <span aria-hidden="true">↑</span></a></footer>
     </main>

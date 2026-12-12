@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="I study federated learning when clients participate at different rates and those rates are unknown. The objective combines mean batch loss with its upper expectile to give more weight to high-loss batches.">
+  <meta name="description" content="Risk-aware federated learning under unknown client availability. Mean-expectile risk, convergence guarantees and a comparison of gradient corrections on CIFAR-10.">
   <meta name="color-scheme" content="light">
-  <title>Risk-Aware Federated Learning under Unknown Client Availability · Parham Moshashaei</title>
+  <title>Federated Mean-Expectile Learning under Unknown Stationary Participation · Parham Moshashaei</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2314263f'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='22' fill='white'%3EP%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles.css?v=20261007-4">
+  <link rel="stylesheet" href="styles.css?v=20261212">
   <script src="site.js?v=20261007-3" defer></script>
 </head>
 <body>
@@ -19,13 +19,12 @@
       <p class="profile-name"><a href="index.html">Parham<br> Moshashaei</a></p>
       <p class="role">B.Sc. in Electrical Engineering<br>Sharif University of Technology</p>
       </div>
-      <nav class="profile-links" aria-label="Profile links">
-        <a href="Parham-Moshashaei-CV.pdf?v=20261127" download="Parham-Moshashaei-CV.pdf">Download CV</a>
-        <a href="https://github.com/ParMosha">GitHub</a>
-      </nav>
-      <nav class="profile-emails" aria-label="Email addresses">
+      <nav class="profile-links" aria-label="CV, contact and profiles">
+        <a href="Parham-Moshashaei-CV.pdf?v=20261212" download="Parham-Moshashaei-CV.pdf">Download CV <span aria-hidden="true">↓</span></a>
         <a href="mailto:23.parham@gmail.com">Personal email</a>
+        <a href="https://scholar.google.com/citations?user=-XVt2u0AAAAJ&amp;hl=en&amp;oi=ao">Google Scholar</a>
         <a href="mailto:Parham.Moshashaei23@sharif.edu">Academic email</a>
+        <a href="https://github.com/ParMosha">GitHub</a>
       </nav>
       <details class="site-navigation" open>
         <summary>Navigation</summary>
@@ -42,49 +41,52 @@
     <main id="main" class="project-page">
       <a class="back" href="index.html#projects"><span aria-hidden="true">←</span> Research Projects</a>
       <header class="project-header">
-        <h1 class="project-title">Risk-Aware Federated Learning under Unknown Client Availability</h1>
+        <h1 class="project-title">Federated Mean-Expectile Learning under Unknown Stationary Participation</h1>
         <div class="project-meta">
-        <p class="meta">Research · Manuscript in preparation</p>
-        <p class="meta">Supervisor: Prof. M. M. Mojahedian, Sharif University of Technology</p>
+          <p class="meta">Manuscript in preparation</p>
+          <p class="meta">Supervisor: Prof. M. M. Mojahedian, Sharif University of Technology</p>
         </div>
-        <p class="project-lede">I study federated learning when clients participate at different rates and those rates are unknown. The objective combines mean batch loss with its upper expectile to give more weight to high-loss batches.</p>
-        
+        <p class="project-lede">Two models can have the same average loss even if one makes much larger errors on some batches. I study how to give those batches more weight in federated learning when clients participate at different, unknown rates.</p>
       </header>
       <nav class="page-contents" aria-label="On this page">
         <span>On this page</span>
         <div>
           <a href="#overview-title">Risk objective</a>
-          <a href="#method-title">Method</a>
-          <a href="#theory-title">Analysis</a>
+          <a href="#method-title">Local updates</a>
+          <a href="#theory-title">Convergence</a>
           <a href="#results-title">CIFAR-10 results</a>
         </div>
       </nav>
       <section class="project-detail" aria-labelledby="overview-title">
         <h2 id="overview-title">Risk objective</h2>
-        <p>An upper expectile balances weighted deviations above and below a shared loss threshold, giving greater weight to deviations above it. The objective uses the distribution of batches induced by client participation. Averaging over the participating clients estimates statistics of that distribution without first estimating participation probabilities.</p>
+        <p>I combine the mean batch loss with its upper expectile, a shared threshold that balances losses above and below it asymmetrically. At an expectile level of 0.9, a loss one unit above the threshold carries nine times the weight of a loss one unit below it.</p>
+        <p>The objective reflects the batches that participating clients contribute. The server averages updates from those clients without estimating how often each one participates.</p>
       </section>
       <section class="project-detail" aria-labelledby="method-title">
-        <h2 id="method-title">Method</h2>
-        <p>An exact minimax reformulation uses the model, a shared loss threshold and one scalar multiplier. Clients take local steps on the model and threshold; the server averages their updates and adjusts the multiplier. Softplus smoothing and quadratic regularization give a surrogate with a bound on the approximation error.</p>
-        <p>Clients use cached gradient corrections on a fixed set of model parameters and, optionally, the threshold. In the CIFAR-10 experiment, the mask covers only the classifier and threshold. The model still receives full gradient updates, and clients still transmit full model updates.</p>
+        <h2 id="method-title">Local updates</h2>
+        <p>I express the objective as a minimax problem with one scalar multiplier. Clients update the model and the loss threshold locally. The server averages their updates and adjusts the multiplier.</p>
+        <p>To limit drift during local training, clients cache gradient corrections. They can apply these corrections to selected layers and to the threshold while continuing to train the full model.</p>
       </section>
       <section class="project-detail" aria-labelledby="theory-title">
-        <h2 id="theory-title">Analysis</h2>
-        <p>For nonconvex losses, the draft gives an <strong>O(R<sup>−2/5</sup>)</strong> bound on the expected squared gradient norm of the surrogate at the returned model, after minimizing over the threshold. For convex losses with an attained surrogate minimum, averaging the iterates gives <strong>O(R<sup>−1/2</sup>)</strong> bounds on expected surrogate suboptimality and expected squared gradient norm.</p>
-        <p>These bounds hold for any fixed correction mask with fixed smoothing and regularization parameters, under independent draws from a stationary distribution of nonempty client sets, an update from each selected client, and the draft’s smoothness and boundedness assumptions.</p>
+        <h2 id="theory-title">Convergence</h2>
+        <p>I analyze a smoothed, regularized surrogate over <var>R</var> communication rounds. For nonconvex losses, the expected squared gradient norm of the surrogate after minimizing over the threshold is <strong>O(<var>R</var><sup>−2/5</sup>)</strong>. For convex losses with an attained minimum, averaging the iterates gives <strong>O(<var>R</var><sup>−1/2</sup>)</strong> bounds on both expected suboptimality and expected squared gradient norm.</p>
+        <details class="technical-note">
+          <summary>Assumptions</summary>
+          <p>The correction mask, smoothing and regularization are fixed. Each round draws a nonempty client set independently from the same distribution, and every selected client returns an update. The analysis assumes bounded, Lipschitz sample gradients and bounded derivative variances.</p>
+        </details>
       </section>
       <section class="project-detail" aria-labelledby="results-title">
         <h2 id="results-title">CIFAR-10 results</h2>
-        <p>In five runs with nonuniform client availability, correcting only the classifier and threshold reduced each auxiliary control message by <strong>98.63%</strong>. Mean held-out client accuracy over the final ten rounds was similar for masked and full correction at their respective learning rates. The accuracy difference changed sign across seeds.</p>
-        <table class="results">
-          <caption>Nonuniform availability. Accuracy is averaged across five seeds and the final ten rounds.</caption>
-          <thead><tr><th scope="col">Correction</th><th scope="col">Scalars per control message</th><th scope="col">Mean accuracy</th></tr></thead>
+        <p>We trained a convolutional network for 10,000 rounds, sampling three of 30 clients per round. Under nonuniform availability, correcting only the classifier and threshold reduced the size of each <strong>auxiliary control message by 98.63%</strong>. Clients still sent the full model and threshold update.</p>
+        <table class="results fed-results">
+          <caption>Scalars per auxiliary message and mean held-out client accuracy across five seeds under nonuniform availability.</caption>
+          <thead><tr><th scope="col">Correction</th><th scope="col">Scalars</th><th scope="col">Round 500</th><th scope="col">Final 10 rounds</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Full model and threshold</th><td>62,007</td><td>55.60%</td></tr>
-            <tr><th scope="row">Classifier and threshold</th><td>851</td><td>55.83%</td></tr>
+            <tr><th scope="row">Full model and threshold</th><td>62,007</td><td>48.00%</td><td>55.60%</td></tr>
+            <tr><th scope="row">Classifier and threshold</th><td>851</td><td>54.33%</td><td>55.83%</td></tr>
           </tbody>
         </table>
-        <p>The reduction applies to the auxiliary control message. Each client also sends its full model and threshold update.</p>
+        <p>At their respective learning rates, the two methods differed by 6.33 percentage points at round 500 and just 0.23 points over the final ten rounds. Neither method consistently finished ahead across seeds.</p>
       </section>
       <footer><span>Parham Moshashaei</span><a href="#main">Back to top <span aria-hidden="true">↑</span></a></footer>
     </main>

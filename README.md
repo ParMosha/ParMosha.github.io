@@ -1,6 +1,6 @@
 # Parham Moshashaei — personal website
 
-A simple academic portfolio with a photo and contact sidebar, a homepage showing three research projects, a separate course-project listing, individual pages for nine projects, and a favorite-coursework page linking to six empty coursework pages. The original photo and latest supplied CV, `CV_Parham_Moshashaei(20261127-195425).pdf`, are stored alongside the HTML files and linked from every page. There are no dependencies, third-party scripts, or build commands. A small local `site.js` controls the responsive navigation and highlights the current homepage section.
+A simple academic portfolio with a photo and contact sidebar, a homepage showing three research projects, a separate course-project listing, individual pages for nine projects, and a favorite-coursework page linking to six empty coursework pages. The original photo and latest supplied CV, `CV_Parham_Moshashaei(20261212-111243).pdf`, are stored alongside the HTML files and linked from every page. There are no dependencies, third-party scripts, or build commands. A small local `site.js` controls the responsive navigation and highlights the current homepage section.
 
 ## Open the complete website
 
@@ -11,7 +11,7 @@ The homepage also links to Course Projects at the end of Research Projects. Ever
 ## Publish on GitHub Pages
 
 1. Use this GitHub repository, `ParMosha.github.io`.
-2. Keep all HTML files, `styles.css`, `site.js`, `page-waves.svg`, `rail-waves.svg`, `portrait.jpg`, `ris-gain-uncertainty.png`, `Parham-Moshashaei-CV.pdf`, and `.nojekyll` in the repository root.
+2. Keep all HTML files, `styles.css`, `site.js`, `page-waves.svg`, `rail-waves.svg`, `portrait.jpg`, `Parham-Moshashaei-CV.pdf`, and `.nojekyll` in the repository root.
 3. In **Settings → Pages**, select **Deploy from a branch**, then `main` and `/ (root)`.
 4. GitHub will publish the website at `https://parmosha.github.io/`.
 
@@ -31,11 +31,11 @@ The project pages are ordinary HTML files:
 | Multicycle MIPS processor | `project-mips-multicycle.html` |
 | Floating-point adder | `project-floating-point-adder.html` |
 
-Project descriptions use the supplied CV and project material. The federated-learning entry is titled *Risk-Aware Federated Learning under Unknown Client Availability* on both the homepage and its detail page. Its page covers the participation-induced risk objective, masked gradient corrections, surrogate convergence bounds, and the CIFAR-10 experiment. The existing `project-decentralized-minimax.html` URL is kept so earlier links still work.
+The homepage and research pages use the manuscript titles. The RIS page links to the [first-author preprint](https://arxiv.org/abs/2612.08820) and compares timing-only and joint estimates for a three-panel deployment. The older five-panel plot is no longer displayed. The FG-OSRB page includes a binary example comparing two conditional leakage criteria. The federated learning page covers mean-expectile risk, convergence of the surrogate, and CIFAR-10 results under nonuniform participation. The original project URLs are preserved.
 
-The RIS page contains the localization model, method, simulation results, and assumptions. The random-binning page uses the CV title and covers the research question, matching conditional rate bounds, the Shannon regime, and the placement of nonlinear averaging. Its source manuscript and audit files are not published. The channel-coding page focuses on the completed theoretical study. The DEX page distinguishes constrained and penalized CVaR formulations and gives model-based results. The tracking page describes Parham's contribution in `Algorithmparham.py` and `FinalAlgorithm.py`, with implementation details and performance limits. It links to the existing GitHub report. Supplied research manuscript PDFs are not uploaded.
+The channel-coding page focuses on the completed theoretical study. The DEX page distinguishes constrained and penalized CVaR formulations and gives model-based results. The tracking page describes Parham's contribution in `Algorithmparham.py` and `FinalAlgorithm.py`, with implementation details and performance limits. It links to the existing GitHub report. Supplied research manuscript PDFs are not uploaded.
 
-Project pages open with a concise summary before the method and results. Longer pages have an on-page contents menu; simulation details can be expanded on the RIS page. The RIS gain-uncertainty plot is extracted from the supplied manuscript as a standalone image, without publishing its PDF. References and source-code links are retained.
+Project pages open with a concise summary before the method and results. Longer pages have an on-page contents menu; simulation details can be expanded on the RIS page. References and source-code links are retained.
 
 The shared design uses navy headings, serif titles, a fixed spacing scale, quiet dividers, and a full-height navy profile rail. The reading area uses a soft paper background and faint vector wave patterns. The rail fills the left edge on desktop and becomes a full-width header below 881 px. Decorative patterns are static and do not intercept input; print styles omit them. On smaller screens, a native Navigation disclosure keeps the profile short; JavaScript opens it on desktop and closes it by default below 881 px. Navigation remains available without JavaScript. The homepage highlights the visible section; TA responsibilities and dates have aligned rows. All pages have a back-to-top link. Visible text excludes roadmaps, editorial commentary and placeholder copy.
 
@@ -58,7 +58,7 @@ Background appears before Teaching on the homepage and in the sidebar navigation
 
 ## Update the profile
 
-The sidebar contains Personal email and Academic email links, the GitHub profile link, and the CV download. Both email labels use native `mailto:` links to their corresponding addresses. The initial project statuses and results come from the supplied CV. Individual repositories have not been assigned to projects without confirmed matching links.
+The sidebar contains Personal email and Academic email links, Google Scholar, GitHub and the CV download. Both email labels use native `mailto:` links to their corresponding addresses. The initial project statuses and results come from the supplied CV. Individual repositories have not been assigned to projects without confirmed matching links.
 
 To update the downloadable CV, replace `Parham-Moshashaei-CV.pdf` and update the version query on its links to avoid stale cached downloads. Every page links to the latest supplied PDF without altering its contents.
 
