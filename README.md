@@ -54,7 +54,7 @@ The six coursework pages contain only a course title, its type, and navigation. 
 
 ## Teaching and affiliation
 
-Background appears before Teaching on the homepage and in the sidebar navigation. Teaching is a dedicated homepage section, accessible through the sidebar. Each TA course lists its responsibilities and the years or semesters recorded in the CV. Electronics I and II retain the shared 2025 date because the CV does not assign their individual semesters. Participation in the Theory of Deep Learning Reading Group appears at the end of the Research Projects section and links to its website from the CV.
+[Teaching](teaching.html) has its own page, linked directly below Course Projects on every page. Old homepage bookmarks ending in `#teaching` redirect to it. Each TA course lists its responsibilities and the years or semesters recorded in the CV. Electronics I and II retain the shared 2025 date because the CV does not assign their individual semesters. Participation in the Theory of Deep Learning Reading Group appears at the end of the Research Projects section and links to its website from the CV.
 
 ## Update the profile
 
