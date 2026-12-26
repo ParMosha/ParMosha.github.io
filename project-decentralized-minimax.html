@@ -22,8 +22,12 @@
     .method-list+p { margin-top:1rem; }
     .project-detail h3 { font-size:1rem; margin-top:1.45rem; }
     .project-detail math { font-family:"Latin Modern Math","Cambria Math","STIX Two Math","DejaVu Math TeX Gyre",math; }
-    math[display="block"] { color:var(--navy); margin:1.35rem auto; font-size:1.2rem; }
-    math.bound { width:fit-content; padding:.75rem 1.2rem; border:1px solid #bcccdc; }
+    .project-detail>math,.objective,.bound { color:var(--navy); margin:1.35rem auto; font-size:1.2rem; }
+    .bound { width:max-content; max-width:100%; padding:.7em 1em; border:1px solid #bcccdc; }
+    .objective { display:flex; align-items:baseline; justify-content:center; gap:.22em; }
+    .risk-term { display:inline-block; text-align:center; }
+    .risk-term svg { display:block; width:100%; height:.48em; margin:.12em 0; }
+    .risk-term small { display:block; font:.74em/1.25 var(--serif); }
     .project-figure { max-width:100%; }
     .results td,.results thead th:not(:first-child) { text-align:right; font-variant-numeric:tabular-nums; }
     .progress-results th:first-child { width:65%; }
@@ -36,8 +40,8 @@
       .findings span { font-size:clamp(1.03rem,4.5vw,1.32rem); margin-bottom:.2rem; }
       .findings small { font-size:.72rem; }
       .page-contents>div { justify-content:flex-start; gap:0 1.2rem; }
-      math[display="block"] { font-size:clamp(.84rem,4.2vw,1.15rem); }
-      math.bound { padding:.65rem .45rem; }
+      .project-detail>math,.objective,.bound { font-size:clamp(.84rem,4.2vw,1.15rem); }
+      .bound { padding:.65rem .45rem; }
       .fed-results th,.fed-results td { padding-inline:.24rem; }
       .fed-results th[scope="col"] { font-size:.74rem; }
     }
@@ -104,20 +108,22 @@
       <section class="project-detail" aria-labelledby="risk-title">
         <h2 id="risk-title">Mean–Expectile Risk</h2>
         <p>Let <var>L</var><sub><var>w</var></sub> denote the random batch loss of a model with parameters <var>w</var>. We minimize the following objective over <var>w</var>:</p>
-        <math display="block" aria-label="J of w equals the expected batch loss plus a risk term: gamma times the difference between the upper expectile and the mean batch loss.">
-          <mi>J</mi><mo>(</mo><mi>w</mi><mo>)</mo><mo>=</mo>
-          <mi>𝔼</mi><mo>[</mo><msub><mi>L</mi><mi>w</mi></msub><mo>]</mo><mo>+</mo>
-          <munder>
-            <munder>
-              <mrow>
-                <mi>γ</mi><mo>(</mo><msub><mi>e</mi><mi>τ</mi></msub><mo>(</mo><msub><mi>L</mi><mi>w</mi></msub><mo>)</mo><mo>−</mo>
-                <mi>𝔼</mi><mo>[</mo><msub><mi>L</mi><mi>w</mi></msub><mo>]</mo><mo>)</mo>
-              </mrow>
-              <mo stretchy="true">⏟</mo>
-            </munder>
-            <mtext>Risk term</mtext>
-          </munder>
-        </math>
+        <div class="objective" role="math" aria-label="J of w equals the expected batch loss plus a risk term: gamma times the difference between the upper expectile and the mean batch loss.">
+          <math aria-hidden="true">
+            <mi>J</mi><mo>(</mo><mi>w</mi><mo>)</mo><mo>=</mo>
+            <mi>𝔼</mi><mo>[</mo><msub><mi>L</mi><mi>w</mi></msub><mo>]</mo><mo>+</mo>
+          </math>
+          <span class="risk-term" aria-hidden="true">
+            <math>
+              <mi>γ</mi><mo>(</mo><msub><mi>e</mi><mi>τ</mi></msub><mo>(</mo><msub><mi>L</mi><mi>w</mi></msub><mo>)</mo><mo>−</mo>
+              <mi>𝔼</mi><mo>[</mo><msub><mi>L</mi><mi>w</mi></msub><mo>]</mo><mo>)</mo>
+            </math>
+            <svg viewBox="0 0 180 10" preserveAspectRatio="none" width="1" height="1" focusable="false">
+              <path d="M1 .5Q1 5 9 5H82Q90 5 90 9.5Q90 5 98 5H171Q179 5 179 .5" fill="none" stroke="currentColor"/>
+            </svg>
+            <small>Risk term</small>
+          </span>
+        </div>
         <p>Here <var>e</var><sub>τ</sub> denotes the upper expectile at level <var>τ</var>. The expectile generalizes the mean by assigning asymmetric weights to deviations above and below a threshold <var>t</var>. It is characterized by the balance equation</p>
         <math display="block" aria-label="Tau times the expected positive part of loss minus t equals one minus tau times the expected positive part of t minus loss.">
           <mi>τ</mi><mspace width=".16em"/><mi>𝔼</mi><mo>[</mo>
@@ -160,28 +166,32 @@
         <p>Both guarantees hold for <strong>any fixed gradient correction mask</strong>, ranging from full gradient tracking to completely uncorrected local updates.</p>
         <h3 id="nonconvex">Nonconvex losses</h3>
         <p>For <var>R</var> communication rounds, we establish the following stationarity guarantee:</p>
-        <math class="bound" display="block" aria-label="The expected squared gradient norm of the model surrogate at w hat is O of R to the negative two fifths.">
-          <mi>𝔼</mi><mo>[</mo>
-          <msup>
-            <mrow><mo>‖</mo><mo>∇</mo><msub><mi>J</mi><mrow><mi>ν</mi><mo>,</mo><mi>μ</mi></mrow></msub>
-            <mo>(</mo><mover><mi>w</mi><mo>^</mo></mover><mo>)</mo><mo>‖</mo></mrow>
-            <mn>2</mn>
-          </msup>
-          <mo>]</mo><mo>=</mo><mi>O</mi><mo>(</mo><msup><mi>R</mi><mrow><mo>−</mo><mn>2</mn><mo>/</mo><mn>5</mn></mrow></msup><mo>)</mo>
-        </math>
+        <div class="bound">
+          <math display="block" aria-label="The expected squared gradient norm of the model surrogate at w hat is O of R to the negative two fifths.">
+            <mi>𝔼</mi><mo>[</mo>
+            <msup>
+              <mrow><mo>‖</mo><mo>∇</mo><msub><mi>J</mi><mrow><mi>ν</mi><mo>,</mo><mi>μ</mi></mrow></msub>
+              <mo>(</mo><mover><mi>w</mi><mo>^</mo></mover><mo>)</mo><mo>‖</mo></mrow>
+              <mn>2</mn>
+            </msup>
+            <mo>]</mo><mo>=</mo><mi>O</mi><mo>(</mo><msup><mi>R</mi><mrow><mo>−</mo><mn>2</mn><mo>/</mo><mn>5</mn></mrow></msup><mo>)</mo>
+          </math>
+        </div>
         <p>Here <var>J</var><sub>ν,μ</sub> denotes the model-level surrogate obtained after minimizing over the shared threshold, and <var>ŵ</var> is a uniformly sampled server iterate.</p>
         <p>We obtain this rate using separate time scales for primal and dual optimization, allowing the dual variable to track its maximizer as the model evolves.</p>
         <p>The guarantee requires no global saddle-point assumption and implies a communication complexity of O(<var>ε</var><sup>−5</sup>) to achieve an expected squared gradient norm of at most <var>ε</var><sup>2</sup>.</p>
         <h3 id="convex">Convex losses</h3>
         <p>For convex prediction losses, assuming the surrogate attains its minimum, we establish a stronger guarantee for the averaged server iterate:</p>
-        <math class="bound" display="block" aria-label="The expected difference between the surrogate at the averaged model and its minimum is O of R to the negative one half.">
-          <mi>𝔼</mi><mo>[</mo>
-          <msub><mi>J</mi><mrow><mi>ν</mi><mo>,</mo><mi>μ</mi></mrow></msub>
-          <mo>(</mo><mover><mi>w</mi><mo>¯</mo></mover><mo>)</mo><mo>−</mo>
-          <msub><mi>J</mi><mrow><mi>ν</mi><mo>,</mo><mi>μ</mi></mrow></msub>
-          <mo>(</mo><msup><mi>w</mi><mo>⋆</mo></msup><mo>)</mo>
-          <mo>]</mo><mo>=</mo><mi>O</mi><mo>(</mo><msup><mi>R</mi><mrow><mo>−</mo><mn>1</mn><mo>/</mo><mn>2</mn></mrow></msup><mo>)</mo>
-        </math>
+        <div class="bound">
+          <math display="block" aria-label="The expected difference between the surrogate at the averaged model and its minimum is O of R to the negative one half.">
+            <mi>𝔼</mi><mo>[</mo>
+            <msub><mi>J</mi><mrow><mi>ν</mi><mo>,</mo><mi>μ</mi></mrow></msub>
+            <mo>(</mo><mover><mi>w</mi><mo>¯</mo></mover><mo>)</mo><mo>−</mo>
+            <msub><mi>J</mi><mrow><mi>ν</mi><mo>,</mo><mi>μ</mi></mrow></msub>
+            <mo>(</mo><msup><mi>w</mi><mo>⋆</mo></msup><mo>)</mo>
+            <mo>]</mo><mo>=</mo><mi>O</mi><mo>(</mo><msup><mi>R</mi><mrow><mo>−</mo><mn>1</mn><mo>/</mo><mn>2</mn></mrow></msup><mo>)</mo>
+          </math>
+        </div>
         <p>The expected squared gradient norm satisfies the same rate.</p>
         <details class="technical-note">
           <summary>Assumptions</summary>
