@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="FG-OSRB: matching rate bounds for distributed random binning, with conditional Rényi and Shannon entropy thresholds for different leakage criteria.">
+  <meta name="description" content="FG-OSRB: exact rate regions for distributed random binning under conditional and global leakage, and an application to distributed key extraction.">
   <meta name="color-scheme" content="light">
   <title>FG-OSRB: Functional Growth and Rate Thresholds in Random Binning under (G, f)-Divergences · Parham Moshashaei</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2314263f'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='22' fill='white'%3EP%3C/text%3E%3C/svg%3E">
@@ -41,40 +41,53 @@
     <main id="main" class="project-page">
       <a class="back" href="index.html#projects"><span aria-hidden="true">←</span> Research Projects</a>
       <header class="project-header">
-        <h1 class="project-title">FG-OSRB: Functional Growth and Rate Thresholds in Random Binning under (G, f)-Divergences</h1>
+        <h1 class="project-title">FG-OSRB: Functional Growth and Rate Thresholds in Random Binning under (G,&nbsp;f)-Divergences</h1>
         <div class="project-meta">
           <p class="meta">Manuscript in preparation</p>
           <p class="meta">Parham Moshashaei and Mohammad Mahdi Mojahedian · Information Systems and Security Lab, Sharif University of Technology</p>
         </div>
-        <p class="project-lede">How much nearly uniform randomness can separate encoders extract from correlated sources when an observer has side information? We show how the answer depends on the way we measure information leakage.</p>
+        <p class="project-lede">In distributed random binning, each encoder maps its own source sequence to a bin. We want the bin indices to be nearly uniform, independent of one another and independent of an observer’s side information. We study how the choice of leakage measure limits the rates at which encoders can do this.</p>
       </header>
       <nav class="page-contents" aria-label="On this page">
         <span>On this page</span>
         <div>
-          <a href="#question-title">Conditional leakage</a>
-          <a href="#bounds-title">Rate bounds</a>
+          <a href="#question-title">Two leakage criteria</a>
+          <a href="#bounds-title">Rate regions</a>
           <a href="#averaging-title">A binary example</a>
           <a href="#scope-title">Shannon rates</a>
+          <a href="#keys-title">Key extraction</a>
         </div>
       </nav>
       <section class="project-detail" aria-labelledby="question-title">
-        <h2 id="question-title">Conditional leakage</h2>
-        <p>Each encoder assigns its source sequence to a bin. We want the bin indices to be nearly uniform and independent, even given the observer’s side information. We consider memoryless sources with finite alphabets.</p>
-        <p>For each value of the side information, we compare the conditional distribution of the indices with the uniform distribution using an <var>f</var>-divergence. We apply a function <var>G</var> to that discrepancy before averaging over the side information and the random binning maps.</p>
+        <h2 id="question-title">Two leakage criteria</h2>
+        <p>In the output statistics of random binning (OSRB) framework, we compare the distribution of the bin indices with the uniform distribution. For each value of the side information <var>Z</var>, we measure this discrepancy with an <var>f</var>-divergence. The two criteria differ in when we apply a nondecreasing transform <var>G</var>.</p>
+        <ul class="method-list">
+          <li><strong>Conditional leakage:</strong> apply <var>G</var> to each divergence, then average over <var>Z</var>.</li>
+          <li><strong>Global leakage:</strong> average the divergences over <var>Z</var>, then apply <var>G</var>.</li>
+        </ul>
       </section>
       <section class="project-detail" aria-labelledby="bounds-title">
-        <h2 id="bounds-title">Rate bounds</h2>
-        <p>For a generator <var>f</var> with growth exponent α &gt; 1 and a transform <var>G</var> with finite growth exponent <var>q</var> ≥ 0, only these two exponents matter for the rate region. For every nonempty subset <var>S</var> of encoders, the sum of their rates cannot exceed the conditional Rényi entropy <var>H</var><sub>α,q</sub>(<var>X</var><sub>S</sub> | <var>Z</var>).</p>
-        <p>This upper bound applies to arbitrary binning maps. Independent uniform random binning attains the entire region, including its boundary, with a suitable choice of bin counts.</p>
+        <h2 id="bounds-title">Rate regions</h2>
+        <p>For correlated memoryless sources with finite alphabets, we characterized exactly which rates make the expected leakage vanish. Suppose the convex generator <var>f</var> and the transform <var>G</var> have finite growth exponents α &gt; 1 and <var>q</var> ≥ 0, respectively. For each nonempty subset <var>S</var> of encoders, a conditional Rényi entropy limits the sum of their rates.</p>
+        <p>For conditional leakage, the limit is <var>H</var><sub>α,q</sub>(<var>X</var><sub>S</sub> | <var>Z</var>). For global leakage, it is <var>H</var><sub>α,1</sub>(<var>X</var><sub>S</sub> | <var>Z</var>), regardless of <var>q</var>. The regions coincide at <var>q</var> = 1. Below 1, the conditional region contains the global region. Above 1, the inclusion reverses.</p>
+        <p>These bounds hold for any binning maps. Independent uniform random binning attains both regions, including their boundaries, with a suitable choice of bin counts.</p>
+        <details class="technical-note">
+          <summary>Assumptions and conditions for a strict change</summary>
+          <p>We take <var>G</var> to be finite, continuous at zero and zero only at zero. For fixed α, increasing <var>q</var> strictly lowers the bound for a subset <var>S</var> exactly when the conditional power sum ∑<sub>x</sub> <var>p</var>(<var>x</var> | <var>Z</var>)<sup>α</sup> for <var>X</var><sub>S</sub> varies with <var>Z</var>. Otherwise the bound is constant in <var>q</var>.</p>
+        </details>
       </section>
       <section class="project-detail" aria-labelledby="averaging-title">
         <h2 id="averaging-title">A binary example</h2>
-        <p>Let the side information <var>Z</var> be a fair bit. When <var>Z</var> = 0, the source <var>X</var> is always zero. When <var>Z</var> = 1, <var>X</var> is a fair bit.</p>
-        <p>With Pearson’s χ² divergence, the rate limit is log<sub>2</sub>(4/3), or about <strong>0.415 bits</strong> per source symbol. Applying log<sub>2</sub>(1 + χ²) before averaging gives Rényi divergence of order two. This reduces the influence of large conditional discrepancies and raises the limit to <strong>0.5 bits</strong> per symbol.</p>
+        <p>Let <var>Z</var> be a fair bit. When <var>Z</var> = 0, the source <var>X</var> is always zero. When <var>Z</var> = 1, <var>X</var> is a fair bit.</p>
+        <p>Start with Pearson’s χ² divergence. Applying log<sub>2</sub>(1 + χ²) before averaging gives a conditional Rényi divergence of order two and a rate limit of <strong>0.5 bits per symbol</strong>. Applying the same logarithm after averaging gives a global rate limit of log<sub>2</sub>(4/3), about <strong>0.415 bits per symbol</strong>.</p>
       </section>
       <section class="project-detail" aria-labelledby="scope-title">
         <h2 id="scope-title">Shannon rates</h2>
-        <p>For generators of growth exponent one, we recover the conditional Shannon entropy region when the transformed divergence from a point mass to the uniform distribution is finite and grows more slowly than any positive power of the bin count. Total variation and forward Kullback–Leibler divergence both satisfy this condition.</p>
+        <p>For total variation and forward Kullback–Leibler divergence, both criteria give the classical conditional Shannon entropy region. More generally, this holds at growth exponent one when <var>f</var> is non-affine on the positive real line and the transformed divergence from a point mass to the uniform distribution is finite and grows more slowly than any positive power of the bin count.</p>
+      </section>
+      <section class="project-detail" aria-labelledby="keys-title">
+        <h2 id="keys-title">Distributed key extraction</h2>
+        <p>We used the conditional bounds to derive achievable rates for keys and public messages. The messages let a receiver reconstruct the sources using its own side information. At these rates, the keys are asymptotically uniform and independent of the public messages and the observer’s side information.</p>
       </section>
       <footer><span>Parham Moshashaei</span><a href="#main">Back to top <span aria-hidden="true">↑</span></a></footer>
     </main>

@@ -22,7 +22,7 @@ The project pages are ordinary HTML files:
 | Project | File |
 | --- | --- |
 | RIS localization | `project-ris-localization.html` |
-| Random binning under generalized divergence criteria | `project-random-binning.html` |
+| FG-OSRB: Functional Growth and Rate Thresholds in Random Binning under (G, f)-Divergences | `project-random-binning.html` |
 | Federated learning with expectile risk | `project-decentralized-minimax.html` |
 | Channel-aware coding | `project-channel-aware-coding.html` |
 | DEX order routing | `project-dex-order-routing.html` |
@@ -31,7 +31,7 @@ The project pages are ordinary HTML files:
 | Multicycle MIPS processor | `project-mips-multicycle.html` |
 | Floating-point adder | `project-floating-point-adder.html` |
 
-The homepage and research pages use the manuscript titles. The RIS page links to the [first-author preprint](https://arxiv.org/abs/2612.08820) and compares timing-only and joint estimates for a three-panel deployment. The older five-panel plot is no longer displayed. The FG-OSRB page includes a binary example comparing two conditional leakage criteria. The federated learning page covers mean-expectile risk, convergence of the surrogate, and CIFAR-10 results under nonuniform participation. The original project URLs are preserved.
+The homepage and research pages use the manuscript titles. The RIS page links to the [first-author preprint](https://arxiv.org/abs/2612.08820) and compares timing-only and joint estimates for a three-panel deployment. The older five-panel plot is no longer displayed. The [FG-OSRB page](project-random-binning.html) compares the rate regions for conditional and global leakage, illustrates the effect of averaging with a binary source, and describes the application to distributed key extraction. The federated learning page covers mean-expectile risk, convergence of the surrogate, and CIFAR-10 results under nonuniform participation. The original project URLs are preserved.
 
 The channel-coding page focuses on the completed theoretical study. The DEX page distinguishes constrained and penalized CVaR formulations and gives model-based results. The tracking page describes Parham's contribution in `Algorithmparham.py` and `FinalAlgorithm.py`, with implementation details and performance limits. It links to the existing GitHub report. Supplied research manuscript PDFs are not uploaded.
 
