@@ -3,12 +3,45 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Federated mean-expectile learning with unknown client participation. CIFAR-10 learning curves for eight methods, communication costs and convergence rates.">
+  <meta name="description" content="Federated mean-expectile learning for heterogeneous clients with unknown availability. Risk-sensitive optimization, layer-selective gradient tracking, convergence rates and CIFAR-10 results.">
   <meta name="color-scheme" content="light">
   <title>Federated Mean-Expectile Learning under Unknown Stationary Participation · Parham Moshashaei</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2314263f'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='22' fill='white'%3EP%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css?v=20261226">
   <script src="site.js?v=20261226" defer></script>
+  <style>
+    .findings { margin:1.5rem 0 0; padding:1rem 0; display:grid; grid-template-columns:1fr 1fr 1.15fr; background:#edf2f8; }
+    .findings a { display:flex; flex-direction:column; justify-content:center; padding:0 1rem; text-align:center; text-decoration:none; line-height:1.4; }
+    .findings a+a { border-left:1px solid #cdd8e5; }
+    .findings span { font:400 1.52rem/1.35 var(--serif); }
+    .findings sup { font-size:.63em; line-height:0; }
+    .findings small { font-size:.79rem; }
+    .findings a:hover small { text-decoration:underline; }
+    .page-contents { margin-top:0; padding:.65rem 0; border-top:none; }
+    .page-contents>div { justify-content:space-between; }
+    .method-list+p { margin-top:1rem; }
+    .project-detail h3 { font-size:1rem; margin-top:1.45rem; }
+    .project-detail math { font-family:"Latin Modern Math","Cambria Math","STIX Two Math","DejaVu Math TeX Gyre",math; }
+    math[display="block"] { color:var(--navy); margin:1.35rem auto; font-size:1.2rem; }
+    math.bound { width:fit-content; padding:.75rem 1.2rem; border:1px solid #bcccdc; }
+    .project-figure { max-width:100%; }
+    .results td,.results thead th:not(:first-child) { text-align:right; font-variant-numeric:tabular-nums; }
+    .progress-results th:first-child { width:65%; }
+    .progress-results tbody tr:last-child { color:var(--navy); background:#edf2f8; }
+    .progress-results tbody tr:last-child th { padding-left:.65rem; }
+    .progress-results tbody tr:last-child td { padding-right:.65rem; }
+    @media (max-width:540px) {
+      .findings { padding:.85rem 0; }
+      .findings a { padding:0 .25rem; justify-content:flex-start; }
+      .findings span { font-size:clamp(1.03rem,4.5vw,1.32rem); margin-bottom:.2rem; }
+      .findings small { font-size:.72rem; }
+      .page-contents>div { justify-content:flex-start; gap:0 1.2rem; }
+      math[display="block"] { font-size:clamp(.84rem,4.2vw,1.15rem); }
+      math.bound { padding:.65rem .45rem; }
+      .fed-results th,.fed-results td { padding-inline:.24rem; }
+      .fed-results th[scope="col"] { font-size:.74rem; }
+    }
+  </style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -47,78 +80,149 @@
           <p class="meta">Supervisor: Prof. M. M. Mojahedian, Sharif University of Technology</p>
         </div>
       </header>
-      <section class="project-detail" aria-labelledby="results-title" style="margin-top:1.25rem">
-        <h2 id="results-title">CIFAR-10 learning curves</h2>
-        <p>With a local learning rate of <strong>0.03</strong>, masked mean-expectile learning reached <strong>50% mean accuracy by round 200</strong> under both uniform and nonuniform client availability.</p>
-        <figure class="project-figure" style="max-width:100%; margin:1rem 0 0">
-          <a href="federated-cifar10-learning-curves.webp">
-            <img src="federated-cifar10-learning-curves.webp" width="2025" height="1095" fetchpriority="high" alt="CIFAR-10 accuracy by communication round. The green masked curve reaches 50% by round 200 in both columns. Full correction and FedeRage reach similar accuracy by round 10,000.">
-          </a>
-          <figcaption>Mean held-out client accuracy across five seeds. Shading shows one sample standard deviation. The top row shows the first 1,000 rounds and the bottom row shows all 10,000. <a href="federated-cifar10-learning-curves.webp">View full size</a></figcaption>
-        </figure>
-      </section>
+      <div class="findings">
+        <a href="#nonconvex"><span>O(<var>R</var><sup>−2/5</sup>)</span><small>Nonconvex stationarity</small></a>
+        <a href="#convex"><span>O(<var>R</var><sup>−1/2</sup>)</span><small>Convex suboptimality</small></a>
+        <a href="#communication-title"><span>98.63%</span><small>Smaller auxiliary messages</small></a>
+      </div>
       <nav class="page-contents" aria-label="On this page">
-        <span>On this page</span>
         <div>
-          <a href="#training-title">Training setup</a>
-          <a href="#overview-title">Risk objective</a>
-          <a href="#method-title">Gradient correction</a>
+          <a href="#overview-title">Motivation</a>
+          <a href="#risk-title">Risk objective</a>
+          <a href="#method-title">Optimization</a>
+          <a href="#tracking-title">Gradient tracking</a>
           <a href="#theory-title">Convergence rates</a>
+          <a href="#results-title">Experiments</a>
         </div>
       </nav>
-      <section class="project-detail" aria-labelledby="training-title">
-        <h2 id="training-title">Training setup and learning rates</h2>
-        <p>We trained eight methods on CIFAR-10, sampling three of 30 clients per round. We compared mean held-out client accuracy at 100-round intervals.</p>
-        <table class="results">
-          <caption>Local learning rates used for the curves above.</caption>
-          <thead><tr><th scope="col">Learning rate</th><th scope="col">Methods</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">0.03</th><td>Masked and uncorrected mean-expectile learning</td></tr>
-            <tr><th scope="row">0.01</th><td>Full and model-only correction, SCAFFOLD</td></tr>
-            <tr><th scope="row">0.001</th><td>FedAvg, FedProx and FedeRage</td></tr>
-          </tbody>
-        </table>
-        <p>Under nonuniform availability, masked correction reached 54.33% accuracy at round 500, compared with 53.70% without correction, 50.60% for SCAFFOLD and 28.74% for FedeRage. By the final ten rounds, masked correction and FedeRage both averaged about 55.8%.</p>
-        <details class="technical-note">
-          <summary>Training details</summary>
-          <p>We trained a LeNet-style network for ten local epochs per round with batches of 100. For each seed and availability setting, all methods used the same client data partitions, initial model and sequence of participating clients.</p>
-        </details>
-      </section>
       <section class="project-detail" aria-labelledby="overview-title">
-        <h2 id="overview-title">Mean-expectile risk</h2>
-        <p>A client with low average loss can still have batches on which the model performs poorly. We study how to give those batches more weight when clients participate at different, unknown rates.</p>
-        <p>In the CIFAR-10 experiments, we gave equal weight to the mean batch loss and its upper expectile. The expectile is a threshold that balances deviations above and below it. At level 0.9, a loss one unit above the threshold carries nine times the weight of a loss one unit below it.</p>
-        <p>We learn one threshold across all participating clients. Each client has equal weight within a round. Its overall weight depends on how often it joins and how many other clients join it. Averaging batch statistics at the shared model and threshold gives an unbiased estimate of their pooled average without estimating participation probabilities.</p>
-        <details class="technical-note">
-          <summary>What can average accuracy miss?</summary>
-          <p>In a separate single-seed experiment, one client held all the truck images and participated in only 103 of 10,000 rounds. With masked correction, recall for trucks averaged just 3.23% over the last ten rounds. All five other methods in this experiment averaged zero.</p>
-        </details>
+        <h2 id="overview-title">Motivation</h2>
+        <p>One of the fundamental challenges in federated learning is the heterogeneity of client data. Different clients may represent substantially different portions of the underlying population, with some possessing data that are rarely observed elsewhere in the network.</p>
+        <p>This challenge becomes particularly pronounced when client participation is nonuniform. Consider a classification problem in which most examples of a particular class reside on a few clients that participate infrequently. Even if the model performs poorly on that class, its contribution to the expected training loss may remain small.</p>
+        <p>Our approach is to incorporate a <strong>risk term into the federated learning objective</strong>, making the optimization sensitive to the magnitude and frequency of large losses. This allows us to place greater emphasis on difficult batches without requiring prior knowledge of client participation probabilities or the underlying data distributions.</p>
+      </section>
+      <section class="project-detail" aria-labelledby="risk-title">
+        <h2 id="risk-title">Mean–Expectile Risk</h2>
+        <p>Let <var>L</var><sub><var>w</var></sub> denote the random batch loss of a model with parameters <var>w</var>. We minimize the following objective over <var>w</var>:</p>
+        <math display="block" aria-label="J of w equals the expected batch loss plus a risk term: gamma times the difference between the upper expectile and the mean batch loss.">
+          <mi>J</mi><mo>(</mo><mi>w</mi><mo>)</mo><mo>=</mo>
+          <mi>𝔼</mi><mo>[</mo><msub><mi>L</mi><mi>w</mi></msub><mo>]</mo><mo>+</mo>
+          <munder>
+            <munder>
+              <mrow>
+                <mi>γ</mi><mo>(</mo><msub><mi>e</mi><mi>τ</mi></msub><mo>(</mo><msub><mi>L</mi><mi>w</mi></msub><mo>)</mo><mo>−</mo>
+                <mi>𝔼</mi><mo>[</mo><msub><mi>L</mi><mi>w</mi></msub><mo>]</mo><mo>)</mo>
+              </mrow>
+              <mo stretchy="true">⏟</mo>
+            </munder>
+            <mtext>Risk term</mtext>
+          </munder>
+        </math>
+        <p>Here <var>e</var><sub>τ</sub> denotes the upper expectile at level <var>τ</var>. The expectile generalizes the mean by assigning asymmetric weights to deviations above and below a threshold <var>t</var>. It is characterized by the balance equation</p>
+        <math display="block" aria-label="Tau times the expected positive part of loss minus t equals one minus tau times the expected positive part of t minus loss.">
+          <mi>τ</mi><mspace width=".16em"/><mi>𝔼</mi><mo>[</mo>
+          <msub><mrow><mo>(</mo><msub><mi>L</mi><mi>w</mi></msub><mo>−</mo><mi>t</mi><mo>)</mo></mrow><mo>+</mo></msub>
+          <mo>]</mo><mo>=</mo><mo>(</mo><mn>1</mn><mo>−</mo><mi>τ</mi><mo>)</mo><mspace width=".16em"/><mi>𝔼</mi><mo>[</mo>
+          <msub><mrow><mo>(</mo><mi>t</mi><mo>−</mo><msub><mi>L</mi><mi>w</mi></msub><mo>)</mo></mrow><mo>+</mo></msub>
+          <mo>]</mo><mo>.</mo>
+        </math>
+        <p>At <var>τ</var> = 0.9, a deviation above the threshold receives nine times the weight of an equally large deviation below it.</p>
+        <p>Two parameters independently control risk sensitivity:</p>
+        <ul class="method-list">
+          <li><strong><var>τ</var></strong> determines the degree of asymmetry between positive and negative deviations.</li>
+          <li><strong><var>γ</var></strong> controls the contribution of risk relative to the expected loss.</li>
+        </ul>
+        <p>This formulation distinguishes between models with identical expected losses but substantially different loss distributions. Applying the risk measure to the pooled distribution of batch losses allows us to capture heterogeneity both <strong>across and within clients</strong>.</p>
       </section>
       <section class="project-detail" aria-labelledby="method-title">
-        <h2 id="method-title">Gradient correction and communication</h2>
-        <p>We express the objective as a minimax problem. Clients update the model and threshold locally. The server averages their updates and adjusts a single multiplier using one scalar statistic from each client.</p>
-        <p>To limit drift between clients, we use stored gradient corrections. A fixed mask selects which parameters receive a correction. On CIFAR-10, selecting only the classifier and threshold reduced each auxiliary control message by <strong>98.63%</strong>. Clients still trained every layer and sent the full model and threshold update.</p>
+        <h2 id="method-title">Federated Optimization</h2>
+        <p>A central difficulty in optimizing the proposed objective is that the expectile depends on the entire pooled loss distribution, while each client has access only to its local data.</p>
+        <p>We derive an <strong>exact minimax representation</strong> of the mean–expectile objective involving a shared threshold and a single scalar dual variable. This allows us to solve the problem using distributed stochastic gradient optimization.</p>
+        <p>During each communication round:</p>
+        <ol class="method-list">
+          <li>Participating clients perform local gradient descent on the model parameters and the shared expectile threshold.</li>
+          <li>The server aggregates the resulting local updates.</li>
+          <li>The server performs a projected gradient ascent step on the dual variable using a single scalar statistic from each participating client.</li>
+        </ol>
+        <p>By exploiting the structure of the participation-induced distribution, we show that averaging local batch statistics at the shared iterate provides unbiased estimates of the required pooled expectations.</p>
+        <p>The resulting algorithm accommodates unknown participation probabilities, variable numbers of participating clients, and correlated client selection within each round.</p>
+      </section>
+      <section class="project-detail" aria-labelledby="tracking-title">
+        <h2 id="tracking-title">Layer-Selective Gradient Tracking</h2>
+        <p>Data heterogeneity also causes local optimization trajectories to drift toward different client-specific optima. Control variates can mitigate this effect, but conventional approaches require storing and communicating additional information proportional to the entire model dimension.</p>
+        <p>We introduce a layer-selective gradient correction mechanism that allows us to control the dimensionality of gradient tracking through a fixed coordinate mask.</p>
+        <p>This provides a flexible trade-off between communication overhead and the extent of gradient correction. For instance, we can restrict gradient tracking to the classifier and the shared expectile threshold while continuing to optimize every layer of the network.</p>
+        <p>On our CIFAR-10 architecture, this reduces the size of each auxiliary control message from <strong>62,007 to 851 scalars, a 98.63% reduction</strong>, while maintaining comparable classification accuracy.</p>
+      </section>
+      <section class="project-detail" aria-labelledby="theory-title">
+        <h2 id="theory-title">Convergence Rates</h2>
+        <p>We establish convergence guarantees for a smoothed and regularized surrogate of the original mean–expectile objective under unknown stationary client participation.</p>
+        <p>Both guarantees hold for <strong>any fixed gradient correction mask</strong>, ranging from full gradient tracking to completely uncorrected local updates.</p>
+        <h3 id="nonconvex">Nonconvex losses</h3>
+        <p>For <var>R</var> communication rounds, we establish the following stationarity guarantee:</p>
+        <math class="bound" display="block" aria-label="The expected squared gradient norm of the model surrogate at w hat is O of R to the negative two fifths.">
+          <mi>𝔼</mi><mo>[</mo>
+          <msup>
+            <mrow><mo>‖</mo><mo>∇</mo><msub><mi>J</mi><mrow><mi>ν</mi><mo>,</mo><mi>μ</mi></mrow></msub>
+            <mo>(</mo><mover><mi>w</mi><mo>^</mo></mover><mo>)</mo><mo>‖</mo></mrow>
+            <mn>2</mn>
+          </msup>
+          <mo>]</mo><mo>=</mo><mi>O</mi><mo>(</mo><msup><mi>R</mi><mrow><mo>−</mo><mn>2</mn><mo>/</mo><mn>5</mn></mrow></msup><mo>)</mo>
+        </math>
+        <p>Here <var>J</var><sub>ν,μ</sub> denotes the model-level surrogate obtained after minimizing over the shared threshold, and <var>ŵ</var> is a uniformly sampled server iterate.</p>
+        <p>We obtain this rate using separate time scales for primal and dual optimization, allowing the dual variable to track its maximizer as the model evolves.</p>
+        <p>The guarantee requires no global saddle-point assumption and implies a communication complexity of O(<var>ε</var><sup>−5</sup>) to achieve an expected squared gradient norm of at most <var>ε</var><sup>2</sup>.</p>
+        <h3 id="convex">Convex losses</h3>
+        <p>For convex prediction losses, assuming the surrogate attains its minimum, we establish a stronger guarantee for the averaged server iterate:</p>
+        <math class="bound" display="block" aria-label="The expected difference between the surrogate at the averaged model and its minimum is O of R to the negative one half.">
+          <mi>𝔼</mi><mo>[</mo>
+          <msub><mi>J</mi><mrow><mi>ν</mi><mo>,</mo><mi>μ</mi></mrow></msub>
+          <mo>(</mo><mover><mi>w</mi><mo>¯</mo></mover><mo>)</mo><mo>−</mo>
+          <msub><mi>J</mi><mrow><mi>ν</mi><mo>,</mo><mi>μ</mi></mrow></msub>
+          <mo>(</mo><msup><mi>w</mi><mo>⋆</mo></msup><mo>)</mo>
+          <mo>]</mo><mo>=</mo><mi>O</mi><mo>(</mo><msup><mi>R</mi><mrow><mo>−</mo><mn>1</mn><mo>/</mo><mn>2</mn></mrow></msup><mo>)</mo>
+        </math>
+        <p>The expected squared gradient norm satisfies the same rate.</p>
+        <details class="technical-note">
+          <summary>Assumptions</summary>
+          <p>Both results assume fixed smoothing and regularization parameters, bounded and Lipschitz sample gradients, bounded derivative variances, and independent draws from a stationary participation distribution. Each selected client returns an update.</p>
+        </details>
+      </section>
+      <section class="project-detail" aria-labelledby="results-title">
+        <h2 id="results-title">Experimental Results</h2>
+        <p>We evaluate our method on CIFAR-10 against FedAvg, FedProx, SCAFFOLD, and FedeRage, alongside several variants of our proposed algorithm.</p>
+        <p id="training-title">The experiments involve 30 clients, with three participating in each communication round under both uniform and nonuniform availability. Within each participation regime and random seed, all methods share the same client data partitions, model initialization, and client participation sequence.</p>
+        <figure class="project-figure">
+          <a href="federated-cifar10-learning-curves.webp">
+            <img src="federated-cifar10-learning-curves.webp" width="2025" height="1095" loading="lazy" alt="CIFAR-10 accuracy by communication round. The green masked curve reaches 50% by round 200 in both columns. Full correction and FedeRage reach similar accuracy by round 10,000.">
+          </a>
+          <figcaption>Mean held-out client accuracy across five random seeds. Shaded regions represent one sample standard deviation. The upper panels show the first 1,000 communication rounds, while the lower panels show the complete 10,000-round training horizon. <a href="federated-cifar10-learning-curves.webp">View full-resolution figure</a></figcaption>
+        </figure>
+        <h3 id="learning-progress">Learning Progress</h3>
+        <p>Our masked mean–expectile method reaches <strong>50% mean client accuracy within 200 communication rounds</strong> under both uniform and nonuniform client availability.</p>
+        <table class="results progress-results">
+          <caption>Mean client accuracy after 500 communication rounds under nonuniform availability.</caption>
+          <thead><tr><th scope="col">Method</th><th scope="col">Mean accuracy</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">FedeRage</th><td>28.74%</td></tr>
+            <tr><th scope="row">SCAFFOLD</th><td>50.60%</td></tr>
+            <tr><th scope="row">Uncorrected mean–expectile</th><td>53.70%</td></tr>
+            <tr><th scope="row"><strong>Masked mean–expectile</strong></th><td><strong>54.33%</strong></td></tr>
+          </tbody>
+        </table>
+        <p>While masked mean–expectile learning and FedeRage both achieve approximately 55.8% accuracy over the final ten rounds, their early training trajectories differ substantially. At round 500, masked mean–expectile learning achieves a <strong>25.59 percentage-point advantage</strong> over FedeRage at their respective learning rates.</p>
+        <h3 id="communication-title">Communication Efficiency</h3>
+        <p>We further investigate whether correcting every model parameter is necessary to obtain competitive performance.</p>
         <table class="results fed-results">
-          <caption>Scalars per auxiliary message and mean held-out client accuracy over the final ten rounds, averaged across five seeds.</caption>
-          <thead><tr><th scope="col">Correction</th><th scope="col">Scalars</th><th scope="col">Uniform</th><th scope="col">Nonuniform</th></tr></thead>
+          <caption>Mean held-out client accuracy over the final ten communication rounds, averaged across five seeds.</caption>
+          <thead><tr><th scope="col">Gradient correction</th><th scope="col">Auxiliary scalars</th><th scope="col">Uniform</th><th scope="col">Non<wbr>uniform</th></tr></thead>
           <tbody>
             <tr><th scope="row">Full model and threshold</th><td>62,007</td><td>56.76%</td><td>55.60%</td></tr>
             <tr><th scope="row">Classifier and threshold</th><td>851</td><td>56.58%</td><td>55.83%</td></tr>
           </tbody>
         </table>
-        <p>The accuracy difference between masked and full correction changed sign across seeds in both settings.</p>
-      </section>
-      <section class="project-detail" aria-labelledby="theory-title">
-        <h2 id="theory-title">Convergence</h2>
-        <p>We analyze a smoothed, regularized approximation to the original risk. The bounds hold for any fixed correction mask, including no correction, over <var>R</var> communication rounds.</p>
-        <ul class="method-list">
-          <li><strong>Nonconvex losses.</strong> After minimizing over the threshold, the expected squared gradient norm at a randomly selected server iterate is O(<var>R</var><sup>−2/5</sup>). This result does not require a global saddle point.</li>
-          <li><strong>Convex losses.</strong> If the surrogate attains its minimum, averaging the server iterates gives O(<var>R</var><sup>−1/2</sup>) bounds on both expected suboptimality and the expected squared gradient norm.</li>
-        </ul>
-        <details class="technical-note">
-          <summary>Assumptions and scope</summary>
-          <p>Each round draws a nonempty set of clients independently from the same distribution. The number selected can vary, and selections within a round can be correlated. Every selected client returns an update. We assume bounded, Lipschitz sample gradients and bounded derivative variances. With fixed smoothing and regularization, an approximation error remains for the original risk.</p>
-        </details>
+        <p>Restricting gradient correction to the classifier and threshold reduces each auxiliary control message by <strong>98.63%</strong>. The difference in final accuracy between the two configurations remains below 0.25 percentage points in both participation regimes and changes sign across random seeds.</p>
+        <p>These results suggest that, for this architecture, much of the benefit of gradient correction can be retained using only a small fraction of the auxiliary communication required by full correction.</p>
       </section>
       <footer><span>Parham Moshashaei</span><a href="#main">Back to top <span aria-hidden="true">↑</span></a></footer>
     </main>
