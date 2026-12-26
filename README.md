@@ -11,7 +11,7 @@ The homepage also links to Course Projects at the end of Research Projects. Ever
 ## Publish on GitHub Pages
 
 1. Use this GitHub repository, `ParMosha.github.io`.
-2. Keep all HTML files, `styles.css`, `site.js`, `page-waves.svg`, `rail-waves.svg`, `portrait.jpg`, `Parham-Moshashaei-CV.pdf`, and `.nojekyll` in the repository root.
+2. Keep all HTML files, `styles.css`, `site.js`, `page-waves.svg`, `rail-waves.svg`, `portrait.jpg`, `federated-cifar10-learning-curves.webp`, `Parham-Moshashaei-CV.pdf`, and `.nojekyll` in the repository root.
 3. In **Settings → Pages**, select **Deploy from a branch**, then `main` and `/ (root)`.
 4. GitHub will publish the website at `https://parmosha.github.io/`.
 
@@ -31,7 +31,7 @@ The project pages are ordinary HTML files:
 | Multicycle MIPS processor | `project-mips-multicycle.html` |
 | Floating-point adder | `project-floating-point-adder.html` |
 
-The homepage and research pages use the manuscript titles. The RIS page links to the [first-author preprint](https://arxiv.org/abs/2612.08820) and compares timing-only and joint estimates for a three-panel deployment. The older five-panel plot is no longer displayed. The [FG-OSRB page](project-random-binning.html) compares the rate regions for conditional and global leakage, illustrates the effect of averaging with a binary source, and describes the application to distributed key extraction. The federated learning page covers mean-expectile risk, convergence of the surrogate, and CIFAR-10 results under nonuniform participation. The original project URLs are preserved.
+The homepage and research pages use the manuscript titles. The RIS page links to the [first-author preprint](https://arxiv.org/abs/2612.08820) and compares timing-only and joint estimates for a three-panel deployment. The older five-panel plot is no longer displayed. The [FG-OSRB page](project-random-binning.html) compares the rate regions for conditional and global leakage, illustrates the effect of averaging with a binary source, and describes the application to distributed key extraction. The [federated learning page](project-decentralized-minimax.html) compares eight methods under uniform and nonuniform client availability. It includes the CIFAR-10 learning curves, auxiliary message sizes, and convergence rates for the mean-expectile surrogate. The original project URLs are preserved.
 
 The channel-coding page focuses on the completed theoretical study. The DEX page distinguishes constrained and penalized CVaR formulations and gives model-based results. The tracking page describes Parham's contribution in `Algorithmparham.py` and `FinalAlgorithm.py`, with implementation details and performance limits. It links to the existing GitHub report. Supplied research manuscript PDFs are not uploaded.
 

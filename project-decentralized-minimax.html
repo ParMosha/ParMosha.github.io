@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Risk-aware federated learning under unknown client availability. Mean-expectile risk, convergence guarantees and a comparison of gradient corrections on CIFAR-10.">
+  <meta name="description" content="Federated mean-expectile learning with unknown client participation. CIFAR-10 learning curves for eight methods, communication costs and convergence rates.">
   <meta name="color-scheme" content="light">
   <title>Federated Mean-Expectile Learning under Unknown Stationary Participation · Parham Moshashaei</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2314263f'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='22' fill='white'%3EP%3C/text%3E%3C/svg%3E">
@@ -46,47 +46,67 @@
           <p class="meta">Manuscript in preparation</p>
           <p class="meta">Supervisor: Prof. M. M. Mojahedian, Sharif University of Technology</p>
         </div>
-        <p class="project-lede">Two models can have the same average loss even if one makes much larger errors on some batches. I study how to give those batches more weight in federated learning when clients participate at different, unknown rates.</p>
+        <p class="project-lede">A client with low average loss can still have batches on which the model performs poorly. We study how to give those batches more weight when clients participate at different, unknown rates.</p>
       </header>
       <nav class="page-contents" aria-label="On this page">
         <span>On this page</span>
         <div>
+          <a href="#results-title">CIFAR-10 learning curves</a>
           <a href="#overview-title">Risk objective</a>
-          <a href="#method-title">Local updates</a>
+          <a href="#method-title">Gradient correction</a>
           <a href="#theory-title">Convergence</a>
-          <a href="#results-title">CIFAR-10 results</a>
         </div>
       </nav>
+      <section class="project-detail" aria-labelledby="results-title">
+        <h2 id="results-title">CIFAR-10 learning curves</h2>
+        <p>We compared eight methods on 30 clients, sampling three clients per round. With gradient corrections restricted to the classifier and a shared loss threshold, mean held-out accuracy reached <strong>50% by round 200</strong> under both uniform and nonuniform availability.</p>
+        <figure class="project-figure" style="max-width:100%; margin-inline:0">
+          <a href="federated-cifar10-learning-curves.webp">
+            <img src="federated-cifar10-learning-curves.webp" width="2025" height="1095" alt="CIFAR-10 accuracy over communication rounds for eight methods. Masked and uncorrected mean-expectile learning improve fastest early on. Full correction and FedeRage reach similar accuracy by round 10,000.">
+          </a>
+          <figcaption>Held-out client accuracy over the first 1,000 rounds (top) and all 10,000 rounds (bottom). The left column shows uniform availability and the right shows nonuniform availability. Lines show the mean across five seeds; bands show one sample standard deviation. <a href="federated-cifar10-learning-curves.webp">View full size</a></figcaption>
+        </figure>
+        <p>Under nonuniform availability, masked correction reached 54.33% accuracy at round 500, compared with 53.70% without correction, 50.60% for SCAFFOLD and 28.74% for FedeRage. By the final ten rounds, masked correction and FedeRage both averaged about 55.8%.</p>
+        <details class="technical-note">
+          <summary>Experimental setup and learning rates</summary>
+          <p>We trained a LeNet-style network for ten local epochs per round with batches of 100. For each seed and availability setting, all methods used the same client data partitions, initial model and sequence of participating clients.</p>
+          <p>The local learning rate was 0.001 for FedAvg, FedProx and FedeRage; 0.01 for corrected SCAFFOLD, full correction and model-only correction; and 0.03 for masked and uncorrected mean-expectile learning. We measured accuracy on held-out examples from each client’s partition of the CIFAR-10 training set.</p>
+        </details>
+      </section>
       <section class="project-detail" aria-labelledby="overview-title">
-        <h2 id="overview-title">Risk objective</h2>
-        <p>I combine the mean batch loss with its upper expectile, a shared threshold that balances losses above and below it asymmetrically. At an expectile level of 0.9, a loss one unit above the threshold carries nine times the weight of a loss one unit below it.</p>
-        <p>The objective reflects the batches that participating clients contribute. The server averages updates from those clients without estimating how often each one participates.</p>
+        <h2 id="overview-title">Mean-expectile risk</h2>
+        <p>In the CIFAR-10 experiments, we gave equal weight to the mean batch loss and its upper expectile. The expectile is a threshold that balances deviations above and below it. At level 0.9, a loss one unit above the threshold carries nine times the weight of a loss one unit below it.</p>
+        <p>We learn one threshold across all participating clients. Each client has equal weight within a round. Its overall weight depends on how often it joins and how many other clients join it. Averaging batch statistics at the shared model and threshold gives an unbiased estimate of their pooled average without estimating participation probabilities.</p>
+        <details class="technical-note">
+          <summary>What can average accuracy miss?</summary>
+          <p>In a separate single-seed experiment, one client held all the truck images and participated in only 103 of 10,000 rounds. With masked correction, recall for trucks averaged just 3.23% over the last ten rounds. All five other methods in this experiment averaged zero.</p>
+        </details>
       </section>
       <section class="project-detail" aria-labelledby="method-title">
-        <h2 id="method-title">Local updates</h2>
-        <p>I express the objective as a minimax problem with one scalar multiplier. Clients update the model and the loss threshold locally. The server averages their updates and adjusts the multiplier.</p>
-        <p>To limit drift during local training, clients cache gradient corrections. They can apply these corrections to selected layers and to the threshold while continuing to train the full model.</p>
+        <h2 id="method-title">Gradient correction and communication</h2>
+        <p>We express the objective as a minimax problem. Clients update the model and threshold locally. The server averages their updates and adjusts a single multiplier using one scalar statistic from each client.</p>
+        <p>To limit drift between clients, we use stored gradient corrections. A fixed mask selects which parameters receive a correction. On CIFAR-10, selecting only the classifier and threshold reduced each auxiliary control message by <strong>98.63%</strong>. Clients still trained every layer and sent the full model and threshold update.</p>
+        <table class="results fed-results">
+          <caption>Scalars per auxiliary message and mean held-out client accuracy over the final ten rounds, averaged across five seeds.</caption>
+          <thead><tr><th scope="col">Correction</th><th scope="col">Scalars</th><th scope="col">Uniform</th><th scope="col">Nonuniform</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Full model and threshold</th><td>62,007</td><td>56.76%</td><td>55.60%</td></tr>
+            <tr><th scope="row">Classifier and threshold</th><td>851</td><td>56.58%</td><td>55.83%</td></tr>
+          </tbody>
+        </table>
+        <p>The accuracy difference between masked and full correction changed sign across seeds in both settings.</p>
       </section>
       <section class="project-detail" aria-labelledby="theory-title">
         <h2 id="theory-title">Convergence</h2>
-        <p>I analyze a smoothed, regularized surrogate over <var>R</var> communication rounds. For nonconvex losses, the expected squared gradient norm of the surrogate after minimizing over the threshold is <strong>O(<var>R</var><sup>−2/5</sup>)</strong>. For convex losses with an attained minimum, averaging the iterates gives <strong>O(<var>R</var><sup>−1/2</sup>)</strong> bounds on both expected suboptimality and expected squared gradient norm.</p>
+        <p>We analyze a smoothed, regularized approximation to the original risk. The bounds hold for any fixed correction mask, including no correction, over <var>R</var> communication rounds.</p>
+        <ul class="method-list">
+          <li><strong>Nonconvex losses.</strong> After minimizing over the threshold, the expected squared gradient norm at a randomly selected server iterate is O(<var>R</var><sup>−2/5</sup>). This result does not require a global saddle point.</li>
+          <li><strong>Convex losses.</strong> If the surrogate attains its minimum, averaging the server iterates gives O(<var>R</var><sup>−1/2</sup>) bounds on both expected suboptimality and the expected squared gradient norm.</li>
+        </ul>
         <details class="technical-note">
-          <summary>Assumptions</summary>
-          <p>The correction mask, smoothing and regularization are fixed. Each round draws a nonempty client set independently from the same distribution, and every selected client returns an update. The analysis assumes bounded, Lipschitz sample gradients and bounded derivative variances.</p>
+          <summary>Assumptions and scope</summary>
+          <p>Each round draws a nonempty set of clients independently from the same distribution. The number selected can vary, and selections within a round can be correlated. Every selected client returns an update. We assume bounded, Lipschitz sample gradients and bounded derivative variances. With fixed smoothing and regularization, an approximation error remains for the original risk.</p>
         </details>
-      </section>
-      <section class="project-detail" aria-labelledby="results-title">
-        <h2 id="results-title">CIFAR-10 results</h2>
-        <p>We trained a convolutional network for 10,000 rounds, sampling three of 30 clients per round. Under nonuniform availability, correcting only the classifier and threshold reduced the size of each <strong>auxiliary control message by 98.63%</strong>. Clients still sent the full model and threshold update.</p>
-        <table class="results fed-results">
-          <caption>Scalars per auxiliary message and mean held-out client accuracy across five seeds under nonuniform availability.</caption>
-          <thead><tr><th scope="col">Correction</th><th scope="col">Scalars</th><th scope="col">Round 500</th><th scope="col">Final 10 rounds</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Full model and threshold</th><td>62,007</td><td>48.00%</td><td>55.60%</td></tr>
-            <tr><th scope="row">Classifier and threshold</th><td>851</td><td>54.33%</td><td>55.83%</td></tr>
-          </tbody>
-        </table>
-        <p>At their respective learning rates, the two methods differed by 6.33 percentage points at round 500 and just 0.23 points over the final ten rounds. Neither method consistently finished ahead across seeds.</p>
       </section>
       <footer><span>Parham Moshashaei</span><a href="#main">Back to top <span aria-hidden="true">↑</span></a></footer>
     </main>
