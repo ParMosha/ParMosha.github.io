@@ -46,35 +46,47 @@
           <p class="meta">Manuscript in preparation</p>
           <p class="meta">Supervisor: Prof. M. M. Mojahedian, Sharif University of Technology</p>
         </div>
-        <p class="project-lede">A client with low average loss can still have batches on which the model performs poorly. We study how to give those batches more weight when clients participate at different, unknown rates.</p>
       </header>
+      <section class="project-detail" aria-labelledby="results-title" style="margin-top:1.25rem">
+        <h2 id="results-title">CIFAR-10 learning curves</h2>
+        <p>With a local learning rate of <strong>0.03</strong>, masked mean-expectile learning reached <strong>50% mean accuracy by round 200</strong> under both uniform and nonuniform client availability.</p>
+        <figure class="project-figure" style="max-width:100%; margin:1rem 0 0">
+          <a href="federated-cifar10-learning-curves.webp">
+            <img src="federated-cifar10-learning-curves.webp" width="2025" height="1095" fetchpriority="high" alt="CIFAR-10 accuracy by communication round. The green masked curve reaches 50% by round 200 in both columns. Full correction and FedeRage reach similar accuracy by round 10,000.">
+          </a>
+          <figcaption>Mean held-out client accuracy across five seeds. Shading shows one sample standard deviation. The top row shows the first 1,000 rounds and the bottom row shows all 10,000. <a href="federated-cifar10-learning-curves.webp">View full size</a></figcaption>
+        </figure>
+      </section>
       <nav class="page-contents" aria-label="On this page">
         <span>On this page</span>
         <div>
-          <a href="#results-title">CIFAR-10 learning curves</a>
+          <a href="#training-title">Training setup</a>
           <a href="#overview-title">Risk objective</a>
           <a href="#method-title">Gradient correction</a>
-          <a href="#theory-title">Convergence</a>
+          <a href="#theory-title">Convergence rates</a>
         </div>
       </nav>
-      <section class="project-detail" aria-labelledby="results-title">
-        <h2 id="results-title">CIFAR-10 learning curves</h2>
-        <p>We compared eight methods on 30 clients, sampling three clients per round. With gradient corrections restricted to the classifier and a shared loss threshold, mean held-out accuracy reached <strong>50% by round 200</strong> under both uniform and nonuniform availability.</p>
-        <figure class="project-figure" style="max-width:100%; margin-inline:0">
-          <a href="federated-cifar10-learning-curves.webp">
-            <img src="federated-cifar10-learning-curves.webp" width="2025" height="1095" alt="CIFAR-10 accuracy over communication rounds for eight methods. Masked and uncorrected mean-expectile learning improve fastest early on. Full correction and FedeRage reach similar accuracy by round 10,000.">
-          </a>
-          <figcaption>Held-out client accuracy over the first 1,000 rounds (top) and all 10,000 rounds (bottom). The left column shows uniform availability and the right shows nonuniform availability. Lines show the mean across five seeds; bands show one sample standard deviation. <a href="federated-cifar10-learning-curves.webp">View full size</a></figcaption>
-        </figure>
+      <section class="project-detail" aria-labelledby="training-title">
+        <h2 id="training-title">Training setup and learning rates</h2>
+        <p>We trained eight methods on CIFAR-10, sampling three of 30 clients per round. We compared mean held-out client accuracy at 100-round intervals.</p>
+        <table class="results">
+          <caption>Local learning rates used for the curves above.</caption>
+          <thead><tr><th scope="col">Learning rate</th><th scope="col">Methods</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">0.03</th><td>Masked and uncorrected mean-expectile learning</td></tr>
+            <tr><th scope="row">0.01</th><td>Full and model-only correction, SCAFFOLD</td></tr>
+            <tr><th scope="row">0.001</th><td>FedAvg, FedProx and FedeRage</td></tr>
+          </tbody>
+        </table>
         <p>Under nonuniform availability, masked correction reached 54.33% accuracy at round 500, compared with 53.70% without correction, 50.60% for SCAFFOLD and 28.74% for FedeRage. By the final ten rounds, masked correction and FedeRage both averaged about 55.8%.</p>
         <details class="technical-note">
-          <summary>Experimental setup and learning rates</summary>
+          <summary>Training details</summary>
           <p>We trained a LeNet-style network for ten local epochs per round with batches of 100. For each seed and availability setting, all methods used the same client data partitions, initial model and sequence of participating clients.</p>
-          <p>The local learning rate was 0.001 for FedAvg, FedProx and FedeRage; 0.01 for corrected SCAFFOLD, full correction and model-only correction; and 0.03 for masked and uncorrected mean-expectile learning. We measured accuracy on held-out examples from each client’s partition of the CIFAR-10 training set.</p>
         </details>
       </section>
       <section class="project-detail" aria-labelledby="overview-title">
         <h2 id="overview-title">Mean-expectile risk</h2>
+        <p>A client with low average loss can still have batches on which the model performs poorly. We study how to give those batches more weight when clients participate at different, unknown rates.</p>
         <p>In the CIFAR-10 experiments, we gave equal weight to the mean batch loss and its upper expectile. The expectile is a threshold that balances deviations above and below it. At level 0.9, a loss one unit above the threshold carries nine times the weight of a loss one unit below it.</p>
         <p>We learn one threshold across all participating clients. Each client has equal weight within a round. Its overall weight depends on how often it joins and how many other clients join it. Averaging batch statistics at the shared model and threshold gives an unbiased estimate of their pooled average without estimating participation probabilities.</p>
         <details class="technical-note">
