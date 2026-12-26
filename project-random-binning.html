@@ -9,6 +9,47 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2314263f'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='22' fill='white'%3EP%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css?v=20261226">
   <script src="site.js?v=20261226" defer></script>
+  <style>
+    .findings { margin:1.5rem 0 0; padding:1rem 0; display:grid; grid-template-columns:1fr 1fr 1.15fr; background:#edf2f8; }
+    .findings a { display:flex; flex-direction:column; justify-content:center; padding:0 1rem; text-align:center; text-decoration:none; line-height:1.4; }
+    .findings a+a { border-left:1px solid #cdd8e5; }
+    .findings span { font:400 1.52rem/1.35 var(--serif); }
+    .findings sub { font-size:.63em; line-height:0; }
+    .findings small { font-size:.79rem; }
+    .findings a:hover small { text-decoration:underline; }
+    .page-contents { margin-top:0; padding:.65rem 0; border-top:none; }
+    .page-contents>div { justify-content:space-between; }
+    .method-list+p { margin-top:1rem; }
+    .project-detail h3 { font-size:1rem; margin-top:1.45rem; }
+    .project-detail math { font-family:"Latin Modern Math","Cambria Math","STIX Two Math","DejaVu Math TeX Gyre",math; }
+
+    .findings .proof { font:600 .98rem/2 var(--sans); }
+    .project-detail .question { margin:1.2rem 0; padding:.1rem 0 .1rem 1rem; border-left:2px solid #718da9; color:var(--navy); font:1.26rem/1.45 var(--serif); }
+    .equation { max-width:100%; width:fit-content; overflow-x:auto; margin:1.25rem auto; padding:.2em .1em; color:var(--navy); font-size:1.17rem; }
+    .equation math { width:max-content; }
+    .bound { padding:.7em 1em; border:1px solid #bcccdc; }
+    .technical-note .equation { font-size:1rem; }
+    .regions { display:grid; grid-template-columns:1fr 1fr; gap:.85rem; margin:1.25rem auto; }
+    .regions>div { padding:1rem .35rem; text-align:center; border:1px solid #bcccdc; min-width:0; }
+    .regions h3 { margin:0 0 .6rem; font-size:.93rem; }
+    .regions .equation { margin:0 auto; }
+    .project-figure { max-width:37.5rem; margin-inline:auto; }
+    .results { font-variant-numeric:tabular-nums; }
+    .results td,.results thead th:nth-child(2) { text-align:right; }
+    .results th:first-child { width:57%; }
+    .results td math { white-space:nowrap; }
+    @media (max-width:620px) {
+      .regions { grid-template-columns:1fr; }
+      .page-contents>div { justify-content:flex-start; gap:.25rem 1.2rem; }
+      .equation,.technical-note .equation { font-size:clamp(.92rem,4.15vw,1.12rem); }
+      .long { font-size:clamp(.81rem,3.55vw,1.1rem); }
+      .findings { padding:.85rem 0; }
+      .findings a { padding:0 .25rem; }
+      .findings span { font-size:clamp(1.13rem,4.7vw,1.32rem); margin-bottom:.2rem; }
+      .findings .proof { font-size:.8rem; line-height:1.25; }
+      .findings small { font-size:.72rem; }
+    }
+  </style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -44,50 +85,164 @@
         <h1 class="project-title">FG-OSRB: Functional Growth and Rate Thresholds in Random Binning under (G,&nbsp;f)-Divergences</h1>
         <div class="project-meta">
           <p class="meta">Manuscript in preparation</p>
-          <p class="meta">Parham Moshashaei and Mohammad Mahdi Mojahedian · Information Systems and Security Lab, Sharif University of Technology</p>
+          <p class="meta"><strong>Parham Moshashaei</strong> and Mohammad Mahdi Mojahedian</p>
+          <p class="meta">Information Systems and Security Lab (ISSL), Sharif University of Technology</p>
         </div>
-        <p class="project-lede">In distributed random binning, each encoder maps its own source sequence to a bin. We want the bin indices to be nearly uniform, independent of one another and independent of an observer’s side information. We study how the choice of leakage measure limits the rates at which encoders can do this.</p>
       </header>
+      <div class="findings">
+        <a href="#conditional-bound"><span><var>H</var><sub>α,q</sub></span><small>Conditional threshold</small></a>
+        <a href="#global-bound"><span><var>H</var><sub>α,1</sub></span><small>Global threshold</small></a>
+        <a href="#optimality"><span class="proof">Exact rate regions</span><small>Achievability and converse</small></a>
+      </div>
       <nav class="page-contents" aria-label="On this page">
-        <span>On this page</span>
         <div>
-          <a href="#question-title">Two leakage criteria</a>
+          <a href="#motivation">Motivation</a>
+          <a href="#model">OSRB</a>
+          <a href="#framework">Functional growth</a>
+          <a href="#question-title">Leakage criteria</a>
           <a href="#bounds-title">Rate regions</a>
-          <a href="#averaging-title">A binary example</a>
-          <a href="#scope-title">Shannon rates</a>
+          <a href="#averaging-title">Binary example</a>
+          <a href="#scope-title">Special cases</a>
           <a href="#keys-title">Key extraction</a>
         </div>
       </nav>
-      <section class="project-detail" aria-labelledby="question-title">
-        <h2 id="question-title">Two leakage criteria</h2>
-        <p>In the output statistics of random binning (OSRB) framework, we compare the distribution of the bin indices with the uniform distribution. For each value of the side information <var>Z</var>, we measure this discrepancy with an <var>f</var>-divergence. The two criteria differ in when we apply a nondecreasing transform <var>G</var>.</p>
-        <ul class="method-list">
-          <li><strong>Conditional leakage:</strong> apply <var>G</var> to each divergence, then average over <var>Z</var>.</li>
-          <li><strong>Global leakage:</strong> average the divergences over <var>Z</var>, then apply <var>G</var>.</li>
-        </ul>
+      <section class="project-detail" aria-labelledby="motivation">
+        <h2 id="motivation">Motivation</h2>
+        <p>Measuring statistical dependence is fundamental to secure communication, privacy amplification, channel simulation, and distributed randomness extraction. Total variation, Kullback–Leibler divergence, and Rényi divergence differ in how strongly they penalize deviations from a reference distribution.</p>
+        <p>Does the choice of divergence affect the fundamental limits of an information-theoretic problem?</p>
+        <p>Previous results on the Output Statistics of Random Binning (OSRB) framework establish that total variation and Kullback–Leibler divergence yield identical first-order rate regions. Extensions to other measures, however, lead to thresholds governed by conditional Rényi entropies rather than Shannon entropy.</p>
+        <p class="question">Which functional properties of a divergence determine the fundamental rate limits of distributed random binning?</p>
+        <p>We address this question by characterizing achievable rate regions through the asymptotic growth of the functions defining the divergence.</p>
       </section>
-      <section class="project-detail" aria-labelledby="bounds-title">
-        <h2 id="bounds-title">Rate regions</h2>
-        <p>For correlated memoryless sources with finite alphabets, we characterized exactly which rates make the expected leakage vanish. Suppose the convex generator <var>f</var> and the transform <var>G</var> have finite growth exponents α &gt; 1 and <var>q</var> ≥ 0, respectively. For each nonempty subset <var>S</var> of encoders, a conditional Rényi entropy limits the sum of their rates.</p>
-        <p>For conditional leakage, the limit is <var>H</var><sub>α,q</sub>(<var>X</var><sub>S</sub> | <var>Z</var>). For global leakage, it is <var>H</var><sub>α,1</sub>(<var>X</var><sub>S</sub> | <var>Z</var>), regardless of <var>q</var>. The regions coincide at <var>q</var> = 1. Below 1, the conditional region contains the global region. Above 1, the inclusion reverses.</p>
-        <p>These bounds hold for any binning maps. Independent uniform random binning attains both regions, including their boundaries, with a suitable choice of bin counts.</p>
+      <section class="project-detail" aria-labelledby="model">
+        <h2 id="model">Output Statistics of Random Binning</h2>
+        <p>Consider <var>k</var> correlated memoryless sources <math display="inline"><mrow><msub><mi>X</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>X</mi><mi>k</mi></msub></mrow></math> with finite alphabets, together with side information <math display="inline"><mi>Z</mi></math> available to an external observer. Each encoder maps its own source sequence to a bin index at rate <math display="inline"><msub><mi>R</mi><mi>i</mi></msub></math>:</p>
+        <div class="equation long"><math display="block"><mrow><msub><mi>B</mi><mi>i</mi></msub><mo>:</mo><msubsup><mi>𝒳</mi><mi>i</mi><mi>n</mi></msubsup><mo>→</mo><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>M</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow><mo>,</mo><mspace width="1.0em"></mspace><mfrac><mn>1</mn><mi>n</mi></mfrac><msub><mo>log</mo><mn>2</mn></msub><msub><mi>M</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>→</mo><msub><mi>R</mi><mi>i</mi></msub><mi>.</mi></mrow></math></div>
+        <p>The objective is to generate bin indices that are approximately uniform, mutually independent, and independent of the observer’s side information.</p>
+        <p>The classical OSRB theorem establishes that, under total variation, this objective is achievable whenever</p>
+        <div class="equation bound"><math display="block"><mrow><munder><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><mi>S</mi></mrow></munder><msub><mi>R</mi><mi>i</mi></msub><mo>&lt;</mo><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>X</mi><mi>S</mi></msub><mo>∣</mo><mi>Z</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></math></div>
+        <p>for every nonempty subset <math display="inline"><mrow><mi>S</mi><mo>⊆</mo><mrow><mo stretchy="true" form="prefix">[</mo><mi>k</mi><mo stretchy="true" form="postfix">]</mo></mrow></mrow></math>. Here <math display="inline"><msub><mi>X</mi><mi>S</mi></msub></math> denotes the sources observed by the encoders in <math display="inline"><mi>S</mi></math>.</p>
+        <p>We investigate how these constraints change when we replace total variation with a general family of divergence measures.</p>
+      </section>
+      <section class="project-detail" aria-labelledby="framework">
+        <h2 id="framework">A Unified Framework for Divergence Measures</h2>
+        <p>We consider the family of <math display="inline"><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mo>,</mo><mi>f</mi><mo stretchy="true" form="postfix">)</mo></mrow></math>-divergences, defined as</p>
+        <div class="equation"><math display="block"><mrow><msub><mi>D</mi><mrow><mi>G</mi><mo>,</mo><mi>f</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo>∥</mo><mi>Q</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>G</mi><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><msub><mi>D</mi><mi>f</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo>∥</mo><mi>Q</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mo>,</mo></mrow></math></div>
+        <p>where</p>
+        <div class="equation"><math display="block"><mrow><msub><mi>D</mi><mi>f</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo>∥</mo><mi>Q</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munder><mo>∑</mo><mi>x</mi></munder><mi>Q</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mi>Q</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow></math></div>
+        <p>Here <math display="inline"><mi>f</mi></math> is a convex generator satisfying <math display="inline"><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn></mrow></math>, and <math display="inline"><mi>G</mi></math> is a nondecreasing transformation. This formulation encompasses total variation, KL divergence, Pearson’s χ²-divergence, Rényi divergence, and Tsallis divergence.</p>
+        <p>We characterize the rate thresholds through two quantities:</p>
+        <ul class="method-list">
+          <li><strong>Generator growth exponent <math display="inline"><mi>α</mi></math>:</strong> describes how rapidly the divergence generator penalizes large likelihood ratios.</li>
+          <li><strong>Transform growth exponent <math display="inline"><mi>q</mi></math>:</strong> describes how rapidly the outer transformation grows with the underlying divergence.</li>
+        </ul>
+        <p>Under suitable regularity conditions, <strong>these two growth exponents completely determine the first-order conditional rate region</strong>. Mathematically different divergences can therefore yield identical rate limits.</p>
         <details class="technical-note">
-          <summary>Assumptions and conditions for a strict change</summary>
-          <p>We take <var>G</var> to be finite, continuous at zero and zero only at zero. For fixed α, increasing <var>q</var> strictly lowers the bound for a subset <var>S</var> exactly when the conditional power sum ∑<sub>x</sub> <var>p</var>(<var>x</var> | <var>Z</var>)<sup>α</sup> for <var>X</var><sub>S</sub> varies with <var>Z</var>. Otherwise the bound is constant in <var>q</var>.</p>
+          <summary>Growth exponents and assumptions</summary>
+          <p>For a finite convex generator <math display="inline"><mi>f</mi></math>, choose a supporting slope <math display="inline"><mi>a</mi></math> at 1 and set <math display="inline"><mrow><mi>ϕ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>a</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></math>. We define the growth exponents by</p>
+          <div class="equation"><math display="block"><mrow><mi>α</mi><mo>=</mo><munder><mo>lim</mo><mrow><mi>t</mi><mo>→</mo><mi>∞</mi></mrow></munder><mfrac><mrow><mo>log</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>t</mi><mo>+</mo><mi>ϕ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mo>log</mo><mi>t</mi></mrow></mfrac><mo>,</mo></mrow></math></div>
+          <div class="equation"><math display="block"><mrow><mi>q</mi><mo>=</mo><munder><mo>lim</mo><mrow><mi>s</mi><mo>→</mo><mi>∞</mi></mrow></munder><mfrac><mrow><mo>log</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>G</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mo>log</mo><mi>s</mi></mrow></mfrac><mi>.</mi></mrow></math></div>
+          <p>The linear term in the first limit makes the exponent independent of the supporting slope. The superlinear results assume that both limits exist and are finite, with <math display="inline"><mrow><mi>α</mi><mo>&gt;</mo><mn>1</mn></mrow></math> and <math display="inline"><mrow><mi>q</mi><mo>≥</mo><mn>0</mn></mrow></math>. The transform <math display="inline"><mi>G</mi></math> is finite, nondecreasing, continuous at zero, and zero only at zero.</p>
         </details>
       </section>
+      <section class="project-detail" aria-labelledby="question-title">
+        <h2 id="question-title">Conditional vs. Global Leakage</h2>
+        <p>The two criteria differ in how we average over the observer’s side information. Let</p>
+        <div class="equation"><math display="block"><mrow><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>Z</mi><mi>n</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>D</mi><mi>f</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>P</mi><mrow><msub><mi>B</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>k</mi><mo stretchy="true" form="postfix">]</mo></mrow></msub><mo>∣</mo><msup><mi>Z</mi><mi>n</mi></msup></mrow></msub><mo>∥</mo><mi>U</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></math></div>
+        <p>denote the divergence between the conditional distribution of the bin indices and the product uniform distribution <math display="inline"><mi>U</mi></math>.</p>
+        <h3>Conditional leakage</h3>
+        <p>We apply the transformation before averaging over the side information:</p>
+        <div class="equation"><math display="block"><mrow><msub><mi>ℒ</mi><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">d</mi></mrow></msub><mo>=</mo><msub><mi>𝔼</mi><msup><mi>Z</mi><mi>n</mi></msup></msub><mrow><mo stretchy="true" form="prefix">[</mo><mi>G</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>Z</mi><mi>n</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mrow></math></div>
+        <h3>Global leakage</h3>
+        <p>We apply the transformation after averaging:</p>
+        <div class="equation"><math display="block"><mrow><msub><mi>ℒ</mi><mrow><mi mathvariant="normal">g</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi></mrow></msub><mo>=</mo><mi>G</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>𝔼</mi><msup><mi>Z</mi><mi>n</mi></msup></msub><mrow><mo stretchy="true" form="prefix">[</mo><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>Z</mi><mi>n</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow></math></div>
+        <p>A continuous, nondecreasing transformation that vanishes only at zero preserves convergence to zero. Its placement relative to the expectation, however, can change the achievable rate region.</p>
+        <p>The distinction arises when unlikely realizations of the side information produce exceptionally large divergences. Applying a logarithm before averaging reduces their contribution. If we take the logarithm afterward, those realizations may already have dominated the average.</p>
+      </section>
+      <section class="project-detail" aria-labelledby="bounds-title">
+        <h2 id="bounds-title">Main Theoretical Results</h2>
+        <p>We establish matching achievability and converse results for both leakage criteria. For finite growth exponents <math display="inline"><mrow><mi>α</mi><mo>&gt;</mo><mn>1</mn></mrow></math> and <math display="inline"><mrow><mi>q</mi><mo>≥</mo><mn>0</mn></mrow></math>, the following inequalities characterize exactly the limiting rates for which the expected leakage vanishes.</p>
+        <div class="regions">
+          <div>
+            <h3 id="conditional-bound">Conditional leakage</h3>
+            <div class="equation"><math display="block"><mrow><munder><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><mi>S</mi></mrow></munder><msub><mi>R</mi><mi>i</mi></msub><mo>≤</mo><msub><mi>H</mi><mrow><mi>α</mi><mo>,</mo><mi>q</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>X</mi><mi>S</mi></msub><mo>∣</mo><mi>Z</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></math></div>
+          </div>
+          <div>
+            <h3 id="global-bound">Global leakage</h3>
+            <div class="equation"><math display="block"><mrow><munder><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><mi>S</mi></mrow></munder><msub><mi>R</mi><mi>i</mi></msub><mo>≤</mo><msub><mi>H</mi><mrow><mi>α</mi><mo>,</mo><mn>1</mn></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>X</mi><mi>S</mi></msub><mo>∣</mo><mi>Z</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></math></div>
+          </div>
+        </div>
+        <p>Each bound holds for every nonempty subset <math display="inline"><mrow><mi>S</mi><mo>⊆</mo><mrow><mo stretchy="true" form="prefix">[</mo><mi>k</mi><mo stretchy="true" form="postfix">]</mo></mrow></mrow></math>. For random maps, the expectation also includes the choice of binning maps.</p>
+        <p>The quantity <math display="inline"><msub><mi>H</mi><mrow><mi>α</mi><mo>,</mo><mi>q</mi></mrow></msub></math> is a two-parameter conditional Rényi entropy. For <math display="inline"><mrow><mi>q</mi><mo>&gt;</mo><mn>0</mn></mrow></math>, it is given by</p>
+        <div class="equation long"><math display="block"><mrow><msub><mi>H</mi><mrow><mi>α</mi><mo>,</mo><mi>q</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>X</mi><mi>S</mi></msub><mo>∣</mo><mi>Z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>−</mo><mfrac><mn>1</mn><mrow><mi>q</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>α</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><msub><mo>log</mo><mn>2</mn></msub><msub><mi>𝔼</mi><mi>Z</mi></msub><mrow><mo stretchy="true" form="prefix">[</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><munder><mo>∑</mo><msub><mi>x</mi><mi>S</mi></msub></munder><mi>p</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mi>S</mi></msub><mo>∣</mo><mi>Z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>α</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow><mi>q</mi></msup><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mrow></math></div>
+        <p>The case <math display="inline"><mrow><mi>q</mi><mo>=</mo><mn>0</mn></mrow></math> follows by continuous extension. Several consequences follow from this characterization:</p>
+        <ul class="method-list">
+          <li>The conditional rate region depends on both growth exponents.</li>
+          <li>The global rate region is independent of the transform growth exponent <math display="inline"><mi>q</mi></math>.</li>
+          <li>The two regions coincide at <math display="inline"><mrow><mi>q</mi><mo>=</mo><mn>1</mn></mrow></math>. For <math display="inline"><mrow><mi>q</mi><mo>&lt;</mo><mn>1</mn></mrow></math>, the conditional region contains the global region. For <math display="inline"><mrow><mi>q</mi><mo>&gt;</mo><mn>1</mn></mrow></math>, the inclusion reverses.</li>
+          <li>For fixed <math display="inline"><mi>α</mi></math>, increasing <math display="inline"><mi>q</mi></math> strictly lowers a subset’s conditional threshold exactly when the power sum <math display="inline"><mrow><msub><mo>∑</mo><msub><mi>x</mi><mi>S</mi></msub></msub><mi>p</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mi>S</mi></msub><mo>∣</mo><mi>Z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>α</mi></msup></mrow></math> varies with <math display="inline"><mi>Z</mi></math>. Otherwise the threshold stays constant.</li>
+        </ul>
+        <p id="optimality"><strong>Independent uniform random binning achieves the entire rate region, including its boundary, with appropriately chosen bin counts.</strong> Our converse holds for arbitrary binning maps, so no alternative binning strategy can enlarge the region under the same leakage criterion.</p>
+      </section>
       <section class="project-detail" aria-labelledby="averaging-title">
-        <h2 id="averaging-title">A binary example</h2>
-        <p>Let <var>Z</var> be a fair bit. When <var>Z</var> = 0, the source <var>X</var> is always zero. When <var>Z</var> = 1, <var>X</var> is a fair bit.</p>
-        <p>Start with Pearson’s χ² divergence. Applying log<sub>2</sub>(1 + χ²) before averaging gives a conditional Rényi divergence of order two and a rate limit of <strong>0.5 bits per symbol</strong>. Applying the same logarithm after averaging gives a global rate limit of log<sub>2</sub>(4/3), about <strong>0.415 bits per symbol</strong>.</p>
+        <h2 id="averaging-title">Sensitivity of Rate Thresholds to the Leakage Criterion</h2>
+        <p>Consider a binary source in which <math display="inline"><mi>Z</mi></math> is a fair bit. When <math display="inline"><mrow><mi>Z</mi><mo>=</mo><mn>0</mn></mrow></math>, the source <math display="inline"><mi>X</mi></math> is always zero. When <math display="inline"><mrow><mi>Z</mi><mo>=</mo><mn>1</mn></mrow></math>, <math display="inline"><mi>X</mi></math> is a fair bit. The source is therefore deterministic for one realization of the side information and uniformly random for the other.</p>
+        <p>For this example, the conditional rate threshold has the closed form</p>
+        <div class="equation long"><math display="block"><mrow><msub><mi>H</mi><mrow><mi>α</mi><mo>,</mo><mi>q</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo>∣</mo><mi>Z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>−</mo><mfrac><mn>1</mn><mrow><mi>q</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>α</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><msub><mo>log</mo><mn>2</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><mn>1</mn><mo>+</mo><msup><mn>2</mn><mrow><mo>−</mo><mi>q</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>α</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup></mrow><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow></math></div>
+        <figure class="project-figure" id="figure-1">
+          <a href="fg-osrb-figure-1.png">
+            <img src="fg-osrb-figure-1.png" width="1960" height="1312" loading="lazy" alt="Conditional rate thresholds decrease from 0.5 bits per symbol as q increases, with steeper declines for larger α. At α = 2, the conditional curve crosses the global threshold at q = 1.">
+          </a>
+          <figcaption><strong>Figure 1.</strong> Conditional rate thresholds for three generator growth exponents as a function of the transform growth exponent. The dashed line represents the global threshold at α = 2. <a href="fg-osrb-figure-1.png">View full-resolution figure</a></figcaption>
+        </figure>
+        <table class="results">
+          <caption>Conditional rate thresholds at a fixed generator growth exponent of α = 2.</caption>
+          <thead><tr><th scope="col">Transform growth <var>q</var></th><th scope="col">Rate threshold (bits/symbol)</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">0</th><td>0.500</td></tr>
+            <tr><th scope="row">0.5</th><td>0.457</td></tr>
+            <tr><th scope="row">1</th><td>0.415</td></tr>
+            <tr><th scope="row">2</th><td>0.339</td></tr>
+          </tbody>
+        </table>
+        <p>The relationship between Pearson’s χ²-divergence and Rényi divergence of order two illustrates the distinction:</p>
+        <div class="equation"><math display="block"><mrow><msub><mi>D</mi><mn>2</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo>∥</mo><mi>Q</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mo>log</mo><mn>2</mn></msub><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><msup><mi>χ</mi><mn>2</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo>∥</mo><mi>Q</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mi>.</mi></mrow></math></div>
+        <p>Applying the logarithm before averaging yields a rate threshold of <strong>0.5 bits per symbol</strong>, whereas applying it after averaging yields <math display="inline"><mrow><msub><mo>log</mo><mn>2</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mi>/</mi><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></math>, approximately <strong>0.415 bits per symbol</strong>.</p>
+        <p>This example illustrates how two leakage criteria constructed from the same divergence and transformation can lead to distinct fundamental rate limits. The difference arises from how each criterion accounts for variations in the conditional divergence across realizations of the side information.</p>
       </section>
       <section class="project-detail" aria-labelledby="scope-title">
-        <h2 id="scope-title">Shannon rates</h2>
-        <p>For total variation and forward Kullback–Leibler divergence, both criteria give the classical conditional Shannon entropy region. More generally, this holds at growth exponent one when <var>f</var> is non-affine on the positive real line and the transformed divergence from a point mass to the uniform distribution is finite and grows more slowly than any positive power of the bin count.</p>
+        <h2 id="scope-title">Recovering Classical Information-Theoretic Results</h2>
+        <p>Our framework also explains why several seemingly different divergence measures lead to identical rate regions. At generator growth exponent one, under the corresponding regularity and point-mass growth conditions, both criteria recover the classical Shannon entropy region:</p>
+        <div class="equation bound"><math display="block"><mrow><munder><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><mi>S</mi></mrow></munder><msub><mi>R</mi><mi>i</mi></msub><mo>≤</mo><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>X</mi><mi>S</mi></msub><mo>∣</mo><mi>Z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow></math></div>
+        <details class="technical-note">
+          <summary>Conditions at growth exponent one</summary>
+          <p>The generator is non-affine on the positive real line. The transformed divergence from a point mass to the uniform distribution on <math display="inline"><mi>M</mi></math> bins must be finite and grow more slowly than every positive power of <math display="inline"><mi>M</mi></math>.</p>
+        </details>
+        <table class="results">
+          <caption>Special cases of the conditional leakage characterization.</caption>
+          <thead><tr><th scope="col">Divergence</th><th scope="col">Rate threshold</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Total variation</th><td><math display="inline"><mrow><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>X</mi><mi>S</mi></msub><mo>∣</mo><mi>Z</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></math></td></tr>
+            <tr><th scope="row">Kullback–Leibler</th><td><math display="inline"><mrow><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>X</mi><mi>S</mi></msub><mo>∣</mo><mi>Z</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></math></td></tr>
+            <tr><th scope="row">Hellinger distance</th><td><math display="inline"><mrow><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>X</mi><mi>S</mi></msub><mo>∣</mo><mi>Z</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></math></td></tr>
+            <tr><th scope="row">Jensen–Shannon</th><td><math display="inline"><mrow><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>X</mi><mi>S</mi></msub><mo>∣</mo><mi>Z</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></math></td></tr>
+            <tr><th scope="row">Pearson’s χ²</th><td><math display="inline"><mrow><msub><mi>H</mi><mrow><mn>2</mn><mo>,</mo><mn>1</mn></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>X</mi><mi>S</mi></msub><mo>∣</mo><mi>Z</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></math></td></tr>
+            <tr><th scope="row">Rényi, <math display="inline"><mrow><mi>α</mi><mo>&gt;</mo><mn>1</mn></mrow></math></th><td><math display="inline"><mrow><msub><mi>H</mi><mrow><mi>α</mi><mo>,</mo><mn>0</mn></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>X</mi><mi>S</mi></msub><mo>∣</mo><mi>Z</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></math></td></tr>
+            <tr><th scope="row">Tsallis, <math display="inline"><mrow><mi>α</mi><mo>&gt;</mo><mn>1</mn></mrow></math></th><td><math display="inline"><mrow><msub><mi>H</mi><mrow><mi>α</mi><mo>,</mo><mn>1</mn></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>X</mi><mi>S</mi></msub><mo>∣</mo><mi>Z</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></math></td></tr>
+            <tr><th scope="row">Power transform, <math display="inline"><mrow><mi>G</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>s</mi><mi>q</mi></msup></mrow></math>, <math display="inline"><mrow><mi>q</mi><mo>&gt;</mo><mn>0</mn></mrow></math></th><td><math display="inline"><mrow><msub><mi>H</mi><mrow><mi>α</mi><mo>,</mo><mi>q</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>X</mi><mi>S</mi></msub><mo>∣</mo><mi>Z</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></math></td></tr>
+          </tbody>
+        </table>
+        <p>These results provide a common explanation for the emergence of different conditional entropy measures in random-binning problems.</p>
       </section>
       <section class="project-detail" aria-labelledby="keys-title">
-        <h2 id="keys-title">Distributed key extraction</h2>
-        <p>We used the conditional bounds to derive achievable rates for keys and public messages. The messages let a receiver reconstruct the sources using its own side information. At these rates, the keys are asymptotically uniform and independent of the public messages and the observer’s side information.</p>
+        <h2 id="keys-title">Application to Distributed Key Extraction</h2>
+        <p>As an application, we consider distributed secret-key extraction with public communication.</p>
+        <p>Each encoder observes a correlated source sequence and generates both a public message and a secret key. A legitimate receiver uses the public messages together with its own side information <math display="inline"><msup><mi>Y</mi><mi>n</mi></msup></math> to reconstruct the source sequences. An external observer has access to the public communication and correlated side information <math display="inline"><msup><mi>Z</mi><mi>n</mi></msup></math>.</p>
+        <p>By combining our conditional leakage characterization with Slepian–Wolf coding, we derive the following achievable rate constraints for every nonempty encoder subset <math display="inline"><mi>S</mi></math> and Rényi order <math display="inline"><mrow><mi>α</mi><mo>&gt;</mo><mn>1</mn></mrow></math>:</p>
+        <div class="equation"><math display="block"><mrow><msub><mi>R</mi><mrow><mi>F</mi><mo>,</mo><mi>S</mi></mrow></msub><mo>&gt;</mo><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>X</mi><mi>S</mi></msub><mo>∣</mo><msub><mi>X</mi><msup><mi>S</mi><mi>c</mi></msup></msub><mo>,</mo><mi>Y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mrow></math></div>
+        <div class="equation"><math display="block"><mrow><msub><mi>R</mi><mrow><mi>F</mi><mo>,</mo><mi>S</mi></mrow></msub><mo>+</mo><msub><mi>R</mi><mrow><mi>J</mi><mo>,</mo><mi>S</mi></mrow></msub><mo>&lt;</mo><msub><mi>H</mi><mrow><mi>α</mi><mo>,</mo><mn>0</mn></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>X</mi><mi>S</mi></msub><mo>∣</mo><mi>Z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow></math></div>
+        <p>Here <math display="inline"><msub><mi>R</mi><mrow><mi>F</mi><mo>,</mo><mi>S</mi></mrow></msub></math> and <math display="inline"><msub><mi>R</mi><mrow><mi>J</mi><mo>,</mo><mi>S</mi></mrow></msub></math> denote the aggregate public communication and key rates, respectively.</p>
+        <p>Under these conditions, the receiver achieves vanishing reconstruction error, while the extracted keys become asymptotically uniform and independent of both the public communication and the observer’s side information under the conditional Rényi divergence criterion.</p>
       </section>
       <footer><span>Parham Moshashaei</span><a href="#main">Back to top <span aria-hidden="true">↑</span></a></footer>
     </main>
